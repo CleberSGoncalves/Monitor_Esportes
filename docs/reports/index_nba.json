@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-11-30T18:47:21Z",
+  "updated_at": "2026-11-30T18:47:40Z",
   "items_count": 254,
   "items": [
     {
@@ -1690,9 +1690,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3512,
-      "lastModifiedDateTime": "2026-11-27T15:20:01Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 11432,
+      "lastModifiedDateTime": "2026-11-30T18:47:34Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ORL_at_DET_20261129.pdf",
       "childCount": null,
       "fields": {
@@ -1702,16 +1702,16 @@
         "Partida": "Orlando Magic @ Detroit Pistons",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
-        "Criado_Por": "SharePoint App",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Orlando Magic 108 x 101 Detroit Pistons",
+        "Criado_Por": "svc.captacao",
         "partida": "Orlando Magic @ Detroit Pistons",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "29/11/2026 20:00",
@@ -1720,16 +1720,16 @@
         "Partida": "Orlando Magic @ Detroit Pistons",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (20:00 BRT)",
-        "Criado_Por": "SharePoint App",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Orlando Magic 108 x 101 Detroit Pistons",
+        "Criado_Por": "svc.captacao",
         "partida": "Orlando Magic @ Detroit Pistons",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
