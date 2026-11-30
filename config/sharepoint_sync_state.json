@@ -1,5 +1,5 @@
 {
-  "last_scan_utc": "2026-11-30T18:12:11.369472+00:00",
+  "last_scan_utc": "2026-11-30T19:32:16.834566+00:00",
   "lists": {
     "Cadastro - Hosts": {
       "id": "f61d5727-9464-4d1e-9deb-133741ec64ee",
@@ -25,9 +25,9 @@
     },
     "Documentos": {
       "id": "e6769e9f-0ad8-40ef-8b19-20c9e5f87b7e",
-      "lastModifiedDateTime": "2026-11-30T17:58:37Z",
-      "last_synced_modified": "2026-11-30T17:58:37Z",
-      "last_synced_at": "2026-11-30T18:02:18.058045+00:00",
+      "lastModifiedDateTime": "2026-11-30T19:09:46Z",
+      "last_synced_modified": "2026-11-30T19:09:46Z",
+      "last_synced_at": "2026-11-30T19:12:07.206336+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -123,9 +123,9 @@
     },
     "Escala de trabalho": {
       "id": "bfc20c52-eb79-4638-b249-71020125d50d",
-      "lastModifiedDateTime": "2026-11-30T01:00:10Z",
-      "last_synced_modified": "2026-11-30T01:00:10Z",
-      "last_synced_at": "2026-11-30T01:04:03.306841+00:00",
+      "lastModifiedDateTime": "2026-11-30T18:47:16Z",
+      "last_synced_modified": "2026-11-30T18:47:16Z",
+      "last_synced_at": "2026-11-30T18:52:09.482186+00:00",
       "inserted_count": 0,
       "updated_count": 28
     },
@@ -189,11 +189,11 @@
     },
     "Confirmação de Falhas Suporte Captação": {
       "id": "3cdaadd3-cdc0-4b15-a389-98919be04da1",
-      "lastModifiedDateTime": "2026-11-29T19:31:58Z",
-      "last_synced_modified": "2026-11-29T19:31:58Z",
-      "last_synced_at": "2026-11-29T19:32:06.664692+00:00",
-      "inserted_count": 1,
-      "updated_count": 49
+      "lastModifiedDateTime": "2026-11-30T18:51:12Z",
+      "last_synced_modified": "2026-11-30T18:51:12Z",
+      "last_synced_at": "2026-11-30T18:52:12.178071+00:00",
+      "inserted_count": 0,
+      "updated_count": 50
     },
     "Mapeamento de Streaming CGD": {
       "id": "daf41a50-7230-429f-a548-9e50819c3226",
@@ -211,17 +211,17 @@
     },
     "Relatorio Jogos Youtube": {
       "id": "f524737d-87c4-4c65-b540-d6583eda61d9",
-      "lastModifiedDateTime": "2026-11-30T18:06:43Z",
-      "last_synced_modified": "2026-11-30T18:06:43Z",
-      "last_synced_at": "2026-11-30T18:07:18.247024+00:00",
+      "lastModifiedDateTime": "2026-11-30T18:17:55Z",
+      "last_synced_modified": "2026-11-30T18:17:55Z",
+      "last_synced_at": "2026-11-30T18:22:08.967559+00:00",
       "inserted_count": 1,
       "updated_count": 49
     },
     "SLA": {
       "id": "5c5c3222-0458-4ddc-8d65-db00e377af1a",
-      "lastModifiedDateTime": "2026-11-30T18:12:05Z",
-      "last_synced_modified": "2026-11-30T18:12:05Z",
-      "last_synced_at": "2026-11-30T18:12:09.308579+00:00",
+      "lastModifiedDateTime": "2026-11-30T18:26:28Z",
+      "last_synced_modified": "2026-11-30T18:26:28Z",
+      "last_synced_at": "2026-11-30T18:27:11.423002+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -241,9 +241,9 @@
     },
     "Relatorios_de_Jogos_NBA": {
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-11-30T18:12:04Z",
-      "last_synced_modified": "2026-11-30T18:12:04Z",
-      "last_synced_at": "2026-11-30T18:12:11.369472+00:00",
+      "lastModifiedDateTime": "2026-11-30T19:32:06Z",
+      "last_synced_modified": "2026-11-30T19:32:06Z",
+      "last_synced_at": "2026-11-30T19:32:14.996382+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -295,11 +295,11 @@
     },
     "Painel de gestão de serviços dos CS": {
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-11-30T18:06:32Z",
-      "last_synced_modified": "2026-11-30T18:06:32Z",
-      "last_synced_at": "2026-11-30T18:07:16.376721+00:00",
-      "inserted_count": 5,
-      "updated_count": 45
+      "lastModifiedDateTime": "2026-11-30T19:32:09Z",
+      "last_synced_modified": "2026-11-30T19:32:09Z",
+      "last_synced_at": "2026-11-30T19:32:13.139640+00:00",
+      "inserted_count": 3,
+      "updated_count": 47
     },
     "Painel de Ocorrências": {
       "id": "9d23cb01-b29c-45e6-9ae7-cfac1d1dd598",
@@ -311,9 +311,9 @@
     },
     "Monitoramento de Canais CS": {
       "id": "b0ffcdd7-a0e7-4eb0-a5e8-e2142776b8eb",
-      "lastModifiedDateTime": "2026-11-30T18:06:11Z",
-      "last_synced_modified": "2026-11-30T18:06:11Z",
-      "last_synced_at": "2026-11-30T18:07:21.980360+00:00",
+      "lastModifiedDateTime": "2026-11-30T19:31:43Z",
+      "last_synced_modified": "2026-11-30T19:31:43Z",
+      "last_synced_at": "2026-11-30T19:32:16.834566+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -427,9 +427,9 @@
     },
     "Relatorio Jogos Youtube": {
       "id": "b!R5fko7abk0yZMN2ibI0QUFX-yDT-LPxOjOApWP13XuB9cyT1xIdlTLVA1lg-2mHZ",
-      "lastModifiedDateTime": "2026-11-30T18:06:41Z",
-      "last_synced_modified": "2026-11-30T18:06:41Z",
-      "last_synced_at": "2026-11-30T18:07:24.902535+00:00"
+      "lastModifiedDateTime": "2026-11-30T18:17:53Z",
+      "last_synced_modified": "2026-11-30T18:17:53Z",
+      "last_synced_at": "2026-11-30T18:22:12.802727+00:00"
     },
     "SLA": {
       "id": "b!R5fko7abk0yZMN2ibI0QUFX-yDT-LPxOjOApWP13XuAiMlxcWATcTY1l2wDjd68a",
@@ -463,187 +463,6 @@
     }
   },
   "sync_history": [
-    {
-      "timestamp": "2026-11-30T14:07:16.346074+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorio Jogos Youtube",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 1,
-      "items_updated": 240
-    },
-    {
-      "timestamp": "2026-11-30T14:12:30.429249+00:00",
-      "lists_synced": [
-        "Documentos",
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine"
-      ],
-      "items_inserted": 9,
-      "items_updated": 241
-    },
-    {
-      "timestamp": "2026-11-30T14:18:51.632353+00:00",
-      "lists_synced": [
-        "Monitoramento de Canais CS",
-        "Painel de gestão de serviços dos CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T14:24:09.570059+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 50,
-      "items_updated": 191
-    },
-    {
-      "timestamp": "2026-11-30T14:27:13.328822+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 0,
-      "items_updated": 241
-    },
-    {
-      "timestamp": "2026-11-30T14:32:23.087572+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 6,
-      "items_updated": 235
-    },
-    {
-      "timestamp": "2026-11-30T14:38:19.318036+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 0,
-      "items_updated": 241
-    },
-    {
-      "timestamp": "2026-11-30T14:42:15.191165+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 0,
-      "items_updated": 241
-    },
-    {
-      "timestamp": "2026-11-30T14:47:14.297189+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 2,
-      "items_updated": 239
-    },
-    {
-      "timestamp": "2026-11-30T14:52:13.162587+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 3,
-      "items_updated": 238
-    },
-    {
-      "timestamp": "2026-11-30T14:58:51.411870+00:00",
-      "lists_synced": [
-        "Monitoramento de Canais CS",
-        "Painel de gestão de serviços dos CS"
-      ],
-      "items_inserted": 2,
-      "items_updated": 98
-    },
-    {
-      "timestamp": "2026-11-30T15:02:17.026518+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine"
-      ],
-      "items_inserted": 0,
-      "items_updated": 200
-    },
-    {
-      "timestamp": "2026-11-30T15:07:12.036628+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 1,
-      "items_updated": 190
-    },
-    {
-      "timestamp": "2026-11-30T15:12:13.731313+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorios_de_Jogos_NBA",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 1,
-      "items_updated": 190
-    },
-    {
-      "timestamp": "2026-11-30T15:18:47.529510+00:00",
-      "lists_synced": [
-        "Monitoramento de Canais CS",
-        "Painel de gestão de serviços dos CS"
-      ],
-      "items_inserted": 1,
-      "items_updated": 99
-    },
-    {
-      "timestamp": "2026-11-30T15:22:17.215515+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Relatorio Jogos Youtube",
-        "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine",
-        "Relatorios_de_Jogos"
-      ],
-      "items_inserted": 1,
-      "items_updated": 290
-    },
     {
       "timestamp": "2026-11-30T15:27:13.128586+00:00",
       "lists_synced": [
@@ -1004,6 +823,171 @@
       ],
       "items_inserted": 0,
       "items_updated": 100
+    },
+    {
+      "timestamp": "2026-11-30T18:17:40.978275+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 19,
+      "items_updated": 181
+    },
+    {
+      "timestamp": "2026-11-30T18:22:12.802727+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 1,
+      "items_updated": 199
+    },
+    {
+      "timestamp": "2026-11-30T18:27:17.933535+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "SLA",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 3,
+      "items_updated": 197
+    },
+    {
+      "timestamp": "2026-11-30T18:32:09.712590+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 3,
+      "items_updated": 147
+    },
+    {
+      "timestamp": "2026-11-30T18:37:36.589733+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 3,
+      "items_updated": 147
+    },
+    {
+      "timestamp": "2026-11-30T18:43:15.784138+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 3,
+      "items_updated": 147
+    },
+    {
+      "timestamp": "2026-11-30T18:47:12.767607+00:00",
+      "lists_synced": [
+        "Escala de trabalho",
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 0,
+      "items_updated": 178
+    },
+    {
+      "timestamp": "2026-11-30T18:52:18.101888+00:00",
+      "lists_synced": [
+        "Escala de trabalho",
+        "Confirmação de Falhas Suporte Captação",
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 4,
+      "items_updated": 224
+    },
+    {
+      "timestamp": "2026-11-30T18:58:32.421206+00:00",
+      "lists_synced": [
+        "Monitoramento de Canais CS",
+        "Painel de gestão de serviços dos CS"
+      ],
+      "items_inserted": 4,
+      "items_updated": 96
+    },
+    {
+      "timestamp": "2026-11-30T19:02:21.002864+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 0,
+      "items_updated": 150
+    },
+    {
+      "timestamp": "2026-11-30T19:07:10.177371+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 2,
+      "items_updated": 148
+    },
+    {
+      "timestamp": "2026-11-30T19:12:10.789535+00:00",
+      "lists_synced": [
+        "Documentos",
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA"
+      ],
+      "items_inserted": 5,
+      "items_updated": 145
+    },
+    {
+      "timestamp": "2026-11-30T19:18:56.412450+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 0,
+      "items_updated": 150
+    },
+    {
+      "timestamp": "2026-11-30T19:22:11.899916+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 0,
+      "items_updated": 150
+    },
+    {
+      "timestamp": "2026-11-30T19:27:14.642527+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 0,
+      "items_updated": 150
+    },
+    {
+      "timestamp": "2026-11-30T19:32:16.834566+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 3,
+      "items_updated": 147
     }
   ]
 }
