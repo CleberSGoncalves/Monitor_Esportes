@@ -394,6 +394,14 @@ def get_recent_finished_matches() -> list:
     except Exception:
         pass
 
+    # Ordenar estritamente do mais recente para o mais antigo (últimos jogos reais no topo do Mural!)
+    def _parse_fin_dt(g):
+        try:
+            return datetime.strptime(f"{g.get('date', '')} {g.get('time', '00:00')}", "%d/%m/%Y %H:%M")
+        except Exception:
+            return datetime.min
+
+    finished.sort(key=_parse_fin_dt, reverse=True)
     return finished
 
 
@@ -455,15 +463,46 @@ def get_real_cbf_fixtures() -> list:
             "platform": "CazéTV",
             "tag": "📺 Transmissão Oficial (CazéTV - Coluna 5)"
         },
-        # 29/11 (dom) 18:30 - Brasileirão Série A (Coluna 4 = Amazon Prime)
+        # 29/11 (dom) 18:30 - Brasileirão Série A - 37ª Rodada (Coluna 4 = Amazon Prime) - Placar: 3 x 1
         {
             "comp": "Brasileirão Série A",
             "team1": "Corinthians",
             "team2": "Grêmio",
+            "score": "3 x 1",
             "date": "29/11/2026",
             "time": "18:30",
             "platform": "Amazon Prime",
             "tag": "🔥 Transmissão Exclusiva (Amazon Prime - Coluna 4)"
+        },
+        # 02/12 (qua) 21:30 - Brasileirão Série A - 38ª Rodada (Coluna 4 = Amazon Prime)
+        {
+            "comp": "Brasileirão Série A",
+            "team1": "Vasco da Gama",
+            "team2": "Vitória",
+            "date": "02/12/2026",
+            "time": "21:30",
+            "platform": "Amazon Prime",
+            "tag": "🔥 38ª Rodada (Amazon Prime - Exclusivo Coluna 4)"
+        },
+        # 02/12 (qua) 21:30 - Brasileirão Série A - 38ª Rodada (Coluna 5 = CazéTV / Record)
+        {
+            "comp": "Brasileirão Série A",
+            "team1": "Athletico-PR",
+            "team2": "São Paulo",
+            "date": "02/12/2026",
+            "time": "21:30",
+            "platform": "CazéTV",
+            "tag": "📺 38ª Rodada (CazéTV / YouTube - Coluna 5)"
+        },
+        # 06/12 (dom) 16:00 - Copa do Brasil 2026 - FINAL (Jogo Único - Mané Garrincha - Amazon Prime)
+        {
+            "comp": "Copa do Brasil",
+            "team1": "Grêmio",
+            "team2": "Palmeiras",
+            "date": "06/12/2026",
+            "time": "16:00",
+            "platform": "Amazon Prime",
+            "tag": "🏆 FINAL Copa do Brasil (Amazon Prime - Jogo Único)"
         }
     ]
 
@@ -584,28 +623,27 @@ class CBFScheduleFetcher:
             if valid_mem:
                 return valid_mem[:5]
 
-        # 2. Se não for force_refresh, tenta cache em disco (config/cbf_fixtures_cache.json)
+        # 2. Carregar cache em disco (se existir) e SEMPRE mesclar com get_real_cbf_fixtures()
+        # (Evita que uma atualização do app fique presa em um cache antigo de disco sem os jogos novos)
+        disk_future = []
         if not force_refresh and os.path.exists(CACHE_PATH):
             try:
                 with open(CACHE_PATH, "r", encoding="utf-8") as f:
                     disk_data = json.load(f)
                 if isinstance(disk_data, list) and disk_data:
-                    valid_disk = []
                     for g in disk_data:
+                        if g.get("platform") not in ["CazéTV", "Amazon Prime", "Amazon Prime Video"]:
+                            continue
                         try:
                             g_dt = datetime.strptime(f"{g.get('date')} {g.get('time')}", "%d/%m/%Y %H:%M")
                             if g_dt >= today - timedelta(hours=2):
-                                valid_disk.append(g)
+                                disk_future.append(g)
                         except Exception:
-                            valid_disk.append(g)
-                    if valid_disk:
-                        cls._memory_upcoming_cache = valid_disk
-                        cls._memory_cache_time = now_ts
-                        return valid_disk[:5]
+                            pass
             except Exception:
                 pass
 
-        # 3. Se force_refresh ou sem cache válido, busca dinamicamente do PDF da CBF
+        # 3. Se force_refresh, tenta buscar dinamicamente do PDF da CBF
         live_fixtures = []
         if force_refresh:
             try:
@@ -613,7 +651,6 @@ class CBFScheduleFetcher:
             except Exception:
                 pass
 
-        # Filtrar jogos futuros do PDF ao vivo
         future_live = []
         for g in live_fixtures:
             try:
@@ -623,21 +660,23 @@ class CBFScheduleFetcher:
             except Exception:
                 pass
 
-        # 4. Obter confrontos oficiais de contingência futuros
+        # 4. Obter confrontos oficiais homologados futuros (sempre mesclados para garantir agenda atualizada)
         real_fixtures = get_real_cbf_fixtures()
         future_real = []
         for g in real_fixtures:
+            if g.get("platform") not in ["CazéTV", "Amazon Prime", "Amazon Prime Video"]:
+                continue
             try:
                 g_dt = datetime.strptime(f"{g.get('date')} {g.get('time')}", "%d/%m/%Y %H:%M")
                 if g_dt >= today - timedelta(hours=2):
                     future_real.append(g)
             except Exception:
-                future_real.append(g)
+                pass
 
         # Mesclar mantendo unicidade por (time1, time2, data)
         seen = set()
         combined = []
-        for g in (future_live + future_real):
+        for g in (future_live + future_real + disk_future):
             key = f"{g.get('team1','').strip().lower()}_{g.get('team2','').strip().lower()}_{g.get('date','').strip()}"
             if key not in seen:
                 seen.add(key)
@@ -653,17 +692,6 @@ class CBFScheduleFetcher:
             except Exception:
                 pass
         combined = strict_future
-
-        if not combined:
-            strict_real = []
-            for g in real_fixtures:
-                try:
-                    g_dt = datetime.strptime(f"{g.get('date')} {g.get('time')}", "%d/%m/%Y %H:%M")
-                    if g_dt >= today - timedelta(hours=2):
-                        strict_real.append(g)
-                except Exception:
-                    pass
-            combined = strict_real
 
         # Ordenar por data/hora
         def parse_dt(g):
@@ -683,7 +711,7 @@ class CBFScheduleFetcher:
 
         cls._memory_upcoming_cache = combined
         cls._memory_cache_time = now_ts
-        return combined[:5]
+        return combined[:10]
 
     @staticmethod
     def get_recent_finished_matches() -> list:

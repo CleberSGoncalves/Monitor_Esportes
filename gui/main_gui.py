@@ -1685,6 +1685,9 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
         self._schedule_cards_cache = {}
 
+        import queue as _q_mod
+        self._ui_log_queue = _q_mod.Queue(maxsize=5000)
+
 
 
         self._is_loading_settings = True
@@ -1764,6 +1767,8 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
         self.after(1000, self._tick_autopilot)
 
         self.after(2000, self._start_schedule_timer_loop)
+
+        self.after(3000, self._run_auto_schedule_fetch)
 
 
 
@@ -10532,85 +10537,77 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
 
     def _log(self, msg: str) -> None:
-
-        try:
-
-            if threading.current_thread() is not threading.main_thread():
-
-                self.after(0, lambda m=msg: self._log(m))
-
-                return
-
-        except Exception:
-
-            pass
-
         ts = datetime.now().strftime("%H:%M:%S")
-
-        line = f"[{ts}] {msg}\n"
-
-        
-
-        # Redireciona também para o terminal/output da aplicação
-
+        # Redireciona também para o terminal/output da aplicação (seguro em qualquer thread)
         print(f"[{ts}] {msg}", flush=True)
 
-        
+        # ✅ FIX ANTI-DEADLOCK: nunca tocar em Tcl/Tk (nem self.after) de dentro de background threads!
+        # Enfileira em queue.Queue thread-safe e drena em lote na main thread via _tick_ui().
+        try:
+            if threading.current_thread() is not threading.main_thread():
+                q = getattr(self, "_ui_log_queue", None)
+                if q is not None:
+                    try:
+                        q.put_nowait((ts, msg))
+                    except Exception:
+                        pass
+                return
+        except Exception:
+            pass
 
+        line = f"[{ts}] {msg}\n"
         if getattr(self, "log_text", None):
-
             self._append_text(self.log_text, line, autoscroll=True)
-
         if ("[ERRO]" in msg or "[WARN]" in msg or "Traceback" in msg or "Exception" in msg) and getattr(self, "error_text", None):
-
             try:
-
                 self._append_text(self.error_text, line, autoscroll=True)
-
             except Exception:
-
                 pass
 
-
+    def _drain_ui_log_queue(self) -> None:
+        """Drena mensagens de log geradas por threads em background em lote único na main thread."""
+        q = getattr(self, "_ui_log_queue", None)
+        if q is None:
+            return
+        log_buf = []
+        err_buf = []
+        for _ in range(80):
+            try:
+                ts, msg = q.get_nowait()
+                line = f"[{ts}] {msg}\n"
+                log_buf.append(line)
+                if "[ERRO]" in msg or "[WARN]" in msg or "Traceback" in msg or "Exception" in msg:
+                    err_buf.append(line)
+            except Exception:
+                break
+        if log_buf and getattr(self, "log_text", None):
+            self._append_text(self.log_text, "".join(log_buf), autoscroll=True)
+        if err_buf and getattr(self, "error_text", None):
+            self._append_text(self.error_text, "".join(err_buf), autoscroll=True)
 
     def _log_from_pipeline_component(self, msg: str) -> None:
-
         try:
-
-            self.after(0, lambda m=msg: self._log(m))
-
+            self._log(msg)
         except Exception:
-
-            try:
-
-                self._log(msg)
-
-            except Exception:
-
-                pass
-
-
+            pass
 
     def _append_text(self, widget: Optional[ctk.CTkTextbox], text: str, autoscroll: bool = True) -> None:
-
         if widget is None:
-
             return
-
         try:
-
             widget.configure(state="normal")
-
             widget.insert("end", text)
-
+            # ✅ FIX ANTI-TRAVAMENTO 24/7: limitar buffer do widget de log (máx 2.000 linhas)
+            try:
+                line_count = int(widget.index("end-1c").split(".")[0])
+                if line_count > 2200:
+                    widget.delete("1.0", f"{line_count - 1500}.0")
+            except Exception:
+                pass
             if autoscroll:
-
                 widget.see("end")
-
             widget.configure(state="disabled")
-
         except Exception:
-
             pass
 
 
@@ -10931,7 +10928,11 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
         self._ui_info(f"Carregando eventos… ({url}) | filtros: {', '.join(selected_categories)}")
 
-
+        # ✅ FIX ANTI-DEADLOCK: capturar todas as tk.Variable na main thread ANTES da worker thread
+        d_start_snap = self.search_date_start_var.get().strip()
+        d_end_snap = self.search_date_end_var.get().strip()
+        show_upcoming_snap = bool(self.expert_upcoming_var.get())
+        show_ended_snap = bool(self.expert_finished_var.get())
 
         def worker() -> None:
 
@@ -10955,11 +10956,11 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
 
 
-                # Datas de Filtro
+                # Datas de Filtro (capturadas com segurança na main thread)
 
-                d_start = self.search_date_start_var.get().strip()
+                d_start = d_start_snap
 
-                d_end = self.search_date_end_var.get().strip()
+                d_end = d_end_snap
 
                 
 
@@ -11063,11 +11064,11 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
 
 
-                # Filtragem baseada em checkboxes (Upcoming/Ended)
+                # Filtragem baseada em checkboxes (Upcoming/Ended - capturadas na main thread)
 
-                show_upcoming = self.expert_upcoming_var.get()
+                show_upcoming = show_upcoming_snap
 
-                show_ended = self.expert_finished_var.get()
+                show_ended = show_ended_snap
 
                 
 
@@ -11463,7 +11464,19 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
         self.btn_stop.configure(state="normal", fg_color="#7a1a1a") # Garantir que o Stop fique visível e vermelho
 
-
+        # ✅ FIX ANTI-DEADLOCK: capturar todas as tk.Variable na main thread ANTES da worker thread
+        sel_list_snap = [cat for cat, var in self.category_vars.items() if var.get()]
+        custom_time_snap = self.expert_time_var.get().strip()
+        live_start_snap = self.expert_live_start_var.get().strip() if hasattr(self, "expert_live_start_var") else ""
+        live_end_snap = self.expert_live_end_var.get().strip() if hasattr(self, "expert_live_end_var") else ""
+        channel_snap = self.channel_var.get()
+        prefs_snap = {
+            "show_chrono": bool(self.expert_show_chrono_var.get()),
+            "show_milestones": bool(self.expert_show_milestones_var.get()),
+            "show_secondary": bool(self.expert_show_secondary_var.get()),
+            "show_sources": bool(self.expert_show_sources_var.get()),
+        }
+        send_report_email_snap = bool(self.send_report_email_var.get())
 
         def worker():
 
@@ -11555,7 +11568,7 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
                     title = ev.get("title", "")
 
-                    sel_list = [cat for cat, var in self.category_vars.items() if var.get()]
+                    sel_list = sel_list_snap
 
                     meta = _extract_event_meta(title, sel_list[0] if sel_list else "Todos")
 
@@ -11631,7 +11644,7 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
 
 
-                    custom_time = self.expert_time_var.get().strip()
+                    custom_time = custom_time_snap
 
                     custom_start_ts = None
 
@@ -11695,9 +11708,9 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
 
 
-                    live_start = ev.get("live_start_time") or (self.expert_live_start_var.get().strip() if hasattr(self, "expert_live_start_var") else None) or None
+                    live_start = ev.get("live_start_time") or live_start_snap or None
 
-                    live_end = ev.get("live_end_time") or (self.expert_live_end_var.get().strip() if hasattr(self, "expert_live_end_var") else None) or None
+                    live_end = ev.get("live_end_time") or live_end_snap or None
 
 
 
@@ -11709,7 +11722,7 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
                         "competition": meta["competition"],
 
-                        "platform": ev.get("channel") if ev.get("channel") and not str(ev.get("channel")).startswith("http") else self.channel_var.get(),
+                        "platform": ev.get("channel") if ev.get("channel") and not str(ev.get("channel")).startswith("http") else channel_snap,
 
                         "date": event_date,
 
@@ -12117,23 +12130,13 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
                         try:
 
-                            prefs = {
-
-                                "show_chrono": self.expert_show_chrono_var.get(),
-
-                                "show_milestones": self.expert_show_milestones_var.get(),
-
-                                "show_secondary": self.expert_show_secondary_var.get(),
-
-                                "show_sources": self.expert_show_sources_var.get()
-
-                            }
+                            prefs = dict(prefs_snap)
 
                             pdf_path = self.reporter.write_expert_report([result], prefs=prefs)
 
                             self._last_generated_pdf_path = pdf_path
 
-                            if self.send_report_email_var.get():
+                            if send_report_email_snap:
 
                                 threading.Thread(target=self._send_report_via_email, args=(pdf_path,), daemon=True).start()
 
@@ -12155,17 +12158,7 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
                         try:
 
-                            prefs = {
-
-                                "show_chrono": self.expert_show_chrono_var.get(),
-
-                                "show_milestones": self.expert_show_milestones_var.get(),
-
-                                "show_secondary": self.expert_show_secondary_var.get(),
-
-                                "show_sources": self.expert_show_sources_var.get()
-
-                            }
+                            prefs = dict(prefs_snap)
 
                             pdf_path = self.reporter.write_expert_report([result], prefs=prefs)
 
@@ -12205,17 +12198,7 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
                     try:
 
-                        prefs = {
-
-                            "show_chrono": self.expert_show_chrono_var.get(),
-
-                            "show_milestones": self.expert_show_milestones_var.get(),
-
-                            "show_secondary": self.expert_show_secondary_var.get(),
-
-                            "show_sources": self.expert_show_sources_var.get()
-
-                        }
+                        prefs = dict(prefs_snap)
 
                         report_text = self.reporter.get_expert_report_text(all_results, prefs=prefs)
 
@@ -14547,7 +14530,8 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
 
         self._log(f"⏰ [AGENDAMENTO] Jogo {game.get('team1')} x {game.get('team2')} entrou na fila de processamento...")
 
-        
+        # ✅ FIX ANTI-DEADLOCK: capturar tk.StringVar na main thread ANTES da worker thread
+        default_emails_snap = self.email_recipients_var.get().strip() if hasattr(self, "email_recipients_var") else ""
 
         def run_scheduled_audit_thread(_game=game):
 
@@ -14761,7 +14745,7 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
 
                         
 
-                        emails = _game.get("emails", "").strip() or self.email_recipients_var.get().strip() or ";".join(_load_saved_emails())
+                        emails = _game.get("emails", "").strip() or default_emails_snap or ";".join(_load_saved_emails())
 
                         if emails:
 
@@ -14978,12 +14962,16 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
                                         kickoff_dt = datetime.strptime(f"{_game.get('date')} {_game.get('time')}", "%d/%m/%Y %H:%M")
                                         diff_kickoff = datetime.now() - kickoff_dt
 
-                                        # Se o jogo ocorreu há mais de 8 horas, arquiva e não dispara auditoria automática
-                                        if diff_kickoff > timedelta(hours=8):
+                                        # Se já passou de 7 dias, arquiva. Entre 8h e 7 dias sem relatório, RECUPERA automaticamente!
+                                        if diff_kickoff > timedelta(days=7):
                                             _game["status"] = "completed" if _game.get("report_file") else "expired"
-                                            self._log(f"⏰ [AGENDAMENTO] Jogo {_game.get('team1')} x {_game.get('team2')} ({_game.get('date')}) já foi realizado há mais de 8h. Agendamento arquivado.")
+                                            self._log(f"⏰ [AGENDAMENTO] Jogo {_game.get('team1')} x {_game.get('team2')} ({_game.get('date')}) expirou (>7 dias). Agendamento arquivado.")
                                             _save_scheduled_games(getattr(self, "_scheduled_games", []))
                                             self.after(0, self._update_schedule_panel_ui)
+                                            return
+                                        if diff_kickoff > timedelta(hours=8) and not _game.get("report_file"):
+                                            self._log(f"🔄 [AGENDAMENTO RECUPERAÇÃO] Jogo {_game.get('team1')} x {_game.get('team2')} ({_game.get('date')}) ocorreu há >8h sem relatório publicado. Disparando auditoria imediata...")
+                                            self.after(0, lambda g_rec=_game: self._trigger_scheduled_audit(g_rec))
                                             return
 
                                         passed_tolerance = (diff_kickoff > timedelta(hours=2, minutes=30))
@@ -15174,6 +15162,9 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
 
         """Busca os próximos jogos oficiais da CBF e os insere na fila de agendamento se não existirem."""
 
+        # ✅ FIX ANTI-DEADLOCK: capturar tk.StringVar na main thread ANTES da background thread
+        default_emails_snap = self.email_recipients_var.get() if hasattr(self, "email_recipients_var") else ""
+
         def fetch_thread():
 
             try:
@@ -15233,7 +15224,7 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
 
                             "platform": evt.get("platform"),
 
-                            "emails": self.email_recipients_var.get(),
+                            "emails": default_emails_snap,
 
                             "status": "pending",
 
@@ -15989,6 +15980,9 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
     def _tick_ui(self) -> None:
 
         try:
+
+            # ✅ Drena em lote mensagens de log enfileiradas por threads de background (anti-deadlock Tkinter)
+            self._drain_ui_log_queue()
 
             # Cleanup periódico (a cada 12 horas)
 

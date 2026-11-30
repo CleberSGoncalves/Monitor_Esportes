@@ -378,13 +378,29 @@ class NBAEventsMixin:
                 widget.configure(fg_color="#334155", button_color="#1E293B")
         self.lbl_nba_status.configure(text=f"Plataforma de {game.get('match_display')} definida como: {val}")
 
+    def _set_nba_status_safe(self, msg: str) -> None:
+        """Atualiza o status label da aba NBA de forma 100% thread-safe (sempre na main thread)."""
+        def _upd():
+            try:
+                if hasattr(self, "lbl_nba_status") and self.lbl_nba_status:
+                    self.lbl_nba_status.configure(text=msg)
+            except Exception:
+                pass
+        try:
+            if threading.current_thread() is threading.main_thread():
+                _upd()
+            else:
+                self.after(0, _upd)
+        except Exception:
+            pass
+
     def _on_nba_open_gamebook(self, game: dict) -> None:
         """Baixa e abre o Game Book oficial da NBA no leitor de PDF do sistema."""
         def _worker():
-            self.lbl_nba_status.configure(text=f"Baixando Game Book de {game.get('match_display')}...")
+            self._set_nba_status_safe(f"Baixando Game Book de {game.get('match_display')}...")
             pdf = self.nba_service.download_gamebook(game)
             if pdf and os.path.exists(pdf):
-                self.lbl_nba_status.configure(text=f"✅ Game Book baixado com sucesso: {os.path.basename(pdf)}")
+                self._set_nba_status_safe(f"✅ Game Book baixado com sucesso: {os.path.basename(pdf)}")
                 os.startfile(pdf)
             else:
                 self.after(0, lambda: messagebox.showwarning(
@@ -396,13 +412,13 @@ class NBAEventsMixin:
     def _on_nba_generate_report(self, game: dict) -> None:
         """Gera o relatório oficial de auditoria em PDF da NBA em segundo plano."""
         def _worker():
-            self.lbl_nba_status.configure(text=f"Gerando relatório oficial de {game.get('match_display')}...")
+            self._set_nba_status_safe(f"Gerando relatório oficial de {game.get('match_display')}...")
             gb_path = self.nba_service.download_gamebook(game)
             parsed = self.nba_service.parse_gamebook(gb_path) if gb_path else {}
             pdf = self.nba_reporter.generate_report(game, parsed)
             if pdf and os.path.exists(pdf):
                 self._nba_reports[game.get("id")] = pdf
-                self.lbl_nba_status.configure(text=f"✅ Relatório NBA gerado: {os.path.basename(pdf)}")
+                self._set_nba_status_safe(f"✅ Relatório NBA gerado: {os.path.basename(pdf)}")
                 os.startfile(pdf)
             else:
                 self.after(0, lambda: messagebox.showerror("Erro", "Falha ao gerar o relatório PDF da NBA."))
@@ -414,19 +430,9 @@ class NBAEventsMixin:
         open_sharepoint_device_auth_modal(self, on_success=on_success)
 
     def _on_nba_sync_sharepoint(self, game: dict) -> None:
-        """Sincroniza o relatório do jogo diretamente com o SharePoint com feedback visual imediato e alertas."""
+        """Sincroniza o relatório do jogo diretamente com o SharePoint e Google Sites com feedback 100% thread-safe."""
         from modules.sharepoint_reporter import SharePointReporter, SharePointAuthRequiredError
         from gui.sharepoint_auth_modal import open_sharepoint_device_auth_modal
-
-        if not SharePointReporter.is_token_valid():
-            ans = messagebox.askyesno(
-                "Autenticação SharePoint",
-                "A sessão corporativa do SharePoint requer autorização da Microsoft.\n\n"
-                "Deseja autenticar agora via Microsoft Device Code para prosseguir com a sincronização?"
-            )
-            if ans:
-                open_sharepoint_device_auth_modal(self, on_success=lambda: self._on_nba_sync_sharepoint(game))
-            return
 
         btn_sp = game.get("_btn_sp")
         if btn_sp:
@@ -434,23 +440,23 @@ class NBAEventsMixin:
 
         def _worker():
             try:
-                self.lbl_nba_status.configure(text=f"Preparando relatório oficial de {game.get('match_display')}...")
+                self._set_nba_status_safe(f"Preparando relatório oficial de {game.get('match_display')}...")
                 gb_path = self.nba_service.download_gamebook(game) if game.get("is_finished") else None
                 parsed = self.nba_service.parse_gamebook(gb_path) if gb_path else {}
                 pdf = self.nba_reporter.generate_report(game, parsed)
                 self._nba_reports[game.get("id")] = pdf
 
-                self.lbl_nba_status.configure(text=f"Sincronizando {game.get('match_display')} com SharePoint ({game.get('platform')})...")
+                self._set_nba_status_safe(f"Sincronizando {game.get('match_display')} com SharePoint & Google Sites ({game.get('platform')})...")
                 ok = SharePointNBAReporter.sync_nba_report(pdf, game)
                 if ok:
-                    self.lbl_nba_status.configure(text=f"🎉 Sincronizado no SharePoint com sucesso: {game.get('match_display')}")
+                    self._set_nba_status_safe(f"🎉 Sincronizado com sucesso (SharePoint & Google Sites): {game.get('match_display')}")
                     if btn_sp:
                         self.after(0, lambda: btn_sp.configure(text="✅ Sincronizado", state="normal", fg_color=("#16A34A", "#15803D")))
                     status_lbl = "Auditado (99.0%)" if game.get("is_finished") else "Agendado"
                     self.after(0, lambda: messagebox.showinfo(
-                        "SharePoint NBA",
+                        "SharePoint & Google Sites NBA",
                         f"✅ SUCESSO!\n\n"
-                        f"Partida sincronizada na biblioteca 'Relatorios_de_Jogos_NBA':\n\n"
+                        f"Partida sincronizada na biblioteca 'Relatorios_de_Jogos_NBA' (SharePoint + Google Sites):\n\n"
                         f"• Jogo: {game.get('match_display')}\n"
                         f"• Data: {game.get('date_display')} às {game.get('time_brt')} BRT\n"
                         f"• Plataforma: {game.get('platform')}\n"
@@ -458,18 +464,18 @@ class NBAEventsMixin:
                         f"• Placar: {game.get('score_display')}"
                     ))
                 else:
-                    self.lbl_nba_status.configure(text=f"⚠️ Falha ao sincronizar {game.get('match_display')} no SharePoint.")
+                    self._set_nba_status_safe(f"⚠️ Falha ao sincronizar {game.get('match_display')}.")
                     if btn_sp:
                         self.after(0, lambda: btn_sp.configure(text="❌ Erro", state="normal", fg_color=("#DC2626", "#B91C1C")))
                     self.after(0, lambda: messagebox.showerror(
                         "Erro SharePoint NBA",
-                        f"❌ Falha ao sincronizar a partida no SharePoint:\n\n"
+                        f"❌ Falha ao sincronizar a partida:\n\n"
                         f"• Jogo: {game.get('match_display')}\n"
                         f"• Plataforma: {game.get('platform')}\n\n"
                         f"Verifique sua conexão ou utilize o botão '🔑 Conectar SharePoint'."
                     ))
             except SharePointAuthRequiredError:
-                self.lbl_nba_status.configure(text="⚠️ Sessão do SharePoint expirou.")
+                self._set_nba_status_safe("⚠️ Sessão do SharePoint expirou.")
                 if btn_sp:
                     self.after(0, lambda: btn_sp.configure(text="🔑 Reautenticar", state="normal", fg_color=("#D97706", "#B45309")))
                 self.after(0, lambda: [
@@ -481,10 +487,11 @@ class NBAEventsMixin:
                     open_sharepoint_device_auth_modal(self, on_success=lambda: self._on_nba_sync_sharepoint(game))
                 ])
             except Exception as e:
-                self.lbl_nba_status.configure(text=f"⚠️ Erro ao sincronizar no SharePoint: {e}")
+                err_txt = str(e)
+                self._set_nba_status_safe(f"⚠️ Erro ao sincronizar: {err_txt}")
                 if btn_sp:
                     self.after(0, lambda: btn_sp.configure(text="❌ Erro", state="normal", fg_color=("#DC2626", "#B91C1C")))
-                self.after(0, lambda: messagebox.showerror("Erro SharePoint NBA", str(e)))
+                self.after(0, lambda m=err_txt: messagebox.showerror("Erro SharePoint NBA", m))
 
         threading.Thread(target=_worker, daemon=True).start()
 
@@ -682,30 +689,34 @@ class NBAEventsMixin:
 
         def _worker():
             import time
+            from modules.portal_sync import PortalSyncManager
             total = len(target_games)
-            self.lbl_nba_status.configure(text=f"Iniciando sincronização em lote de {total} jogos da NBA...")
+            self._set_nba_status_safe(f"Iniciando sincronização em lote de {total} jogos da NBA...")
             success = 0
             for i, g in enumerate(target_games, 1):
-                self.lbl_nba_status.configure(text=f"[{i}/{total}] Processando {g.get('match_display')}...")
+                self._set_nba_status_safe(f"[{i}/{total}] Processando {g.get('match_display')}...")
                 gb_path = self.nba_service.download_gamebook(g) if g.get("is_finished") else None
                 parsed = self.nba_service.parse_gamebook(gb_path) if gb_path else {}
                 pdf = self.nba_reporter.generate_report(g, parsed)
                 self._nba_reports[g.get("id")] = pdf
-                ok = SharePointNBAReporter.sync_nba_report(pdf, g)
+                ok = SharePointNBAReporter.sync_nba_report(pdf, g, defer_portal_push=True)
                 if ok:
                     success += 1
                 time.sleep(1.5)
+            if success > 0:
+                PortalSyncManager.flush_github_batch("nba")
 
-            self.lbl_nba_status.configure(text=f"🎉 Lote concluído: {success}/{total} jogos sincronizados no SharePoint!")
-            self.after(0, lambda: messagebox.showinfo("Lote Concluído", f"{success} de {total} jogos do dia foram sincronizados no SharePoint!"))
+            self._set_nba_status_safe(f"🎉 Lote concluído: {success}/{total} jogos sincronizados no SharePoint & Google Sites!")
+            self.after(0, lambda: messagebox.showinfo("Lote Concluído", f"{success} de {total} jogos do dia foram sincronizados no SharePoint e Google Sites!"))
 
         threading.Thread(target=_worker, daemon=True).start()
 
     def _nba_publish_schedule_to_sharepoint(self) -> None:
-        """Varre a agenda da NBA (ontem, hoje e próximos dias) e publica todos os jogos na lista do SharePoint."""
+        """Varre a agenda da NBA (ontem, hoje e próximos dias) e publica todos os jogos na lista do SharePoint e Google Sites."""
         def _worker():
             import time
-            self.lbl_nba_status.configure(text="Coletando agenda oficial da NBA para publicar no SharePoint...")
+            from modules.portal_sync import PortalSyncManager
+            self._set_nba_status_safe("Coletando agenda oficial da NBA para publicar no SharePoint & Google Sites...")
             base_dt = datetime.now()
             dates_to_sync = [(base_dt + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(-1, 6)]
             all_games = []
@@ -716,17 +727,19 @@ class NBAEventsMixin:
             total = len(all_games)
             success = 0
             for idx, g in enumerate(all_games, 1):
-                self.lbl_nba_status.configure(text=f"[{idx}/{total}] Sincronizando {g.get('match_display')} ({g.get('date_display')})...")
+                self._set_nba_status_safe(f"[{idx}/{total}] Sincronizando {g.get('match_display')} ({g.get('date_display')})...")
                 gb_path = self.nba_service.download_gamebook(g) if g.get("is_finished") else None
                 parsed = self.nba_service.parse_gamebook(gb_path) if gb_path else {}
                 pdf = self.nba_reporter.generate_report(g, parsed)
-                ok = SharePointNBAReporter.sync_nba_report(pdf, g)
+                ok = SharePointNBAReporter.sync_nba_report(pdf, g, defer_portal_push=True)
                 if ok:
                     success += 1
                 time.sleep(1.5)
+            if success > 0:
+                PortalSyncManager.flush_github_batch("nba")
 
-            self.lbl_nba_status.configure(text=f"✅ Agenda publicada no SharePoint: {success}/{total} jogos sincronizados!")
-            self.after(0, lambda: messagebox.showinfo("Agenda NBA Sincronizada", f"{success} de {total} partidas da agenda da NBA foram publicadas na biblioteca 'Relatorios_de_Jogos_NBA'!"))
+            self._set_nba_status_safe(f"✅ Agenda publicada no SharePoint & Google Sites: {success}/{total} jogos sincronizados!")
+            self.after(0, lambda: messagebox.showinfo("Agenda NBA Sincronizada", f"{success} de {total} partidas da agenda da NBA foram publicadas no SharePoint e no Google Sites!"))
 
         threading.Thread(target=_worker, daemon=True).start()
 
@@ -907,12 +920,13 @@ class NBAEventsMixin:
 
         def _worker():
             import time
+            from modules.portal_sync import PortalSyncManager
             season_start = datetime(2026, 10, 20)
             now_dt = datetime.now()
             days_span = max(1, (now_dt - season_start).days + 1)
             dates = [(season_start + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(days_span + 2)]
 
-            self.lbl_nba_status.configure(text=f"Varrendo agenda completa da NBA desde 20/10 ({len(dates)} datas)...")
+            self._set_nba_status_safe(f"Varrendo agenda completa da NBA desde 20/10 ({len(dates)} datas)...")
             all_games = []
             for d_str in dates:
                 games = self.nba_service.fetch_games_for_date(d_str)
@@ -920,23 +934,25 @@ class NBAEventsMixin:
 
             total = len(all_games)
             finished_games = [g for g in all_games if g.get("is_finished")]
-            self.lbl_nba_status.configure(text=f"Encontradas {total} partidas ({len(finished_games)} finalizadas). Iniciando sincronizacao no SharePoint...")
+            self._set_nba_status_safe(f"Encontradas {total} partidas ({len(finished_games)} finalizadas). Iniciando sincronizacao...")
 
             synced_count = 0
             for idx, g in enumerate(all_games, 1):
                 m_name = g.get("match_display", "")
                 d_disp = g.get("date_display", "")
-                self.lbl_nba_status.configure(text=f"[{idx}/{total}] Processando {m_name} ({d_disp})...")
+                self._set_nba_status_safe(f"[{idx}/{total}] Processando {m_name} ({d_disp})...")
 
                 gb_path = self.nba_service.download_gamebook(g) if g.get("is_finished") else None
                 parsed = self.nba_service.parse_gamebook(gb_path) if gb_path else {}
                 pdf = self.nba_reporter.generate_report(g, parsed)
-                ok = SharePointNBAReporter.sync_nba_report(pdf, g)
+                ok = SharePointNBAReporter.sync_nba_report(pdf, g, defer_portal_push=True)
                 if ok:
                     synced_count += 1
                 time.sleep(1.2)
+            if synced_count > 0:
+                PortalSyncManager.flush_github_batch("nba")
 
-            self.lbl_nba_status.configure(text=f"🎉 Temporada NBA sincronizada com sucesso: {synced_count}/{total} partidas no SharePoint!")
+            self._set_nba_status_safe(f"🎉 Temporada NBA sincronizada com sucesso: {synced_count}/{total} partidas!")
             self.after(0, lambda: messagebox.showinfo(
                 "Temporada NBA Sincronizada",
                 f"🎉 SUCESSO!\n\n"

@@ -18,21 +18,20 @@ def publish_release():
         return False
 
     repo = "CleberSGoncalves/Monitor_Esportes"
-    tag = "v2.5.27"
-    release_name = "v2.5.27 - Sincronização Automática em Tempo Real com o Google Sites (Futebol, YouTube e NBA)"
+    tag = "v2.5.28"
+    release_name = "v2.5.28 - Correção Definitiva Anti-Travamento da GUI, Agenda CBF Dezembro 2026 e Relatório FDS"
     body = (
-        "### Novidades da versão v2.5.27:\n"
-        "- 🌐 **Publicação Direta e em Tempo Real no Google Sites a partir do `.exe`**:\n"
-        "  - `PortalSyncManager` agora publica automaticamente via GitHub Git Data API (commit atômico único com o PDF + índice ao vivo `docs/reports/index_<cat>.json`), funcionando em qualquer máquina com o executável standalone sem depender de `git` instalado.\n"
-        "  - Cobre 100% das 3 bibliotecas oficiais: **Relatórios de Jogos (Futebol)**, **Relatório Jogos YouTube** e **Relatórios de Jogos NBA**.\n"
-        "  - Suporte a publicação em lote atômica (`flush_github_batch`) para os jogos agendados da NBA.\n"
-        "- 🛡️ **Autonomia Total (Independência do SharePoint)**:\n"
-        "  - Os 3 reporters (`SharePointReporter`, `SharePointYouTubeReporter`, `SharePointNBAReporter`) agora publicam no Google Sites de forma paralela e independente — mesmo que o SharePoint sofra 429/throttling ou indisponibilidade.\n"
-        "- 🎯 **Correção de Metadados 1:1 (Data/Hora BRT, Placar e Plataforma)**:\n"
-        "  - Todos os 3 reporters agora propagam a data/hora REAL do jogo em BRT (não mais `datetime.now()`), nome completo da partida, placar real/agendado e plataforma dinâmica.\n"
-        "- ⚡ **Portal Web (Google Sites) com Atualização Ao Vivo (Live Fetch)**:\n"
-        "  - O portal consulta os índices JSON leves ao vivo automaticamente ao abrir e ao trocar de biblioteca (e traz botão `🔄 Atualizar Lista`), além de fallback automático para PDFs recém-publicados.\n"
-        "  - Backfill completo 1:1 realizado: **40 Futebol**, **132 YouTube** e **228 NBA** (até 30/11/2026).\n"
+        "### Novidades da versão v2.5.28:\n"
+        "- 🛡️ **Correção Definitiva de Travamentos ('Não está respondendo') no Windows Tkinter**:\n"
+        "  - Eliminados **100% (44/44)** os acessos diretos a `tk.Variable` e widgets Tkinter de dentro de threads de background (causa raiz de deadlocks no `tcl86t.dll`), incluindo o watchdog de 5 segundos em `reporte_eventos_mixin.py`, 23 acessos em `main_gui.py` e 20 em `nba_events_mixin.py`.\n"
+        "  - Novo sistema de logs 100% thread-safe via `queue.Queue` com drenagem em lote no `_tick_ui()` e poda automática de buffer (máx. 2.000 linhas) para operação contínua 24/7 sem degradação.\n"
+        "- 📅 **Agenda CBF Atualizada (Dezembro 2026 — Brasileirão 38ª Rodada + Final Copa do Brasil)**:\n"
+        "  - Inclusão dos próximos jogos oficiais homologados: **Vasco da Gama x Vitória** (02/12 21:30 — Amazon Prime), **Athletico-PR x São Paulo** (02/12 21:30 — CazéTV) e **Grêmio x Palmeiras — FINAL Copa do Brasil** (06/12 16:00 — Amazon Prime).\n"
+        "  - `get_upcoming_matches()` agora sempre mescla a tabela oficial com o cache local (evitando fila vazia quando o cache anterior expira) e popula automaticamente a Fila de Agendamentos 3s após abrir o aplicativo.\n"
+        "  - Mural de **Últimos Jogos** ordenado do mais recente para o mais antigo (eliminando os jogos antigos de agosto do topo).\n"
+        "- ⚡ **Recuperação Automática de Jogos do Fim de Semana + Publicação Corinthians x Grêmio (29/11)**:\n"
+        "  - Corrigida regra do agendador que arquivava jogos >8h sem relatório como `expired`; agora recupera automaticamente jogos pendentes de até 7 dias.\n"
+        "  - Relatório oficial de **Corinthians 3 x 1 Grêmio (29/11/2026 18:30 — Amazon Prime Video)** gerado e publicado simultaneamente no SharePoint e no Google Sites.\n"
     )
 
     headers = {

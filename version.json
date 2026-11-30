@@ -1,5 +1,5 @@
 {
-  "version": "2.5.27",
-  "download_url": "https://github.com/CleberSGoncalves/Monitor_Esportes/releases/download/v2.5.27/Monitor_Esportes.exe",
-  "changelog": "v2.5.27: Publicação automática e em tempo real no Google Sites (GitHub Pages) diretamente pelo aplicativo (.exe) para TODAS as 3 bibliotecas de relatórios (Futebol, YouTube e NBA) via GitHub Git Data API em commit atômico. Independência total do SharePoint (publica no Google Sites mesmo se o SharePoint falhar), correção dos metadados reais (Data_Hora em BRT, Placar real, Partida completa e Plataforma dinâmica na NBA), backfill 1:1 de todos os 400 relatórios (40 Futebol, 132 YouTube, 228 NBA até 30/11) e atualização ao vivo (live fetch + botão Atualizar Lista) no Portal Web."
+  "version": "2.5.28",
+  "download_url": "https://github.com/CleberSGoncalves/Monitor_Esportes/releases/download/v2.5.28/Monitor_Esportes.exe",
+  "changelog": "v2.5.28: Correção definitiva de travamentos ('Não está respondendo') na interface gráfica eliminando 100% dos 44 acessos diretos a tk.Variable/widgets fora da thread principal (incluindo o watchdog de 5s da aba Reporte de Eventos, fila thread-safe de logs com queue.Queue e poda automática de buffer de texto). Atualização oficial da agenda CBF com os próximos jogos de Dezembro 2026 (38ª Rodada Brasileirão 02/12 e Final da Copa do Brasil 06/12), ordenação decrescente do mural de Últimos Jogos (fim dos chips antigos de agosto), recuperação automática pós-queda de jogos do fim de semana e publicação oficial de Corinthians 3x1 Grêmio (29/11) no SharePoint e Google Sites."
 }

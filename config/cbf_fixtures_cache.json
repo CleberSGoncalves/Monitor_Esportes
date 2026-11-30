@@ -1,56 +1,29 @@
 [
   {
     "comp": "Brasileirão Série A",
-    "team1": "Mirassol",
-    "team2": "Atlético-MG",
-    "date": "14/11/2026",
-    "time": "18:30",
+    "team1": "Vasco da Gama",
+    "team2": "Vitória",
+    "date": "02/12/2026",
+    "time": "21:30",
     "platform": "Amazon Prime",
-    "tag": "🔥 Transmissão Exclusiva (Amazon Prime - Coluna 4)"
+    "tag": "🔥 38ª Rodada (Amazon Prime - Exclusivo Coluna 4)"
   },
   {
     "comp": "Brasileirão Série A",
-    "team1": "Coritiba",
-    "team2": "Santos",
-    "date": "18/11/2026",
-    "time": "19:30",
-    "platform": "CazéTV",
-    "tag": "📺 Transmissão Oficial (CazéTV - Coluna 5)"
-  },
-  {
-    "comp": "Brasileirão Série A",
-    "team1": "Fluminense",
-    "team2": "Mirassol",
-    "date": "22/11/2026",
-    "time": "18:30",
-    "platform": "CazéTV",
-    "tag": "📺 Transmissão Oficial (CazéTV - Coluna 5)"
-  },
-  {
-    "comp": "Brasileirão Série A",
-    "team1": "Botafogo",
+    "team1": "Athletico-PR",
     "team2": "São Paulo",
-    "date": "23/11/2026",
-    "time": "20:00",
-    "platform": "Amazon Prime",
-    "tag": "🔥 Transmissão Exclusiva (Amazon Prime - Coluna 4)"
-  },
-  {
-    "comp": "Brasileirão Série A",
-    "team1": "Chapecoense",
-    "team2": "Palmeiras",
-    "date": "24/11/2026",
-    "time": "18:00",
+    "date": "02/12/2026",
+    "time": "21:30",
     "platform": "CazéTV",
-    "tag": "📺 Transmissão Oficial (CazéTV - Coluna 5)"
+    "tag": "📺 38ª Rodada (CazéTV / YouTube - Coluna 5)"
   },
   {
-    "comp": "Brasileirão Série A",
-    "team1": "Corinthians",
-    "team2": "Grêmio",
-    "date": "29/11/2026",
-    "time": "18:30",
+    "comp": "Copa do Brasil",
+    "team1": "Grêmio",
+    "team2": "Palmeiras",
+    "date": "06/12/2026",
+    "time": "16:00",
     "platform": "Amazon Prime",
-    "tag": "🔥 Transmissão Exclusiva (Amazon Prime - Coluna 4)"
+    "tag": "🏆 FINAL Copa do Brasil (Amazon Prime - Jogo Único)"
   }
 ]

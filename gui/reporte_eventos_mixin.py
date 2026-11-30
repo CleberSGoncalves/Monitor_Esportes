@@ -336,6 +336,8 @@ class ReporteEventosMixin:
         self.re_auto_busca_var = ctk.BooleanVar(value=bool(cfg_xml.get("check_automatico_Evento", True)))
         self.re_somente_relatorio_var = ctk.BooleanVar(value=bool(cfg_xml.get("somente_relatorio", True)))
         self.re_modulo_ativo_var = ctk.BooleanVar(value=bool(cfg_xml.get("modulo_ativo", True)))
+        # Flag Python puro thread-safe (lida pelo _watchdog_loop sem acessar tk.BooleanVar fora da main thread)
+        self._re_modulo_ativo_flag = bool(cfg_xml.get("modulo_ativo", True))
 
         # Plataformas ativas
         plats = carrega_config_xml("config.xml", "plataformas") or {}
@@ -530,6 +532,7 @@ class ReporteEventosMixin:
     def _on_re_toggle_modulo_ativo(self) -> None:
         """Acionado ao alternar a chave liga/desliga da funcionalidade da aba Reporte de Eventos."""
         ativo = bool(self.re_modulo_ativo_var.get())
+        self._re_modulo_ativo_flag = ativo
         logger.info(f"[ReporteEventos] Chave da aba Reporte de Eventos alterada: ativo={ativo}")
 
         if hasattr(self, "re_switch_ativo") and self.re_switch_ativo:
@@ -1642,7 +1645,8 @@ class ReporteEventosMixin:
             while True:
                 time.sleep(5)
                 try:
-                    if getattr(self, "re_modulo_ativo_var", None) and not self.re_modulo_ativo_var.get():
+                    # ✅ FIX ANTI-DEADLOCK: ler flag Python pura em vez de tk.BooleanVar.get() fora da main thread
+                    if not getattr(self, "_re_modulo_ativo_flag", True):
                         tempo_inicial = None
                         continue
                     is_rodando = getattr(self, "re_is_running", False)

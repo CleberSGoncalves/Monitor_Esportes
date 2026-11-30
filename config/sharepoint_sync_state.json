@@ -1,5 +1,5 @@
 {
-  "last_scan_utc": "2026-11-30T12:22:15.652115+00:00",
+  "last_scan_utc": "2026-11-30T18:12:11.369472+00:00",
   "lists": {
     "Cadastro - Hosts": {
       "id": "f61d5727-9464-4d1e-9deb-133741ec64ee",
@@ -25,11 +25,11 @@
     },
     "Documentos": {
       "id": "e6769e9f-0ad8-40ef-8b19-20c9e5f87b7e",
-      "lastModifiedDateTime": "2026-11-30T11:38:01Z",
-      "last_synced_modified": "2026-11-30T11:38:01Z",
-      "last_synced_at": "2026-11-30T11:42:06.560375+00:00",
-      "inserted_count": 3,
-      "updated_count": 47
+      "lastModifiedDateTime": "2026-11-30T17:58:37Z",
+      "last_synced_modified": "2026-11-30T17:58:37Z",
+      "last_synced_at": "2026-11-30T18:02:18.058045+00:00",
+      "inserted_count": 0,
+      "updated_count": 50
     },
     "Acesso Remote Control - America Central": {
       "id": "16cdc917-70ce-4477-af69-30e6405e3294",
@@ -157,9 +157,9 @@
     },
     "Metas": {
       "id": "5472a98e-c67f-402f-a84f-827a4bf2d949",
-      "lastModifiedDateTime": "2026-11-30T12:21:04Z",
-      "last_synced_modified": "2026-11-30T12:21:04Z",
-      "last_synced_at": "2026-11-30T12:22:08.024399+00:00",
+      "lastModifiedDateTime": "2026-11-30T13:46:46Z",
+      "last_synced_modified": "2026-11-30T13:46:46Z",
+      "last_synced_at": "2026-11-30T13:47:08.828136+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -211,17 +211,17 @@
     },
     "Relatorio Jogos Youtube": {
       "id": "f524737d-87c4-4c65-b540-d6583eda61d9",
-      "lastModifiedDateTime": "2026-11-28T00:38:32Z",
-      "last_synced_modified": "2026-11-28T00:38:32Z",
-      "last_synced_at": "2026-11-28T00:43:44.234222+00:00",
+      "lastModifiedDateTime": "2026-11-30T18:06:43Z",
+      "last_synced_modified": "2026-11-30T18:06:43Z",
+      "last_synced_at": "2026-11-30T18:07:18.247024+00:00",
       "inserted_count": 1,
       "updated_count": 49
     },
     "SLA": {
       "id": "5c5c3222-0458-4ddc-8d65-db00e377af1a",
-      "lastModifiedDateTime": "2026-11-30T11:48:42Z",
-      "last_synced_modified": "2026-11-30T11:48:42Z",
-      "last_synced_at": "2026-11-30T11:53:19.466935+00:00",
+      "lastModifiedDateTime": "2026-11-30T18:12:05Z",
+      "last_synced_modified": "2026-11-30T18:12:05Z",
+      "last_synced_at": "2026-11-30T18:12:09.308579+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -241,17 +241,17 @@
     },
     "Relatorios_de_Jogos_NBA": {
       "id": "fa332a4b-5c46-433f-953d-e0534a9f5ecd",
-      "lastModifiedDateTime": "2026-11-30T12:22:02Z",
-      "last_synced_modified": "2026-11-30T12:22:02Z",
-      "last_synced_at": "2026-11-30T12:22:11.868758+00:00",
-      "inserted_count": 22,
-      "updated_count": 28
+      "lastModifiedDateTime": "2026-11-30T18:12:04Z",
+      "last_synced_modified": "2026-11-30T18:12:04Z",
+      "last_synced_at": "2026-11-30T18:12:11.369472+00:00",
+      "inserted_count": 0,
+      "updated_count": 50
     },
     "Redmine": {
       "id": "dead8ceb-e9b7-455b-8b4f-e235127d956b",
-      "lastModifiedDateTime": "2026-11-30T12:21:29Z",
-      "last_synced_modified": "2026-11-30T12:21:29Z",
-      "last_synced_at": "2026-11-30T12:22:15.652115+00:00",
+      "lastModifiedDateTime": "2026-11-30T17:00:08Z",
+      "last_synced_modified": "2026-11-30T17:00:08Z",
+      "last_synced_at": "2026-11-30T17:03:16.197281+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -265,11 +265,11 @@
     },
     "Relatorios_de_Jogos": {
       "id": "ae3e2afa-d937-41ad-af48-ecd65fd86143",
-      "lastModifiedDateTime": "2026-11-27T13:25:02Z",
-      "last_synced_modified": "2026-11-27T13:25:02Z",
-      "last_synced_at": "2026-11-27T13:27:09.839788+00:00",
+      "lastModifiedDateTime": "2026-11-30T17:56:05Z",
+      "last_synced_modified": "2026-11-30T17:56:05Z",
+      "last_synced_at": "2026-11-30T18:02:27.476307+00:00",
       "inserted_count": 0,
-      "updated_count": 40
+      "updated_count": 42
     },
     "Extensões de Modelo da Web": {
       "id": "501d906f-64a6-401b-9a90-f6e2c82da5fd",
@@ -287,33 +287,33 @@
     },
     "Programação de eventos - Streaming": {
       "id": "f7e25960-cf15-4ed8-b88c-bf607dc90a0f",
-      "lastModifiedDateTime": "2026-11-29T12:00:01Z",
-      "last_synced_modified": "2026-11-29T12:00:01Z",
-      "last_synced_at": "2026-11-29T12:02:09.680805+00:00",
-      "inserted_count": 0,
-      "updated_count": 50
+      "lastModifiedDateTime": "2026-11-30T18:06:57Z",
+      "last_synced_modified": "2026-11-30T18:06:57Z",
+      "last_synced_at": "2026-11-30T18:07:14.521736+00:00",
+      "inserted_count": 1,
+      "updated_count": 49
     },
     "Painel de gestão de serviços dos CS": {
       "id": "2e2afc16-dfd6-4277-a16c-cd78bdd2e769",
-      "lastModifiedDateTime": "2026-11-30T12:22:03Z",
-      "last_synced_modified": "2026-11-30T12:22:03Z",
-      "last_synced_at": "2026-11-30T12:22:09.881855+00:00",
-      "inserted_count": 0,
-      "updated_count": 50
+      "lastModifiedDateTime": "2026-11-30T18:06:32Z",
+      "last_synced_modified": "2026-11-30T18:06:32Z",
+      "last_synced_at": "2026-11-30T18:07:16.376721+00:00",
+      "inserted_count": 5,
+      "updated_count": 45
     },
     "Painel de Ocorrências": {
       "id": "9d23cb01-b29c-45e6-9ae7-cfac1d1dd598",
-      "lastModifiedDateTime": "2026-11-30T10:51:14Z",
-      "last_synced_modified": "2026-11-30T10:51:14Z",
-      "last_synced_at": "2026-11-30T10:53:20.213296+00:00",
+      "lastModifiedDateTime": "2026-11-30T13:13:53Z",
+      "last_synced_modified": "2026-11-30T13:13:53Z",
+      "last_synced_at": "2026-11-30T13:18:51.567980+00:00",
       "inserted_count": 1,
       "updated_count": 49
     },
     "Monitoramento de Canais CS": {
       "id": "b0ffcdd7-a0e7-4eb0-a5e8-e2142776b8eb",
-      "lastModifiedDateTime": "2026-11-30T12:21:17Z",
-      "last_synced_modified": "2026-11-30T12:21:17Z",
-      "last_synced_at": "2026-11-30T12:22:13.644452+00:00",
+      "lastModifiedDateTime": "2026-11-30T18:06:11Z",
+      "last_synced_modified": "2026-11-30T18:06:11Z",
+      "last_synced_at": "2026-11-30T18:07:21.980360+00:00",
       "inserted_count": 0,
       "updated_count": 50
     },
@@ -327,9 +327,9 @@
     },
     "Contato Técnico de Hospedeiros": {
       "id": "9f02aa6a-fb0c-4d6c-a2f6-f80708bbadac",
-      "lastModifiedDateTime": "2026-11-25T01:45:26Z",
-      "last_synced_modified": "2026-11-25T01:45:26Z",
-      "last_synced_at": "2026-11-25T01:47:11.474157+00:00",
+      "lastModifiedDateTime": "2026-11-30T18:06:51Z",
+      "last_synced_modified": "2026-11-30T18:06:51Z",
+      "last_synced_at": "2026-11-30T18:07:24.902535+00:00",
       "inserted_count": 0,
       "updated_count": 50
     }
@@ -427,9 +427,9 @@
     },
     "Relatorio Jogos Youtube": {
       "id": "b!R5fko7abk0yZMN2ibI0QUFX-yDT-LPxOjOApWP13XuB9cyT1xIdlTLVA1lg-2mHZ",
-      "lastModifiedDateTime": "2026-11-28T00:38:30Z",
-      "last_synced_modified": "2026-11-28T00:38:30Z",
-      "last_synced_at": "2026-11-28T00:47:10.171842+00:00"
+      "lastModifiedDateTime": "2026-11-30T18:06:41Z",
+      "last_synced_modified": "2026-11-30T18:06:41Z",
+      "last_synced_at": "2026-11-30T18:07:24.902535+00:00"
     },
     "SLA": {
       "id": "b!R5fko7abk0yZMN2ibI0QUFX-yDT-LPxOjOApWP13XuAiMlxcWATcTY1l2wDjd68a",
@@ -451,424 +451,149 @@
     },
     "Relatorios_de_Jogos_NBA": {
       "id": "b!R5fko7abk0yZMN2ibI0QUFX-yDT-LPxOjOApWP13XuBLKjP6Rlw_Q5U94FNKn17N",
-      "lastModifiedDateTime": "2026-11-30T12:22:01Z",
-      "last_synced_modified": "2026-11-30T12:22:01Z",
-      "last_synced_at": "2026-11-30T12:22:15.652115+00:00"
+      "lastModifiedDateTime": "2026-11-30T12:22:05Z",
+      "last_synced_modified": "2026-11-30T12:22:05Z",
+      "last_synced_at": "2026-11-30T12:27:19.758703+00:00"
     },
     "Relatorios_de_Jogos": {
       "id": "b!R5fko7abk0yZMN2ibI0QUFX-yDT-LPxOjOApWP13XuD6Kj6uN9mtQa9I7NZf2GFD",
-      "lastModifiedDateTime": "2026-11-27T11:17:43Z",
-      "last_synced_modified": "2026-11-27T11:17:43Z",
-      "last_synced_at": "2026-11-27T11:23:58.198219+00:00"
+      "lastModifiedDateTime": "2026-11-30T15:52:15Z",
+      "last_synced_modified": "2026-11-30T15:52:15Z",
+      "last_synced_at": "2026-11-30T15:58:45.084910+00:00"
     }
   },
   "sync_history": [
     {
-      "timestamp": "2026-11-30T08:17:08.722805+00:00",
+      "timestamp": "2026-11-30T14:07:16.346074+00:00",
       "lists_synced": [
         "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 2,
-      "items_updated": 98
-    },
-    {
-      "timestamp": "2026-11-30T08:22:09.700082+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T08:27:07.630611+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 17,
-      "items_updated": 83
-    },
-    {
-      "timestamp": "2026-11-30T08:33:17.637225+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 44,
-      "items_updated": 56
-    },
-    {
-      "timestamp": "2026-11-30T08:37:08.319095+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 1,
-      "items_updated": 99
-    },
-    {
-      "timestamp": "2026-11-30T08:42:08.736521+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 2,
-      "items_updated": 98
-    },
-    {
-      "timestamp": "2026-11-30T08:47:10.451184+00:00",
-      "lists_synced": [
-        "Documentos",
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 35,
-      "items_updated": 115
-    },
-    {
-      "timestamp": "2026-11-30T08:52:46.015082+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 50
-    },
-    {
-      "timestamp": "2026-11-30T08:57:11.110739+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 3,
-      "items_updated": 97
-    },
-    {
-      "timestamp": "2026-11-30T09:02:09.185601+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 3,
-      "items_updated": 97
-    },
-    {
-      "timestamp": "2026-11-30T09:07:09.577237+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 3,
-      "items_updated": 97
-    },
-    {
-      "timestamp": "2026-11-30T09:13:01.794774+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T09:17:41.344401+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 4,
-      "items_updated": 96
-    },
-    {
-      "timestamp": "2026-11-30T09:22:09.149592+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T09:27:08.347750+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T09:32:47.683763+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 6,
-      "items_updated": 94
-    },
-    {
-      "timestamp": "2026-11-30T09:39:38.068027+00:00",
-      "lists_synced": [
-        "Monitoramento de Canais CS",
-        "Painel de gestão de serviços dos CS"
-      ],
-      "items_inserted": 2,
-      "items_updated": 98
-    },
-    {
-      "timestamp": "2026-11-30T09:42:09.761262+00:00",
-      "lists_synced": [
-        "Documentos",
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 1,
-      "items_updated": 149
-    },
-    {
-      "timestamp": "2026-11-30T09:47:08.695172+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 2,
-      "items_updated": 98
-    },
-    {
-      "timestamp": "2026-11-30T09:52:59.801728+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 4,
-      "items_updated": 96
-    },
-    {
-      "timestamp": "2026-11-30T09:57:19.572758+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 1,
-      "items_updated": 99
-    },
-    {
-      "timestamp": "2026-11-30T10:03:25.291413+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 1,
-      "items_updated": 99
-    },
-    {
-      "timestamp": "2026-11-30T10:10:27.087784+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 6,
-      "items_updated": 94
-    },
-    {
-      "timestamp": "2026-11-30T10:14:06.888536+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 4,
-      "items_updated": 96
-    },
-    {
-      "timestamp": "2026-11-30T10:19:37.644531+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 1,
-      "items_updated": 99
-    },
-    {
-      "timestamp": "2026-11-30T10:24:07.040973+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "SLA",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 150
-    },
-    {
-      "timestamp": "2026-11-30T10:28:03.093712+00:00",
-      "lists_synced": [
-        "Documentos",
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 150
-    },
-    {
-      "timestamp": "2026-11-30T10:32:54.616651+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS"
-      ],
-      "items_inserted": 5,
-      "items_updated": 45
-    },
-    {
-      "timestamp": "2026-11-30T10:38:21.809497+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 2,
-      "items_updated": 98
-    },
-    {
-      "timestamp": "2026-11-30T10:42:54.692931+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 6,
-      "items_updated": 94
-    },
-    {
-      "timestamp": "2026-11-30T10:47:08.201705+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 1,
-      "items_updated": 99
-    },
-    {
-      "timestamp": "2026-11-30T10:53:22.018074+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Painel de Ocorrências",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 4,
-      "items_updated": 146
-    },
-    {
-      "timestamp": "2026-11-30T10:57:42.867423+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T11:02:19.719811+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T11:07:08.845706+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 8,
-      "items_updated": 92
-    },
-    {
-      "timestamp": "2026-11-30T11:13:09.421498+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 3,
-      "items_updated": 97
-    },
-    {
-      "timestamp": "2026-11-30T11:20:41.477957+00:00",
-      "lists_synced": [
-        "Monitoramento de Canais CS",
-        "Painel de gestão de serviços dos CS"
-      ],
-      "items_inserted": 0,
-      "items_updated": 100
-    },
-    {
-      "timestamp": "2026-11-30T11:22:13.663385+00:00",
-      "lists_synced": [
-        "Documentos",
-        "Painel de gestão de serviços dos CS",
-        "SLA",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 15,
-      "items_updated": 185
-    },
-    {
-      "timestamp": "2026-11-30T11:27:28.822067+00:00",
-      "lists_synced": [
-        "Documentos",
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 20,
-      "items_updated": 130
-    },
-    {
-      "timestamp": "2026-11-30T11:33:03.590736+00:00",
-      "lists_synced": [
-        "Links de Internet dos Parceiros",
-        "Configurações de Rede do CS",
-        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
         "Monitoramento de Canais CS",
         "Redmine",
-        "Contatos de Antenistas"
+        "Relatorios_de_Jogos"
       ],
-      "items_inserted": 48,
-      "items_updated": 207
+      "items_inserted": 1,
+      "items_updated": 240
     },
     {
-      "timestamp": "2026-11-30T11:38:50.298981+00:00",
-      "lists_synced": [
-        "Mapeamento de Rede do CPD",
-        "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 69,
-      "items_updated": 77
-    },
-    {
-      "timestamp": "2026-11-30T11:42:11.943832+00:00",
+      "timestamp": "2026-11-30T14:12:30.429249+00:00",
       "lists_synced": [
         "Documentos",
         "Painel de gestão de serviços dos CS",
-        "SLA",
-        "Monitoramento de Canais CS"
-      ],
-      "items_inserted": 4,
-      "items_updated": 196
-    },
-    {
-      "timestamp": "2026-11-30T11:47:09.988943+00:00",
-      "lists_synced": [
-        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
         "Monitoramento de Canais CS",
         "Redmine"
       ],
-      "items_inserted": 5,
-      "items_updated": 145
+      "items_inserted": 9,
+      "items_updated": 241
     },
     {
-      "timestamp": "2026-11-30T11:53:23.161541+00:00",
+      "timestamp": "2026-11-30T14:18:51.632353+00:00",
+      "lists_synced": [
+        "Monitoramento de Canais CS",
+        "Painel de gestão de serviços dos CS"
+      ],
+      "items_inserted": 0,
+      "items_updated": 100
+    },
+    {
+      "timestamp": "2026-11-30T14:24:09.570059+00:00",
       "lists_synced": [
         "Painel de gestão de serviços dos CS",
-        "SLA",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 50,
+      "items_updated": 191
+    },
+    {
+      "timestamp": "2026-11-30T14:27:13.328822+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 0,
+      "items_updated": 241
+    },
+    {
+      "timestamp": "2026-11-30T14:32:23.087572+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 6,
+      "items_updated": 235
+    },
+    {
+      "timestamp": "2026-11-30T14:38:19.318036+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 0,
+      "items_updated": 241
+    },
+    {
+      "timestamp": "2026-11-30T14:42:15.191165+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 0,
+      "items_updated": 241
+    },
+    {
+      "timestamp": "2026-11-30T14:47:14.297189+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 2,
+      "items_updated": 239
+    },
+    {
+      "timestamp": "2026-11-30T14:52:13.162587+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 3,
+      "items_updated": 238
+    },
+    {
+      "timestamp": "2026-11-30T14:58:51.411870+00:00",
+      "lists_synced": [
+        "Monitoramento de Canais CS",
+        "Painel de gestão de serviços dos CS"
+      ],
+      "items_inserted": 2,
+      "items_updated": 98
+    },
+    {
+      "timestamp": "2026-11-30T15:02:17.026518+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
         "Monitoramento de Canais CS",
         "Redmine"
       ],
@@ -876,37 +601,259 @@
       "items_updated": 200
     },
     {
-      "timestamp": "2026-11-30T11:57:32.421673+00:00",
+      "timestamp": "2026-11-30T15:07:12.036628+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 1,
+      "items_updated": 190
+    },
+    {
+      "timestamp": "2026-11-30T15:12:13.731313+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 1,
+      "items_updated": 190
+    },
+    {
+      "timestamp": "2026-11-30T15:18:47.529510+00:00",
+      "lists_synced": [
+        "Monitoramento de Canais CS",
+        "Painel de gestão de serviços dos CS"
+      ],
+      "items_inserted": 1,
+      "items_updated": 99
+    },
+    {
+      "timestamp": "2026-11-30T15:22:17.215515+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 1,
+      "items_updated": 290
+    },
+    {
+      "timestamp": "2026-11-30T15:27:13.128586+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 0,
+      "items_updated": 241
+    },
+    {
+      "timestamp": "2026-11-30T15:32:11.702574+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 1,
+      "items_updated": 190
+    },
+    {
+      "timestamp": "2026-11-30T15:38:41.180103+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 4,
+      "items_updated": 287
+    },
+    {
+      "timestamp": "2026-11-30T15:42:19.239348+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 2,
+      "items_updated": 289
+    },
+    {
+      "timestamp": "2026-11-30T15:47:13.511133+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 5,
+      "items_updated": 236
+    },
+    {
+      "timestamp": "2026-11-30T15:52:12.026188+00:00",
+      "lists_synced": [
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 0,
+      "items_updated": 191
+    },
+    {
+      "timestamp": "2026-11-30T15:58:45.084910+00:00",
+      "lists_synced": [
+        "Monitoramento de Canais CS",
+        "Painel de gestão de serviços dos CS"
+      ],
+      "items_inserted": 3,
+      "items_updated": 97
+    },
+    {
+      "timestamp": "2026-11-30T16:02:19.957973+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 2,
+      "items_updated": 240
+    },
+    {
+      "timestamp": "2026-11-30T16:07:14.360018+00:00",
+      "lists_synced": [
+        "Documentos",
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine"
+      ],
+      "items_inserted": 4,
+      "items_updated": 246
+    },
+    {
+      "timestamp": "2026-11-30T16:12:11.622308+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Redmine"
+      ],
+      "items_inserted": 1,
+      "items_updated": 149
+    },
+    {
+      "timestamp": "2026-11-30T16:18:18.135765+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine"
+      ],
+      "items_inserted": 0,
+      "items_updated": 200
+    },
+    {
+      "timestamp": "2026-11-30T16:22:12.857310+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine"
+      ],
+      "items_inserted": 0,
+      "items_updated": 200
+    },
+    {
+      "timestamp": "2026-11-30T16:27:13.950847+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine"
+      ],
+      "items_inserted": 0,
+      "items_updated": 200
+    },
+    {
+      "timestamp": "2026-11-30T16:32:10.080704+00:00",
       "lists_synced": [
         "Painel de gestão de serviços dos CS",
         "Monitoramento de Canais CS",
         "Redmine"
       ],
-      "items_inserted": 2,
-      "items_updated": 148
+      "items_inserted": 10,
+      "items_updated": 140
     },
     {
-      "timestamp": "2026-11-30T12:02:16.370210+00:00",
+      "timestamp": "2026-11-30T16:37:11.585821+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Redmine"
+      ],
+      "items_inserted": 0,
+      "items_updated": 200
+    },
+    {
+      "timestamp": "2026-11-30T16:44:47.435240+00:00",
       "lists_synced": [
         "Painel de gestão de serviços dos CS",
         "Monitoramento de Canais CS",
         "Redmine"
       ],
-      "items_inserted": 2,
-      "items_updated": 148
+      "items_inserted": 0,
+      "items_updated": 100
     },
     {
-      "timestamp": "2026-11-30T12:07:20.239939+00:00",
+      "timestamp": "2026-11-30T16:47:10.943569+00:00",
       "lists_synced": [
         "Painel de gestão de serviços dos CS",
         "Monitoramento de Canais CS",
         "Redmine"
+      ],
+      "items_inserted": 0,
+      "items_updated": 150
+    },
+    {
+      "timestamp": "2026-11-30T16:52:15.498260+00:00",
+      "lists_synced": [
+        "Programação de eventos - Streaming",
+        "Painel de gestão de serviços dos CS",
+        "Monitoramento de Canais CS"
       ],
       "items_inserted": 5,
       "items_updated": 145
     },
     {
-      "timestamp": "2026-11-30T12:12:54.366993+00:00",
+      "timestamp": "2026-11-30T16:57:34.513298+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 0,
+      "items_updated": 100
+    },
+    {
+      "timestamp": "2026-11-30T17:03:16.197281+00:00",
       "lists_synced": [
         "Painel de gestão de serviços dos CS",
         "Monitoramento de Canais CS",
@@ -916,27 +863,147 @@
       "items_updated": 149
     },
     {
-      "timestamp": "2026-11-30T12:18:46.646622+00:00",
+      "timestamp": "2026-11-30T17:07:10.728223+00:00",
       "lists_synced": [
-        "Metas",
         "Painel de gestão de serviços dos CS",
-        "Monitoramento de Canais CS",
-        "Redmine"
+        "Monitoramento de Canais CS"
       ],
       "items_inserted": 1,
-      "items_updated": 199
+      "items_updated": 99
     },
     {
-      "timestamp": "2026-11-30T12:22:15.652115+00:00",
+      "timestamp": "2026-11-30T17:12:14.752563+00:00",
       "lists_synced": [
-        "Metas",
+        "Programação de eventos - Streaming",
+        "Painel de gestão de serviços dos CS",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 1,
+      "items_updated": 149
+    },
+    {
+      "timestamp": "2026-11-30T17:17:08.796178+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 14,
+      "items_updated": 86
+    },
+    {
+      "timestamp": "2026-11-30T17:24:07.019440+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 2,
+      "items_updated": 98
+    },
+    {
+      "timestamp": "2026-11-30T17:27:15.688207+00:00",
+      "lists_synced": [
+        "Programação de eventos - Streaming",
+        "Painel de gestão de serviços dos CS",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 2,
+      "items_updated": 148
+    },
+    {
+      "timestamp": "2026-11-30T17:32:15.890646+00:00",
+      "lists_synced": [
+        "Programação de eventos - Streaming",
+        "Painel de gestão de serviços dos CS",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 8,
+      "items_updated": 142
+    },
+    {
+      "timestamp": "2026-11-30T17:37:39.220916+00:00",
+      "lists_synced": [
+        "Painel de gestão de serviços dos CS"
+      ],
+      "items_inserted": 1,
+      "items_updated": 49
+    },
+    {
+      "timestamp": "2026-11-30T17:43:12.174774+00:00",
+      "lists_synced": [
         "Painel de gestão de serviços dos CS",
         "Relatorios_de_Jogos_NBA",
-        "Monitoramento de Canais CS",
-        "Redmine"
+        "Monitoramento de Canais CS"
       ],
-      "items_inserted": 22,
-      "items_updated": 228
+      "items_inserted": 2,
+      "items_updated": 148
+    },
+    {
+      "timestamp": "2026-11-30T17:47:18.099079+00:00",
+      "lists_synced": [
+        "Programação de eventos - Streaming",
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 3,
+      "items_updated": 247
+    },
+    {
+      "timestamp": "2026-11-30T17:52:16.607510+00:00",
+      "lists_synced": [
+        "Programação de eventos - Streaming",
+        "Painel de gestão de serviços dos CS",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS"
+      ],
+      "items_inserted": 4,
+      "items_updated": 196
+    },
+    {
+      "timestamp": "2026-11-30T17:59:14.257761+00:00",
+      "lists_synced": [
+        "Programação de eventos - Streaming",
+        "Monitoramento de Canais CS",
+        "Painel de gestão de serviços dos CS"
+      ],
+      "items_inserted": 4,
+      "items_updated": 146
+    },
+    {
+      "timestamp": "2026-11-30T18:02:27.476307+00:00",
+      "lists_synced": [
+        "Documentos",
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Relatorios_de_Jogos"
+      ],
+      "items_inserted": 7,
+      "items_updated": 285
+    },
+    {
+      "timestamp": "2026-11-30T18:07:24.902535+00:00",
+      "lists_synced": [
+        "Programação de eventos - Streaming",
+        "Painel de gestão de serviços dos CS",
+        "Relatorio Jogos Youtube",
+        "Relatorios_de_Jogos_NBA",
+        "Monitoramento de Canais CS",
+        "Contato Técnico de Hospedeiros"
+      ],
+      "items_inserted": 7,
+      "items_updated": 293
+    },
+    {
+      "timestamp": "2026-11-30T18:12:11.369472+00:00",
+      "lists_synced": [
+        "SLA",
+        "Relatorios_de_Jogos_NBA"
+      ],
+      "items_inserted": 0,
+      "items_updated": 100
     }
   ]
 }

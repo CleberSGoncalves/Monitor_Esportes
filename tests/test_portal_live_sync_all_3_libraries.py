@@ -254,7 +254,7 @@ def test_portal_js_syntax_and_playwright_e2e_all_3_drives():
 
                 # Validar todas as 3 bibliotecas de relatórios (Futebol, YouTube, NBA)
                 for dkey, expected_min, expected_top_date in (
-                    ("Relatorios_de_Jogos", 40, "24/11/2026"),
+                    ("Relatorios_de_Jogos", 41, "29/11/2026"),
                     ("Relatorio Jogos Youtube", 132, "27/11/2026"),
                     ("Relatorios_de_Jogos_NBA", 228, "30/11/2026"),
                 ):
