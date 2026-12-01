@@ -136,9 +136,48 @@ def run_tests():
         print(f"✓ Botões diretos na biblioteca: {open_btns} 'Abrir', {sheets_btns} 'Sheets'")
         assert open_btns > 0 and sheets_btns > 0, "Biblioteca deve exibir botões diretos 'Abrir' e 'Sheets'!"
 
+        # ------------------------------------------------------------------
+        # TEST 5: Auto-Fit em Tela Ultrawide (2560x1200) nas Duas Visualizações
+        # ------------------------------------------------------------------
+        print("\n--- TEST 5: Auto-Fit em Tela Ultrawide (2560x1200) ---")
+        page.set_viewport_size({"width": 2560, "height": 1200})
+        page.evaluate("handleMenuClick('escala', '📅 Escala de Trabalho')")
+        page.wait_for_timeout(800)
+        page.locator("#escala-excel-exact-tabs .rx-tab-btn", has_text="Dezembro").first.click()
+        page.wait_for_timeout(800)
+        escala_zoom_val = page.locator("#escala-zoom-label").inner_text().strip()
+        escala_rect = page.evaluate("""() => {
+            const w = document.querySelector('#escala-excel-exact-viewport .rx-zoom-wrap');
+            const vp = document.getElementById('escala-excel-exact-viewport');
+            if (!w || !vp) return null;
+            const wr = w.getBoundingClientRect();
+            const vpr = vp.getBoundingClientRect();
+            return { wrapW: Math.round(wr.width), vpW: Math.round(vpr.width), ratio: +(wr.width / vpr.width).toFixed(2) };
+        }""")
+        print(f"✓ Escala Ultrawide zoom={escala_zoom_val}, rect={escala_rect}")
+        assert escala_rect and escala_rect["ratio"] >= 0.85, f"Escala deve ocupar >=85% da tela ultrawide! {escala_rect}"
+        shot_uw1 = os.path.join(ARTIFACTS_DIR, "evidence_escala_ultrawide.png")
+        page.screenshot(path=shot_uw1)
+
+        page.evaluate("openOnlineSheetEditor('Escala_de_trabalho_2026.xlsx')")
+        page.wait_for_timeout(1200)
+        modal_zoom_val = page.locator("#rx-zoom-val").inner_text().strip()
+        modal_rect = page.evaluate("""() => {
+            const w = document.querySelector('#rx-modal-viewport .rx-zoom-wrap');
+            const vp = document.getElementById('rx-modal-viewport');
+            if (!w || !vp) return null;
+            const wr = w.getBoundingClientRect();
+            const vpr = vp.getBoundingClientRect();
+            return { wrapW: Math.round(wr.width), vpW: Math.round(vpr.width), ratio: +(wr.width / vpr.width).toFixed(2) };
+        }""")
+        print(f"✓ Editor Fullscreen Ultrawide zoom={modal_zoom_val}, rect={modal_rect}")
+        assert modal_rect and modal_rect["ratio"] >= 0.85, f"Editor Fullscreen deve ocupar >=85% da tela ultrawide! {modal_rect}"
+        shot_uw2 = os.path.join(ARTIFACTS_DIR, "evidence_editor_ultrawide.png")
+        page.screenshot(path=shot_uw2)
+
         browser.close()
         assert not errors, f"Erros de runtime no console: {errors}"
-        print("\n✅ ZERO ERROS DE RUNTIME! TODOS OS 4 TESTES DE FIDELIDADE EXCEL FORAM 100% APROVADOS!")
+        print("\n✅ ZERO ERROS DE RUNTIME! TODOS OS 5 TESTES (INCLUINDO ULTRAWIDE 2560x1200) FORAM 100% APROVADOS!")
 
 
 if __name__ == "__main__":

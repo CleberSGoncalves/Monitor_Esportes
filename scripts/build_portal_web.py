@@ -2356,8 +2356,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div style="display:flex;align-items:center;gap:8px;">
             <div style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.16);border-radius:4px;padding:1px 4px;">
               <button type="button" onclick="setEscalaExcelZoom((parseInt(document.getElementById('escala-zoom-label').textContent)||100)-10)" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:2px 6px;">−</button>
-              <span id="escala-zoom-label" style="font-size:11px;font-weight:700;min-width:38px;text-align:center;">100%</span>
+              <span id="escala-zoom-label" style="font-size:11px;font-weight:700;min-width:42px;text-align:center;">100%</span>
               <button type="button" onclick="setEscalaExcelZoom((parseInt(document.getElementById('escala-zoom-label').textContent)||100)+10)" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:2px 6px;">+</button>
+              <button type="button" onclick="setEscalaExcelZoom('auto')" style="background:rgba(255,255,255,0.2);border:none;color:#fff;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:3px;font-size:10.5px;margin-left:2px;" title="Ajustar à largura da tela">⤢ Ajustar</button>
             </div>
             <input type="text" id="escala-excel-search" placeholder="🔍 Localizar operador/turno..." oninput="window.RichExcelRenderer && RichExcelRenderer.applySearchHighlight(document.getElementById('escala-excel-exact-viewport'), this.value)" style="padding:3px 8px;font-size:11.5px;border-radius:4px;border:none;outline:none;width:190px;color:#0F172A;">
           </div>
@@ -2368,8 +2369,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <span style="font-weight:800;font-family:serif;font-style:italic;color:#107C41;font-size:13px;">fx</span>
           <input type="text" id="escala-fx-input" placeholder="Clique em qualquer célula da escala para ver fórmula ou conteúdo..." style="flex:1;padding:3px 8px;font-size:11.5px;border:1px solid #CBD5E1;border-radius:4px;font-family:Consolas,monospace;background:#fff;outline:none;">
         </div>
-        <!-- Viewport da Planilha Fiel -->
-        <div id="escala-excel-exact-viewport" style="max-height:660px;overflow:auto;background:#E2E8F0;padding:8px;">
+        <!-- Viewport da Planilha Fiel (ocupa máximo de altura/largura da tela) -->
+        <div id="escala-excel-exact-viewport" style="height:calc(100vh - 220px);min-height:680px;overflow:auto;background:#E2E8F0;padding:8px;">
           <div style="padding:30px;text-align:center;color:#64748B;">Carregando visualização fiel da Escala de Trabalho 2026...</div>
         </div>
         <!-- Abas Coloridas do Excel no Rodapé -->
@@ -9766,9 +9767,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <script src="assets/rich_sheets/manifest.js?v=20261201"></script>
-  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201"></script>
-  <script src="assets/rich_excel_renderer.js?v=20261201"></script>
+  <script src="assets/rich_sheets/manifest.js?v=20261201b"></script>
+  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201b"></script>
+  <script src="assets/rich_excel_renderer.js?v=20261201b"></script>
   <script>
     (function initRichExcelHooks() {
       const hojeTitle = document.getElementById('kpi-escala-hoje-title');

@@ -372,7 +372,23 @@
   // RENDERIZADOR EMBUTIDO NA ABA "ESCALA DE TRABALHO" (FIDELIDADE SHAREPOINT)
   // =========================================================================
   let escalaActiveSheetIdx = -1;
-  let escalaZoom = 100;
+  let escalaZoom = 0; // 0 = auto-fit à largura da tela
+
+  function computeAutoFitZoom(viewportEl, tableWidthPx, colsCount) {
+    if (!viewportEl || !tableWidthPx) return 100;
+    const availW = Math.max(600, (viewportEl.clientWidth || window.innerWidth || 1400) - 24);
+    const rawPct = Math.floor((availW / tableWidthPx) * 100);
+    // Limite máximo confortável para não ficar exagerado em planilhas muito estreitas
+    const maxPct = colsCount >= 20 ? 195 : 155;
+    const minPct = 75;
+    return Math.max(minPct, Math.min(maxPct, rawPct));
+  }
+
+  function applyZoomToWrap(wrapEl, zoomPct) {
+    if (!wrapEl) return;
+    wrapEl.style.transform = "";
+    wrapEl.style.zoom = `${zoomPct}%`;
+  }
 
   function pickDefaultEscalaSheetIndex(sheets) {
     if (!sheets || !sheets.length) return 0;
@@ -418,7 +434,12 @@
       editsMap = JSON.parse(localStorage.getItem(storageKey) || "{}");
     } catch (e) {}
 
-    hostEl.innerHTML = `<div class="rx-zoom-wrap" style="transform:scale(${escalaZoom / 100});transform-origin:top left;">${renderRichSheetHtml(
+    const tableWidthPx = 36 + (activeSheet.colWidths || []).reduce((a, b) => a + (b || 70), 0);
+    const effectiveZoom = escalaZoom > 0 ? escalaZoom : computeAutoFitZoom(hostEl, tableWidthPx, activeSheet.cols || 39);
+    const zoomLbl = document.getElementById("escala-zoom-label");
+    if (zoomLbl) zoomLbl.textContent = effectiveZoom + "%";
+
+    hostEl.innerHTML = `<div class="rx-zoom-wrap" style="display:inline-block;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.08);zoom:${effectiveZoom}%;">${renderRichSheetHtml(
       wbView,
       escalaActiveSheetIdx,
       { showExcelHeaders: true, editable: true, editsMap }
@@ -450,11 +471,23 @@
   }
 
   function setEscalaExcelZoom(newZoom) {
-    escalaZoom = Math.max(65, Math.min(130, Number(newZoom) || 100));
+    const hostEl = document.getElementById("escala-excel-exact-viewport");
+    const wrap = hostEl ? hostEl.querySelector(".rx-zoom-wrap") : null;
+    if (newZoom === "auto") {
+      escalaZoom = 0;
+      const tbl = hostEl ? hostEl.querySelector("table.rx-excel-table") : null;
+      const wPx = tbl ? parseInt(tbl.style.width, 10) || tbl.offsetWidth : 1400;
+      const cols = tbl ? tbl.querySelectorAll("th.rx-col-hdr").length : 39;
+      const autoPct = computeAutoFitZoom(hostEl, wPx, cols);
+      const lbl = document.getElementById("escala-zoom-label");
+      if (lbl) lbl.textContent = autoPct + "%";
+      applyZoomToWrap(wrap, autoPct);
+      return;
+    }
+    escalaZoom = Math.max(60, Math.min(220, Number(newZoom) || 100));
     const lbl = document.getElementById("escala-zoom-label");
     if (lbl) lbl.textContent = escalaZoom + "%";
-    const wrap = document.querySelector("#escala-excel-exact-viewport .rx-zoom-wrap");
-    if (wrap) wrap.style.transform = `scale(${escalaZoom / 100})`;
+    applyZoomToWrap(wrap, escalaZoom);
   }
 
   function switchEscalaViewMode(mode) {
@@ -546,12 +579,17 @@
 
   function mountFullExcelModal(wb, name, encodedDoc, cleanFileName, directDocUrl, storageKey, editsMap, isRichAuthentic, startIdx) {
     let activeIdx = typeof startIdx === "number" ? startIdx : 0;
-    let zoomPct = 100;
+    let zoomPct = 0; // 0 = auto-fit à largura total da tela
 
     function renderModal() {
       document.getElementById("modal-online-sheet-editor")?.remove();
       const sheet = wb.sheets[activeIdx] || wb.sheets[0];
       const hasSavedUrl = Boolean(localStorage.getItem("sp_gsheet_link_" + name));
+      const tableWidthPx = 36 + (sheet.colWidths || []).reduce((a, b) => a + (b || 70), 0);
+      const effectiveZoom =
+        zoomPct > 0
+          ? zoomPct
+          : computeAutoFitZoom({ clientWidth: window.innerWidth - 16 }, tableWidthPx, sheet.cols || 12);
 
       const modal = document.createElement("div");
       modal.id = "modal-online-sheet-editor";
@@ -581,8 +619,9 @@
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <div style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.15);border-radius:5px;padding:2px 4px;gap:2px;">
                 <button type="button" id="btn-rx-zoom-out" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:3px 7px;font-size:12px;" title="Diminuir zoom">−</button>
-                <span id="rx-zoom-val" style="font-size:11px;font-weight:700;min-width:38px;text-align:center;">${zoomPct}%</span>
+                <span id="rx-zoom-val" style="font-size:11px;font-weight:700;min-width:42px;text-align:center;">${effectiveZoom}%</span>
                 <button type="button" id="btn-rx-zoom-in" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:3px 7px;font-size:12px;" title="Aumentar zoom">+</button>
+                <button type="button" id="btn-rx-zoom-fit" style="background:rgba(255,255,255,0.18);border:none;color:#fff;font-weight:700;cursor:pointer;padding:2px 7px;border-radius:3px;font-size:10.5px;margin-left:2px;" title="Ajustar planilha à largura total da tela">⤢ Ajustar</button>
               </div>
               <button type="button" id="btn-open-gsheets-smart" class="btn-action" style="background:linear-gradient(135deg,#059669,#047857);color:#fff;font-weight:700;font-size:11.5px;padding:6px 12px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.35);cursor:pointer;" title="Abrir esta planilha no Google Sheets na nuvem em tempo real">
                 <span>📈</span> ${hasSavedUrl ? "Abrir no Google Sheets (Vinculado)" : "Abrir no Google Sheets"}
@@ -607,9 +646,9 @@
             </div>
           </div>
 
-          <!-- GRADE PRINCIPAL FIEL AO EXCEL -->
+          <!-- GRADE PRINCIPAL FIEL AO EXCEL (PREENCHE A TELA INTEIRA) -->
           <div id="rx-modal-viewport" style="flex:1;overflow:auto;background:#E2E8F0;padding:8px;">
-            <div class="rx-zoom-wrap" style="display:inline-block;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.12);transform:scale(${zoomPct / 100});transform-origin:top left;">
+            <div class="rx-zoom-wrap" style="display:inline-block;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.12);zoom:${effectiveZoom}%;">
               ${renderRichSheetHtml(wb, activeIdx, { showExcelHeaders: true, editable: true, editsMap })}
             </div>
           </div>
@@ -635,16 +674,29 @@
         b.addEventListener("click", () => modal.remove())
       );
 
-      // Zoom
+      // Zoom (-, +, Auto-Fit)
+      const viewport = modal.querySelector("#rx-modal-viewport");
+      const zoomWrap = modal.querySelector(".rx-zoom-wrap");
+      const zoomValEl = modal.querySelector("#rx-zoom-val");
+      let curZoom = effectiveZoom;
+
       modal.querySelector("#btn-rx-zoom-out").addEventListener("click", () => {
-        zoomPct = Math.max(60, zoomPct - 10);
-        modal.querySelector("#rx-zoom-val").textContent = zoomPct + "%";
-        modal.querySelector(".rx-zoom-wrap").style.transform = `scale(${zoomPct / 100})`;
+        curZoom = Math.max(60, curZoom - 10);
+        zoomPct = curZoom;
+        zoomValEl.textContent = curZoom + "%";
+        applyZoomToWrap(zoomWrap, curZoom);
       });
       modal.querySelector("#btn-rx-zoom-in").addEventListener("click", () => {
-        zoomPct = Math.min(140, zoomPct + 10);
-        modal.querySelector("#rx-zoom-val").textContent = zoomPct + "%";
-        modal.querySelector(".rx-zoom-wrap").style.transform = `scale(${zoomPct / 100})`;
+        curZoom = Math.min(220, curZoom + 10);
+        zoomPct = curZoom;
+        zoomValEl.textContent = curZoom + "%";
+        applyZoomToWrap(zoomWrap, curZoom);
+      });
+      modal.querySelector("#btn-rx-zoom-fit").addEventListener("click", () => {
+        zoomPct = 0;
+        curZoom = computeAutoFitZoom(viewport, tableWidthPx, sheet.cols || 12);
+        zoomValEl.textContent = curZoom + "%";
+        applyZoomToWrap(zoomWrap, curZoom);
       });
 
       // Botão Google Sheets Inteligente
@@ -662,8 +714,7 @@
         });
       });
 
-      // Grid Interativo + Fórmula fx
-      const viewport = modal.querySelector("#rx-modal-viewport");
+      // Grid Interativo + Fórmula fx (reutiliza viewport declarado acima)
       wireInteractiveGrid(viewport, sheet.name, {
         nameBox: modal.querySelector("#rx-modal-namebox"),
         formulaBar: modal.querySelector("#rx-modal-formula-bar"),
@@ -721,6 +772,21 @@
 
     renderModal();
   }
+
+  // Recalcula auto-fit automaticamente ao redimensionar janela
+  let _rxResizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(_rxResizeTimer);
+    _rxResizeTimer = setTimeout(() => {
+      if (escalaZoom === 0 && document.getElementById("escala-excel-exact-viewport")) {
+        setEscalaExcelZoom("auto");
+      }
+      const fitBtn = document.getElementById("btn-rx-zoom-fit");
+      if (fitBtn && document.getElementById("modal-online-sheet-editor")) {
+        fitBtn.click();
+      }
+    }, 150);
+  });
 
   // Expõe API global
   window.RichExcelRenderer = {
