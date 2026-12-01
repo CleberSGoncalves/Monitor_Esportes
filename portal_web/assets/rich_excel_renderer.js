@@ -181,14 +181,40 @@
       }
     }
 
-    // Colgroup para respeitar larguras reais do Excel com largura total fixa
-    let totalWidthPx = showHeaders ? 36 : 0;
+    // Colgroup para respeitar larguras reais do Excel e preencher 100% da viewport sem vazio cinza
+    const baseDataW = Array.from({ length: numCols }, (_, c) => colWidths[c] || 70).reduce((a, b) => a + b, 0);
+    const targetLogicalW = opts.targetLogicalWidth || 0;
+    let colScale = 1;
+    if (targetLogicalW > 0 && numCols > 0 && numCols < 22 && (36 + baseDataW) < targetLogicalW) {
+      colScale = Math.min(2.2, (targetLogicalW - 36) / Math.max(1, baseDataW));
+    }
+
+    const scaledWidths = [];
+    let dataWidthPx = 0;
+    for (let c = 0; c < numCols; c++) {
+      const w = Math.round((colWidths[c] || 70) * colScale);
+      scaledWidths.push(w);
+      dataWidthPx += w;
+    }
+
+    // Se ainda sobrar área livre à direita (ex: planilha de poucas colunas em monitor ultrawide),
+    // estende a grade com colunas vazias editáveis estilo Excel/Google Sheets até preencher 100% da tela
+    let extraCols = 0;
+    let totalWidthPx = (showHeaders ? 36 : 0) + dataWidthPx;
+    if (targetLogicalW > 0 && totalWidthPx < targetLogicalW) {
+      const missingPx = targetLogicalW - totalWidthPx;
+      extraCols = Math.min(26, Math.ceil(missingPx / 92));
+      totalWidthPx += extraCols * 92;
+    }
+    const renderCols = numCols + extraCols;
+
     let colgroup = "<colgroup>";
     if (showHeaders) colgroup += '<col style="width:36px;">';
     for (let c = 0; c < numCols; c++) {
-      const w = colWidths[c] || 70;
-      totalWidthPx += w;
-      colgroup += `<col style="width:${w}px;">`;
+      colgroup += `<col style="width:${scaledWidths[c]}px;">`;
+    }
+    for (let ec = 0; ec < extraCols; ec++) {
+      colgroup += '<col style="width:92px;">';
     }
     colgroup += "</colgroup>";
 
@@ -196,34 +222,43 @@
     let thead = "";
     if (showHeaders) {
       thead = '<thead><tr><th class="rx-corner"></th>';
-      for (let c = 0; c < numCols; c++) {
+      for (let c = 0; c < renderCols; c++) {
         thead += `<th class="rx-col-hdr" data-col="${c}">${colIndexToLetter(c)}</th>`;
       }
       thead += "</tr></thead>";
     }
 
+    // Linhas extras estilo Excel para preencher altura da viewport em planilhas curtas
+    const baseDataH = 22 + Array.from({ length: numRows }, (_, r) => rowHeights[r] || 21).reduce((a, b) => a + b, 0);
+    const targetLogicalH = opts.targetLogicalHeight || 0;
+    let extraRows = 0;
+    if (targetLogicalH > 0 && baseDataH < targetLogicalH) {
+      extraRows = Math.min(35, Math.ceil((targetLogicalH - baseDataH) / 22));
+    }
+    const renderRows = numRows + extraRows;
+
     // Corpo da planilha
     const cellsByRow = sheet.cells || [];
     const bodyRows = [];
-    for (let r = 0; r < numRows; r++) {
-      const rowEntries = cellsByRow[r] || [];
+    for (let r = 0; r < renderRows; r++) {
+      const rowEntries = r < numRows ? (cellsByRow[r] || []) : [];
       const rowMap = new Map();
       for (const e of rowEntries) {
         rowMap.set(e[0], e);
       }
 
-      const rh = rowHeights[r] || 21;
+      const rh = r < numRows ? (rowHeights[r] || 21) : 22;
       let tr = `<tr style="height:${rh}px;" data-row="${r}">`;
       if (showHeaders) {
         tr += `<th class="rx-row-hdr" data-row="${r}">${r + 1}</th>`;
       }
 
-      for (let c = 0; c < numCols; c++) {
+      for (let c = 0; c < renderCols; c++) {
         const key = `${r},${c}`;
         if (skipSet.has(key)) continue;
 
-        const entry = rowMap.get(c);
-        const span = spanMap.get(key);
+        const entry = c < numCols ? rowMap.get(c) : null;
+        const span = r < numRows && c < numCols ? spanMap.get(key) : null;
         const addr = colIndexToLetter(c) + (r + 1);
         const editKey = `${sheet.name}!${addr}`;
         const rawVal = entry ? entry[1] : "";
@@ -374,14 +409,31 @@
   let escalaActiveSheetIdx = -1;
   let escalaZoom = 0; // 0 = auto-fit à largura da tela
 
+  function getSafeModalHeight() {
+    const ih = window.innerHeight || 860;
+    try {
+      if (window.self !== window.top && window.screen && window.screen.availHeight) {
+        return Math.min(ih, Math.max(580, window.screen.availHeight - 165));
+      }
+    } catch (e) {
+      if (window.screen && window.screen.availHeight) {
+        return Math.min(ih, Math.max(580, window.screen.availHeight - 165));
+      }
+    }
+    return ih;
+  }
+
   function computeAutoFitZoom(viewportEl, tableWidthPx, colsCount) {
     if (!viewportEl || !tableWidthPx) return 100;
     const availW = Math.max(600, (viewportEl.clientWidth || window.innerWidth || 1400) - 24);
     const rawPct = Math.floor((availW / tableWidthPx) * 100);
-    // Limite máximo confortável para não ficar exagerado em planilhas muito estreitas
-    const maxPct = colsCount >= 20 ? 195 : 155;
-    const minPct = 75;
-    return Math.max(minPct, Math.min(maxPct, rawPct));
+    if (colsCount >= 20) {
+      return Math.max(75, Math.min(195, rawPct));
+    }
+    // Planilhas estreitas/médias: zoom nítido + colunas escaladas proporcionalmente + grade Excel preenchendo 100% da tela
+    if (rawPct < 100) return Math.max(75, rawPct);
+    const comfortable = availW >= 2000 ? 140 : availW >= 1450 ? 120 : 108;
+    return Math.min(rawPct, comfortable);
   }
 
   function applyZoomToWrap(wrapEl, zoomPct) {
@@ -438,11 +490,13 @@
     const effectiveZoom = escalaZoom > 0 ? escalaZoom : computeAutoFitZoom(hostEl, tableWidthPx, activeSheet.cols || 39);
     const zoomLbl = document.getElementById("escala-zoom-label");
     if (zoomLbl) zoomLbl.textContent = effectiveZoom + "%";
+    const availW = Math.max(600, (hostEl.clientWidth || window.innerWidth || 1400) - 18);
+    const targetLogicalWidth = Math.floor(availW / (effectiveZoom / 100));
 
     hostEl.innerHTML = `<div class="rx-zoom-wrap" style="display:inline-block;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.08);zoom:${effectiveZoom}%;">${renderRichSheetHtml(
       wbView,
       escalaActiveSheetIdx,
-      { showExcelHeaders: true, editable: true, editsMap }
+      { showExcelHeaders: true, editable: true, editsMap, targetLogicalWidth }
     )}</div>`;
 
     tabsEl.innerHTML = renderTabsBarHtml(wbView.sheets, escalaActiveSheetIdx, "escala-rx-tab");
@@ -458,6 +512,21 @@
       });
     });
 
+    const saveEscalaBtn = document.getElementById("btn-escala-save-inline");
+    if (saveEscalaBtn) {
+      saveEscalaBtn.onclick = () => {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(editsMap));
+        } catch (e) {}
+        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        saveEscalaBtn.innerHTML = `✅ Salvo (${nowStr})`;
+        saveEscalaBtn.style.background = "#16A34A";
+        if (typeof window.showToast === "function") {
+          window.showToast("✅ Alterações da Escala salvas localmente! Para edição na nuvem colaborativa, clique em 'Abrir / Editar no Google Sheets'.", "success");
+        }
+      };
+    }
+
     wireInteractiveGrid(hostEl, activeSheet.name, {
       nameBox,
       formulaBar,
@@ -466,6 +535,11 @@
         try {
           localStorage.setItem(storageKey, JSON.stringify(editsMap));
         } catch (e) {}
+        if (saveEscalaBtn) {
+          const cnt = Object.keys(editsMap).length;
+          saveEscalaBtn.innerHTML = `💾 Salvar (${cnt})`;
+          saveEscalaBtn.style.background = "#D97706";
+        }
       },
     });
   }
@@ -582,56 +656,71 @@
   function mountFullExcelModal(wb, name, encodedDoc, cleanFileName, directDocUrl, storageKey, editsMap, isRichAuthentic, startIdx) {
     let activeIdx = typeof startIdx === "number" ? startIdx : 0;
     let zoomPct = 0; // 0 = auto-fit à largura total da tela
+    let dirtyCount = Object.keys(editsMap || {}).length;
+    const extMatch = String(cleanFileName || name).match(/\.(xlsx|xls|xlsm|xlsb|csv|ods)$/i);
+    const fileExtLabel = extMatch ? extMatch[0].toLowerCase() : ".xlsx";
 
     function renderModal() {
       document.getElementById("modal-online-sheet-editor")?.remove();
       const sheet = wb.sheets[activeIdx] || wb.sheets[0];
       const hasSavedUrl = Boolean(localStorage.getItem("sp_gsheet_link_" + name));
+      const modalH = getSafeModalHeight();
+      const availW = Math.max(700, (window.innerWidth || 1400) - 18);
+      const availH = Math.max(360, modalH - 135);
       const tableWidthPx = 36 + (sheet.colWidths || []).reduce((a, b) => a + (b || 70), 0);
       const effectiveZoom =
         zoomPct > 0
           ? zoomPct
-          : computeAutoFitZoom({ clientWidth: window.innerWidth - 16 }, tableWidthPx, sheet.cols || 12);
+          : computeAutoFitZoom({ clientWidth: availW }, tableWidthPx, sheet.cols || 12);
+      const targetLogicalWidth = Math.floor(availW / (effectiveZoom / 100));
+      const targetLogicalHeight = Math.floor(availH / (effectiveZoom / 100));
 
       const modal = document.createElement("div");
       modal.id = "modal-online-sheet-editor";
       modal.className = "sp-modal-overlay";
       modal.style.cssText =
-        "display:flex;position:fixed;inset:0;background:#0F172A;z-index:10050;width:100vw;height:100vh;overflow:hidden;margin:0;padding:0;";
+        `display:flex;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.85);z-index:10050;width:100vw;height:100vh;overflow:hidden;margin:0;padding:0;align-items:flex-start;justify-content:center;`;
 
       const sourceBadge = isRichAuthentic
-        ? '<span style="background:#D1FAE5;color:#065F46;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700;margin-left:10px;">✓ Layout Fiel ao Excel Original</span>'
-        : '<span style="background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700;margin-left:10px;">Visualização Simplificada</span>';
+        ? '<span style="background:#D1FAE5;color:#065F46;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700;margin-left:8px;">✓ Layout Fiel ao Excel Original</span>'
+        : '<span style="background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700;margin-left:8px;">Visualização Simplificada</span>';
+
+      const saveBtnBg = dirtyCount > 0 ? "#D97706" : "#2563EB";
+      const saveBtnText = dirtyCount > 0 ? `💾 Salvar Alterações (${dirtyCount})` : "💾 Salvar Alterações";
 
       modal.innerHTML = `
-        <div style="background:#fff;width:100vw;height:100vh;display:flex;flex-direction:column;overflow:hidden;">
-          <!-- TOPO ESTILO EXCEL ONLINE / GOOGLE SHEETS -->
-          <div style="background:linear-gradient(135deg,#107C41,#0b5c30);color:#fff;padding:8px 18px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;gap:10px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:#fff;width:100vw;height:${modalH}px;max-height:100vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.45);">
+          <!-- TOPO ESTILO EXCEL ONLINE / GOOGLE SHEETS (SEMPRE VISÍVEL NO TOPO DA TELA) -->
+          <div style="background:linear-gradient(135deg,#107C41,#0b5c30);color:#fff;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
               <span style="font-size:21px;">📊</span>
-              <div>
-                <h3 style="margin:0;font-size:14.5px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;">
-                  ${escHtml(name)} ${sourceBadge}
+              <div style="min-width:0;">
+                <h3 style="margin:0;font-size:14.5px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+                  <span>${escHtml(name)}</span> ${sourceBadge}
+                  <span id="rx-save-status" style="display:none;background:#FEF9C3;color:#854D0E;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700;margin-left:4px;"></span>
                 </h3>
-                <div style="font-size:11px;opacity:0.9;margin-top:1px;">
+                <div style="font-size:11px;opacity:0.92;margin-top:1px;">
                   Aba: <b>${escHtml(sheet.name)}</b> • ${sheet.rows} Linhas × ${sheet.cols} Colunas • ${wb.sheets.length} Aba(s) • Cores, Mesclagens, Bordas &amp; Fórmulas Preservadas
                 </div>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-              <div style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.15);border-radius:5px;padding:2px 4px;gap:2px;">
+              <div style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.16);border-radius:5px;padding:2px 4px;gap:2px;">
                 <button type="button" id="btn-rx-zoom-out" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:3px 7px;font-size:12px;" title="Diminuir zoom">−</button>
                 <span id="rx-zoom-val" style="font-size:11px;font-weight:700;min-width:42px;text-align:center;">${effectiveZoom}%</span>
                 <button type="button" id="btn-rx-zoom-in" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:3px 7px;font-size:12px;" title="Aumentar zoom">+</button>
-                <button type="button" id="btn-rx-zoom-fit" style="background:rgba(255,255,255,0.18);border:none;color:#fff;font-weight:700;cursor:pointer;padding:2px 7px;border-radius:3px;font-size:10.5px;margin-left:2px;" title="Ajustar planilha à largura total da tela">⤢ Ajustar</button>
+                <button type="button" id="btn-rx-zoom-fit" style="background:rgba(255,255,255,0.22);border:none;color:#fff;font-weight:700;cursor:pointer;padding:2px 7px;border-radius:3px;font-size:10.5px;margin-left:2px;" title="Ajustar planilha à largura total da tela">⤢ Ajustar</button>
               </div>
-              <button type="button" id="btn-open-gsheets-smart" class="btn-action" style="background:linear-gradient(135deg,#059669,#047857);color:#fff;font-weight:700;font-size:11.5px;padding:6px 12px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.35);cursor:pointer;" title="Abrir esta planilha no Google Sheets na nuvem em tempo real">
+              <button type="button" id="btn-rx-save-top" class="btn-action" style="background:${saveBtnBg};color:#fff;font-weight:700;font-size:12px;padding:6px 13px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.4);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.2);" title="Salvar alterações (Ctrl+S)">
+                ${saveBtnText}
+              </button>
+              <button type="button" id="btn-open-gsheets-smart" class="btn-action" style="background:linear-gradient(135deg,#059669,#047857);color:#fff;font-weight:700;font-size:12px;padding:6px 13px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.45);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.2);" title="Abrir esta planilha no Google Sheets na nuvem em tempo real">
                 <span>📈</span> ${hasSavedUrl ? "Abrir no Google Sheets (Vinculado)" : "Abrir no Google Sheets"}
               </button>
-              <a href="${directDocUrl}" download="${escHtml(cleanFileName)}" class="btn-action" style="background:#fff;color:#107C41;font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-                <span>📥</span> Baixar .xlsx Original
+              <a href="${directDocUrl}" download="${escHtml(cleanFileName)}" class="btn-action" style="background:#fff;color:#107C41;font-weight:700;font-size:12px;padding:6px 11px;border-radius:5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                <span>📥</span> Baixar ${escHtml(fileExtLabel)}
               </a>
-              <button type="button" data-close-sheet style="background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1;margin-left:4px;" title="Fechar">&times;</button>
+              <button type="button" data-close-sheet style="background:rgba(255,255,255,0.16);border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;margin-left:2px;width:30px;height:30px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;" title="Fechar">&times;</button>
             </div>
           </div>
 
@@ -648,22 +737,22 @@
             </div>
           </div>
 
-          <!-- GRADE PRINCIPAL FIEL AO EXCEL (PREENCHE A TELA INTEIRA) -->
-          <div id="rx-modal-viewport" style="flex:1;overflow:auto;background:#E2E8F0;padding:8px;">
-            <div class="rx-zoom-wrap" style="display:inline-block;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.12);zoom:${effectiveZoom}%;">
-              ${renderRichSheetHtml(wb, activeIdx, { showExcelHeaders: true, editable: true, editsMap })}
+          <!-- GRADE PRINCIPAL FIEL AO EXCEL (PREENCHE 100% DA LARGURA E ALTURA SEM VAZIO CINZA) -->
+          <div id="rx-modal-viewport" style="flex:1;overflow:auto;background:#FFFFFF;padding:0;">
+            <div class="rx-zoom-wrap" style="display:inline-block;min-width:100%;background:#fff;zoom:${effectiveZoom}%;">
+              ${renderRichSheetHtml(wb, activeIdx, { showExcelHeaders: true, editable: true, editsMap, targetLogicalWidth, targetLogicalHeight })}
             </div>
           </div>
 
-          <!-- BARRA DE ABAS COLORIDAS NO RODAPÉ (ESTILO EXCEL) -->
-          <div style="background:#E2E8F0;border-top:1px solid #CBD5E1;padding:4px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0;">
+          <!-- BARRA DE ABAS COLORIDAS NO RODAPÉ (ESTILO EXCEL — SEMPRE VISÍVEL DENTRO DA TELA) -->
+          <div style="background:#E2E8F0;border-top:1px solid #CBD5E1;padding:5px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0;">
             <div id="rx-modal-tabs" style="display:flex;gap:3px;overflow-x:auto;align-items:flex-end;flex:1;padding-bottom:2px;">
               ${renderTabsBarHtml(wb.sheets, activeIdx, "rx-modal-tab")}
             </div>
             <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
               <button type="button" id="btn-rx-reset-edits" class="btn-action btn-action-secondary" style="font-size:11px;padding:4px 9px;">🔄 Restaurar Original</button>
               <button type="button" id="btn-rx-export-csv" class="btn-action btn-action-secondary" style="font-size:11px;padding:4px 9px;">📥 Exportar CSV</button>
-              <button type="button" id="btn-rx-save-edits" class="btn-action" style="background:#107C41;color:#fff;border:none;font-size:11px;padding:5px 12px;font-weight:700;border-radius:4px;cursor:pointer;">💾 Salvar Rascunho</button>
+              <button type="button" id="btn-rx-save-edits" class="btn-action" style="background:${saveBtnBg};color:#fff;border:none;font-size:11px;padding:5px 12px;font-weight:700;border-radius:4px;cursor:pointer;">${saveBtnText}</button>
             </div>
           </div>
         </div>
@@ -671,9 +760,80 @@
 
       document.body.appendChild(modal);
 
+      function updateSaveButtonsUI(savedNow) {
+        const topBtn = modal.querySelector("#btn-rx-save-top");
+        const botBtn = modal.querySelector("#btn-rx-save-edits");
+        const statusEl = modal.querySelector("#rx-save-status");
+        if (savedNow) {
+          const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          if (topBtn) {
+            topBtn.style.background = "#16A34A";
+            topBtn.innerHTML = `✅ Salvo (${nowStr})`;
+          }
+          if (botBtn) {
+            botBtn.style.background = "#16A34A";
+            botBtn.innerHTML = `✅ Salvo (${nowStr})`;
+          }
+          if (statusEl) {
+            statusEl.style.display = "inline-block";
+            statusEl.style.background = "#D1FAE5";
+            statusEl.style.color = "#065F46";
+            statusEl.textContent = `✓ Alterações salvas às ${nowStr}`;
+          }
+        } else {
+          const cnt = Object.keys(editsMap).length;
+          dirtyCount = cnt;
+          const lbl = cnt > 0 ? `💾 Salvar Alterações (${cnt})` : "💾 Salvar Alterações";
+          const bg = cnt > 0 ? "#D97706" : "#2563EB";
+          if (topBtn) {
+            topBtn.style.background = bg;
+            topBtn.innerHTML = lbl;
+          }
+          if (botBtn) {
+            botBtn.style.background = bg;
+            botBtn.innerHTML = lbl;
+          }
+          if (statusEl && cnt > 0) {
+            statusEl.style.display = "inline-block";
+            statusEl.style.background = "#FEF3C7";
+            statusEl.style.color = "#92400E";
+            statusEl.textContent = `● ${cnt} célula(s) editada(s) — clique em Salvar`;
+          }
+        }
+      }
+
+      function persistEditsNow() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(editsMap));
+        } catch (e) {}
+        updateSaveButtonsUI(true);
+        if (typeof window.showToast === "function") {
+          window.showToast("✅ Alterações salvas! Para salvar na nuvem colaborativa, clique em 'Abrir no Google Sheets'.", "success");
+        }
+      }
+
+      // Atalho Ctrl+S dentro do editor
+      const onKeyDown = (ev) => {
+        if (!document.getElementById("modal-online-sheet-editor")) {
+          window.removeEventListener("keydown", onKeyDown);
+          return;
+        }
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") {
+          ev.preventDefault();
+          persistEditsNow();
+        } else if (ev.key === "Escape") {
+          modal.remove();
+          window.removeEventListener("keydown", onKeyDown);
+        }
+      };
+      window.addEventListener("keydown", onKeyDown);
+
       // Fechar
       modal.querySelectorAll("[data-close-sheet]").forEach((b) =>
-        b.addEventListener("click", () => modal.remove())
+        b.addEventListener("click", () => {
+          modal.remove();
+          window.removeEventListener("keydown", onKeyDown);
+        })
       );
 
       // Zoom (-, +, Auto-Fit)
@@ -696,9 +856,7 @@
       });
       modal.querySelector("#btn-rx-zoom-fit").addEventListener("click", () => {
         zoomPct = 0;
-        curZoom = computeAutoFitZoom(viewport, tableWidthPx, sheet.cols || 12);
-        zoomValEl.textContent = curZoom + "%";
-        applyZoomToWrap(zoomWrap, curZoom);
+        renderModal();
       });
 
       // Botão Google Sheets Inteligente
@@ -707,6 +865,10 @@
           window.handleOpenGoogleSheetsDirect(encodedDoc, cleanFileName, directDocUrl);
         }
       });
+
+      // Botões Salvar (Topo + Rodapé)
+      modal.querySelector("#btn-rx-save-top").addEventListener("click", persistEditsNow);
+      modal.querySelector("#btn-rx-save-edits").addEventListener("click", persistEditsNow);
 
       // Troca de Abas
       modal.querySelectorAll(".rx-modal-tab").forEach((tb) => {
@@ -722,6 +884,7 @@
         formulaBar: modal.querySelector("#rx-modal-formula-bar"),
         onCellEdit: (shName, addr, val) => {
           editsMap[`${shName}!${addr}`] = val;
+          updateSaveButtonsUI(false);
         },
       });
 
@@ -733,18 +896,10 @@
         searchCnt.textContent = searchInp.value.trim() ? `${hits} oc.` : "";
       });
 
-      // Salvar / Restaurar / CSV
-      modal.querySelector("#btn-rx-save-edits").addEventListener("click", () => {
-        try {
-          localStorage.setItem(storageKey, JSON.stringify(editsMap));
-        } catch (e) {}
-        if (typeof window.showToast === "function") {
-          window.showToast("✅ Alterações salvas! Para salvar na nuvem colaborativa, abra no Google Sheets.", "success");
-        }
-      });
-
+      // Restaurar / CSV
       modal.querySelector("#btn-rx-reset-edits").addEventListener("click", () => {
         editsMap = {};
+        dirtyCount = 0;
         localStorage.removeItem(storageKey);
         renderModal();
         if (typeof window.showToast === "function") {
@@ -764,7 +919,7 @@
         const u = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = u;
-        a.download = `${name.replace(/\.xlsx$/i, "")}_${sheet.name}.csv`;
+        a.download = `${name.replace(/\.(xlsx|xls|xlsm|xlsb|csv|ods)$/i, "")}_${sheet.name}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

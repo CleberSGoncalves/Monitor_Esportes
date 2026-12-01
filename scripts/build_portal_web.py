@@ -2354,7 +2354,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <strong style="font-size:13px;">Escala de trabalho 2026.xlsx</strong>
             <span id="escala-excel-active-label" style="font-size:11px;background:rgba(255,255,255,0.18);padding:2px 8px;border-radius:4px;">Carregando abas...</span>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btn-escala-save-inline" class="btn-action" style="background:#2563EB;color:#fff;font-weight:700;font-size:11.5px;padding:4px 11px;border-radius:4px;border:1px solid rgba(255,255,255,0.35);cursor:pointer;display:inline-flex;align-items:center;gap:4px;" title="Salvar alterações feitas na Escala">
+              💾 Salvar Alterações
+            </button>
             <div style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.16);border-radius:4px;padding:1px 4px;">
               <button type="button" onclick="setEscalaExcelZoom((parseInt(document.getElementById('escala-zoom-label').textContent)||100)-10)" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:2px 6px;">−</button>
               <span id="escala-zoom-label" style="font-size:11px;font-weight:700;min-width:42px;text-align:center;">100%</span>
@@ -2371,7 +2374,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <input type="text" id="escala-fx-input" placeholder="Clique em qualquer célula da escala para ver fórmula ou conteúdo..." style="flex:1;padding:3px 8px;font-size:11.5px;border:1px solid #CBD5E1;border-radius:4px;font-family:Consolas,monospace;background:#fff;outline:none;">
         </div>
         <!-- Viewport da Planilha Fiel (ocupa máximo de altura/largura da tela) -->
-        <div id="escala-excel-exact-viewport" style="height:calc(100vh - 220px);min-height:680px;overflow:auto;background:#E2E8F0;padding:8px;">
+        <div id="escala-excel-exact-viewport" style="height:calc(100vh - 220px);min-height:680px;overflow:auto;background:#FFFFFF;padding:0;">
           <div style="padding:30px;text-align:center;color:#64748B;">Carregando visualização fiel da Escala de Trabalho 2026...</div>
         </div>
         <!-- Abas Coloridas do Excel no Rodapé -->
@@ -5946,7 +5949,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const savedUrl = localStorage.getItem('sp_gsheet_link_' + docName) || '';
 
       const modalHtml = `
-        <div class="sp-modal-overlay" id="modal-gsheet-linker" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;justify-content:center;align-items:center;padding:16px;">
+        <div class="sp-modal-overlay" id="modal-gsheet-linker" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;justify-content:center;align-items:flex-start;padding:48px 16px 16px;overflow-y:auto;">
           <div style="background:#fff;border-radius:10px;max-width:580px;width:100%;overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.3);">
             <div style="background:linear-gradient(135deg,#059669,#047857);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
               <div style="display:flex;align-items:center;gap:10px;">
@@ -5978,7 +5981,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <div style="font-weight:700;font-size:12px;color:#475569;margin-bottom:8px;">Ações Rápidas:</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <a href="${directDocUrl || ('sheets/' + encodeURIComponent(docName))}" download="${cleanFileName || docName}" class="btn-action" style="background:#0F766E;color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;">
-                    <span>📥</span> Baixar .xlsx Original
+                    <span>📥</span> Baixar Arquivo Original
                   </a>
                   <a href="https://drive.google.com/drive/u/0/my-drive" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
                     <span>📁</span> Google Drive Corporativo
@@ -9771,9 +9774,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <script src="assets/rich_sheets/manifest.js?v=20261201d"></script>
-  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201d"></script>
-  <script src="assets/rich_excel_renderer.js?v=20261201d"></script>
+  <script src="assets/rich_sheets/manifest.js?v=20261201e"></script>
+  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201e"></script>
+  <script src="assets/rich_excel_renderer.js?v=20261201e"></script>
   <script>
     (function initRichExcelHooks() {
       const hojeTitle = document.getElementById('kpi-escala-hoje-title');

@@ -259,9 +259,76 @@ def run_tests():
         assert audit_check["manCount"] >= 290, f"Esperado >=290 planilhas no manifesto, obteve {audit_check['manCount']}"
         assert audit_check["spLinks"] == 0, f"Encontrados links proibidos para sharepoint.com no DOM: {audit_check['spLinks']}"
 
+        # ------------------------------------------------------------------
+        # TEST 7: Planilha Estreita (Globo SLA Nov 2026) em Ultrawide 2560x1200
+        #         + Edição de Célula + Botão Salvar no Topo + Google Sheets no Topo
+        # ------------------------------------------------------------------
+        print("\n--- TEST 7: Planilha Estreita em Ultrawide 2560x1200 + Salvar & Google Sheets no Topo ---")
+        page.set_viewport_size({"width": 2560, "height": 1200})
+        page.evaluate("openOnlineSheetEditor('Globo SLA - Novembro - 2026.xlsx')")
+        page.wait_for_timeout(1500)
+
+        fill_info = page.evaluate("""() => {
+            const tbl = document.querySelector('#rx-modal-viewport table.rx-excel-table');
+            const vp = document.getElementById('rx-modal-viewport');
+            const topSave = document.getElementById('btn-rx-save-top');
+            const gsheets = document.getElementById('btn-open-gsheets-smart');
+            const tabs = document.getElementById('rx-modal-tabs');
+            if (!tbl || !vp || !topSave || !gsheets || !tabs) return null;
+            const tr = tbl.getBoundingClientRect();
+            const vr = vp.getBoundingClientRect();
+            const sr = topSave.getBoundingClientRect();
+            const gr = gsheets.getBoundingClientRect();
+            const tbr = tabs.getBoundingClientRect();
+            return {
+                tblW: Math.round(tr.width),
+                vpW: Math.round(vr.width),
+                ratioW: +(tr.width / vr.width).toFixed(2),
+                saveTopVisible: sr.top >= 0 && sr.bottom <= 100 && sr.width > 80,
+                gsheetsTopVisible: gr.top >= 0 && gr.bottom <= 100 && gr.width > 80,
+                tabsVisibleInScreen: tbr.bottom <= 1200 && tbr.top > 0,
+            };
+        }""")
+        print("✓ Métricas Globo SLA Ultrawide:", fill_info)
+        assert fill_info and fill_info["ratioW"] >= 0.95, f"Planilha estreita deve preencher >=95% da largura: {fill_info}"
+        assert fill_info["saveTopVisible"], f"Botão Salvar deve estar visível no topo: {fill_info}"
+        assert fill_info["gsheetsTopVisible"], f"Botão Google Sheets deve estar visível no topo: {fill_info}"
+        assert fill_info["tabsVisibleInScreen"], f"Abas devem estar visíveis na tela: {fill_info}"
+
+        # Edita a célula D3 (mesma do print do usuário) e verifica atualização imediata do botão Salvar no topo
+        cell_d3 = page.locator("#rx-modal-viewport td[data-addr='D3']").first
+        cell_d3.click()
+        page.evaluate("""() => {
+            const td = document.querySelector("#rx-modal-viewport td[data-addr='D3']");
+            td.innerText = '130';
+            td.dispatchEvent(new Event('input', { bubbles: true }));
+        }""")
+        page.wait_for_timeout(300)
+        save_txt_dirty = page.locator("#btn-rx-save-top").inner_text().strip()
+        print("✓ Botão Salvar após editar D3:", save_txt_dirty)
+        assert "(1)" in save_txt_dirty, f"Botão Salvar no topo deve mostrar contador (1): {save_txt_dirty}"
+
+        # Captura screenshot com edição pendente (botão Salvar em destaque laranja + 100% da tela preenchida!)
+        shot_uw_sla = os.path.join(ARTIFACTS_DIR, "evidence_globo_sla_ultrawide_fixed.png")
+        page.screenshot(path=shot_uw_sla)
+
+        # Clica em Salvar no topo e confirma badge Salvo
+        page.locator("#btn-rx-save-top").click()
+        page.wait_for_timeout(400)
+        save_txt_after = page.locator("#btn-rx-save-top").inner_text().strip()
+        print("✓ Botão Salvar após clicar:", save_txt_after)
+        assert "Salvo" in save_txt_after, f"Botão deve confirmar Salvo: {save_txt_after}"
+
+        # Clica em Abrir no Google Sheets e valida que o modal abre NO TOPO visível (não cortado em iframe)
+        page.locator("#btn-open-gsheets-smart").click()
+        page.wait_for_timeout(500)
+        gs_box = page.locator("#modal-gsheet-linker > div").bounding_box()
+        print("✓ Posição modal Google Sheets:", gs_box)
+        assert gs_box and gs_box["y"] < 120, f"Modal Google Sheets deve abrir no topo visível (y<120): {gs_box}"
+
         browser.close()
         assert not errors, f"Erros de runtime no console: {errors}"
-        print("\n✅ ZERO ERROS DE RUNTIME! TODOS OS 6 TESTES (294 PLANILHAS SHAREPOINT + .XLS + .ODS + ULTRAWIDE) FORAM 100% APROVADOS!")
+        print("\n✅ ZERO ERROS DE RUNTIME! TODOS OS 7 TESTES (INCLUINDO GLOBO SLA 100% TELA + SALVAR NO TOPO + SHEETS) FORAM 100% APROVADOS!")
 
 
 if __name__ == "__main__":
