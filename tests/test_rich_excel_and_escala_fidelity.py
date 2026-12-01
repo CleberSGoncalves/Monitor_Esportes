@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import os
+import re
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -174,10 +175,93 @@ def run_tests():
         assert modal_rect and modal_rect["ratio"] >= 0.85, f"Editor Fullscreen deve ocupar >=85% da tela ultrawide! {modal_rect}"
         shot_uw2 = os.path.join(ARTIFACTS_DIR, "evidence_editor_ultrawide.png")
         page.screenshot(path=shot_uw2)
+        page.locator("#modal-online-sheet-editor [data-close-sheet]").click()
+        page.wait_for_timeout(400)
+
+        # ------------------------------------------------------------------
+        # TEST 6: Varredura SharePoint -> Planilhas Recém-Sincronizadas (.xlsx subpastas, .xls, .ods)
+        # ------------------------------------------------------------------
+        print("\n--- TEST 6: Planilhas Recém-Sincronizadas do SharePoint (SLA 2026, .xls, .ods) ---")
+        page.set_viewport_size({"width": 1600, "height": 960})
+
+        # 6a. Navegar em SLA -> SLA Interno -> SLA INTERNO - 2026 e abrir Globo SLA - Novembro - 2026.xlsx
+        page.evaluate("handleMenuClick('sla', '⏱️ SLA de Atendimento')")
+        page.wait_for_timeout(800)
+        page.locator("#drive-viewer-tbody span").filter(has_text=re.compile(r"^\s*📁\s*SLA Interno\s*$")).first.click()
+        page.wait_for_timeout(600)
+        page.locator("#drive-viewer-tbody span", has_text="SLA INTERNO - 2026").first.click()
+        page.wait_for_timeout(800)
+        sla26_count = page.locator("#drive-viewer-tbody tr").count()
+        print(f"✓ SLA INTERNO - 2026 exibe {sla26_count} planilhas reais sincronizadas!")
+        assert sla26_count >= 25, f"Esperado >=25 planilhas em SLA INTERNO - 2026, obteve {sla26_count}"
+
+        page.locator("#drive-viewer-tbody span", has_text="Globo SLA - Novembro - 2026.xlsx").first.click()
+        page.wait_for_timeout(1500)
+        m_sla26 = page.evaluate("""() => {
+            const tbl = document.querySelector('#rx-modal-viewport table.rx-excel-table');
+            const badge = document.querySelector('#modal-online-sheet-editor')?.innerText || '';
+            return tbl ? {
+                rows: tbl.querySelectorAll('tbody tr').length,
+                cols: tbl.querySelectorAll('th.rx-col-hdr').length,
+                isAuthentic: badge.includes('Layout Fiel ao Excel Original')
+            } : null;
+        }""")
+        print("✓ Globo SLA - Novembro - 2026.xlsx:", m_sla26)
+        assert m_sla26 and m_sla26["isAuthentic"] and m_sla26["rows"] >= 5, f"Falha ao abrir Globo SLA Nov 2026: {m_sla26}"
+        page.locator("#modal-online-sheet-editor [data-close-sheet]").click()
+        page.wait_for_timeout(400)
+
+        # 6b. Menu Mapa Campeonatos 2026 SAM + abertura de .xls legado
+        page.evaluate("handleMenuClick('mapacampeonatos', '🗺️ Mapa Campeonatos 2026 SAM')")
+        page.wait_for_timeout(800)
+        page.locator("#drive-viewer-tbody span", has_text="Mapa_Campeonatos2026_SAM.xls").first.click()
+        page.wait_for_timeout(1500)
+        m_xls = page.evaluate("""() => {
+            const tbl = document.querySelector('#rx-modal-viewport table.rx-excel-table');
+            const badge = document.querySelector('#modal-online-sheet-editor')?.innerText || '';
+            return tbl ? {
+                rows: tbl.querySelectorAll('tbody tr').length,
+                cols: tbl.querySelectorAll('th.rx-col-hdr').length,
+                isAuthentic: badge.includes('Layout Fiel ao Excel Original')
+            } : null;
+        }""")
+        print("✓ Mapa_Campeonatos2026_SAM.xls (.xls legado):", m_xls)
+        assert m_xls and m_xls["isAuthentic"] and m_xls["rows"] >= 3, f"Falha ao abrir .xls legado: {m_xls}"
+        shot_xls = os.path.join(ARTIFACTS_DIR, "evidence_mapa_campeonatos_xls.png")
+        page.screenshot(path=shot_xls)
+        page.locator("#modal-online-sheet-editor [data-close-sheet]").click()
+        page.wait_for_timeout(400)
+
+        # 6c. Planilha .ods sincronizada (Acesso Remoto/Portugal/Lisboa/KantarIbope_conections.ods)
+        page.evaluate("openOnlineSheetEditor('KantarIbope_conections.ods')")
+        page.wait_for_timeout(1200)
+        m_ods = page.evaluate("""() => {
+            const tbl = document.querySelector('#rx-modal-viewport table.rx-excel-table');
+            const badge = document.querySelector('#modal-online-sheet-editor')?.innerText || '';
+            return tbl ? {
+                rows: tbl.querySelectorAll('tbody tr').length,
+                cols: tbl.querySelectorAll('th.rx-col-hdr').length,
+                isAuthentic: badge.includes('Layout Fiel ao Excel Original')
+            } : null;
+        }""")
+        print("✓ KantarIbope_conections.ods (.ods):", m_ods)
+        assert m_ods and m_ods["isAuthentic"] and m_ods["rows"] >= 1, f"Falha ao abrir .ods: {m_ods}"
+        page.locator("#modal-online-sheet-editor [data-close-sheet]").click()
+        page.wait_for_timeout(300)
+
+        # 6d. Manifesto completo (>=290 planilhas) e ZERO links para adgbl.sharepoint.com no DOM
+        audit_check = page.evaluate("""() => {
+            const manCount = Object.keys(window.__RICH_SHEETS_MANIFEST || {}).length;
+            const spLinks = Array.from(document.querySelectorAll('a[href*="sharepoint.com"]')).length;
+            return { manCount, spLinks };
+        }""")
+        print("✓ Auditoria DOM & Manifesto:", audit_check)
+        assert audit_check["manCount"] >= 290, f"Esperado >=290 planilhas no manifesto, obteve {audit_check['manCount']}"
+        assert audit_check["spLinks"] == 0, f"Encontrados links proibidos para sharepoint.com no DOM: {audit_check['spLinks']}"
 
         browser.close()
         assert not errors, f"Erros de runtime no console: {errors}"
-        print("\n✅ ZERO ERROS DE RUNTIME! TODOS OS 5 TESTES (INCLUINDO ULTRAWIDE 2560x1200) FORAM 100% APROVADOS!")
+        print("\n✅ ZERO ERROS DE RUNTIME! TODOS OS 6 TESTES (294 PLANILHAS SHAREPOINT + .XLS + .ODS + ULTRAWIDE) FORAM 100% APROVADOS!")
 
 
 if __name__ == "__main__":

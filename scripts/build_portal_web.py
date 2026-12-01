@@ -1998,6 +1998,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_futebol', '⚽ Relatórios de Jogos', event)">⚽ Relatórios de Jogos <span class="item-count-badge">41</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_youtube', '📺 Relatório Jogos Youtube', event)">📺 Relatório Jogos Youtube <span class="item-count-badge">51</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_nba', '🏀 Relatórios de Jogos NBA', event)">🏀 Relatórios de Jogos NBA <span class="item-count-badge">168</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('mapacampeonatos', '🗺️ Mapa Campeonatos 2026 SAM', event)">🗺️ Mapa Campeonatos 2026 SAM</a>
           </div>
         </div>
 
@@ -4202,6 +4203,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       'remoto': { type: 'drive', name: 'Acesso Remoto', title: 'Acesso Remoto & América Central' },
       'automacoes': { type: 'drive', name: 'Repositorio_Automacoes', title: 'Repositório de Automações' },
       'projetos': { type: 'drive', name: 'Projetos', title: 'Projetos' },
+      'mapacampeonatos': { type: 'drive', name: 'Mapa Campeonatos 2026 SAM', title: 'Mapa Campeonatos 2026 SAM' },
 
       // Os 3 Relatórios de Jogos Separados (Drives Oficiais do SharePoint)
       'relatorios_futebol': { type: 'drive', name: 'Relatorios_de_Jogos', title: 'Relatórios de Jogos' },
@@ -4254,7 +4256,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (item.type === 'folder') return '📁';
       const ext = (item.extension || item.name.split('.').pop() || '').toLowerCase();
       if (ext === 'pdf') return '📕';
-      if (['xlsx', 'xls', 'csv'].includes(ext)) return '📊';
+      if (['xlsx', 'xls', 'xlsm', 'xlsb', 'csv', 'ods'].includes(ext)) return '📊';
       if (['docx', 'doc', 'txt'].includes(ext)) return '📝';
       if (['vsdx', 'vsd'].includes(ext)) return '📐';
       if (['png', 'jpg', 'jpeg', 'gif', 'svg'].includes(ext)) return '🖼️';
@@ -5182,17 +5184,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             actionHtml = `<button class="sp-btn-cmd" style="padding: 3px 8px; font-size: 11px;" onclick="openDriveFolder('${it.id}')">Abrir Pasta</button>`;
           } else {
             const extLow = (it.extension || (it.name || '').split('.').pop() || '').toLowerCase();
-            const isSheet = ['xlsx', 'xls', 'xlsm', 'csv'].includes(extLow);
+            const isSheet = ['xlsx', 'xls', 'xlsm', 'xlsb', 'csv', 'ods'].includes(extLow);
+            const sheetFile = it.local_sheet_file || it.name || '';
+            const encKey = encodeURIComponent(sheetFile);
             const encName = encodeURIComponent(it.name || '');
             const isEscala26 = (it.name || '').toLowerCase().includes('escala') && (it.name || '').includes('2026') && extLow === 'xlsx';
-            const dlHref = isEscala26 ? 'Escala_de_trabalho_2026.xlsx' : `sheets/${encName}`;
+            const dlHref = isEscala26 ? 'Escala_de_trabalho_2026.xlsx' : `sheets/${encKey}`;
             if (isSheet) {
-              nameHtml = `<span style="cursor:pointer; color:#0F766E; font-weight:700;" onclick="openOnlineSheetEditor('${encName}')" title="Abrir planilha fiel ao Excel original">${icon} ${it.name}</span>`;
+              nameHtml = `<span style="cursor:pointer; color:#0F766E; font-weight:700;" onclick="openOnlineSheetEditor('${encKey}', '${encName}')" title="Abrir planilha fiel ao Excel original">${icon} ${it.name}</span>`;
               actionHtml = `
                 <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
-                  <button type="button" class="btn-doc-download" style="background:#107C41;color:#fff;border:none;" onclick="openOnlineSheetEditor('${encName}')" title="Visualizar/Editar fiel ao Excel">📊 Abrir</button>
-                  <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;" onclick="handleOpenGoogleSheetsDirect('${encName}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Sheets na nuvem">📈 Sheets</button>
-                  <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar .xlsx original">📥</a>
+                  <button type="button" class="btn-doc-download" style="background:#107C41;color:#fff;border:none;" onclick="openOnlineSheetEditor('${encKey}', '${encName}')" title="Visualizar/Editar fiel ao Excel">📊 Abrir</button>
+                  <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;" onclick="handleOpenGoogleSheetsDirect('${encKey}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Sheets na nuvem">📈 Sheets</button>
+                  <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar arquivo original">📥</a>
                   <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
                 </div>
               `;
@@ -9767,9 +9771,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <script src="assets/rich_sheets/manifest.js?v=20261201b"></script>
-  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201b"></script>
-  <script src="assets/rich_excel_renderer.js?v=20261201b"></script>
+  <script src="assets/rich_sheets/manifest.js?v=20261201d"></script>
+  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201d"></script>
+  <script src="assets/rich_excel_renderer.js?v=20261201d"></script>
   <script>
     (function initRichExcelHooks() {
       const hojeTitle = document.getElementById('kpi-escala-hoje-title');

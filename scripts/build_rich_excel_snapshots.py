@@ -455,6 +455,249 @@ def extract_xlsx_rich(xlsx_path: Path, max_rows: int = 350, max_cols: int = 65, 
     }
 
 
+def extract_xls_rich(xls_path: Path, max_rows: int = 350, max_cols: int = 60):
+    """Extrai planilhas .xls (BIFF8) preservando cores, fontes, alinhamentos, bordas e merges via xlrd."""
+    import xlrd
+
+    try:
+        wb = xlrd.open_workbook(str(xls_path), formatting_info=True)
+        has_fmt = True
+    except Exception:
+        wb = xlrd.open_workbook(str(xls_path))
+        has_fmt = False
+
+    colour_map = getattr(wb, "colour_map", {}) if has_fmt else {}
+    xf_list = getattr(wb, "xf_list", []) if has_fmt else []
+    font_list = getattr(wb, "font_list", []) if has_fmt else []
+
+    def rgb_from_idx(idx):
+        if idx is None or idx in (64, 65, 32767):
+            return None
+        rgb = colour_map.get(idx)
+        if rgb and isinstance(rgb, tuple) and len(rgb) == 3:
+            return f"#{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}"
+        return None
+
+    styles_list = []
+    style_map = {}
+
+    def intern_style(st_dict):
+        if not st_dict:
+            return 0
+        key = json.dumps(st_dict, sort_keys=True, ensure_ascii=False)
+        if key not in style_map:
+            style_map[key] = len(styles_list) + 1
+            styles_list.append(st_dict)
+        return style_map[key]
+
+    sheets_out = []
+    for sh in wb.sheets()[:20]:
+        eff_r = min(sh.nrows, max_rows)
+        eff_c = min(sh.ncols, max_cols)
+        if eff_r == 0 or eff_c == 0:
+            continue
+
+        merges_out = []
+        skip_cells = set()
+        merge_span = {}
+        for (rlo, rhi, clo, chi) in getattr(sh, "merged_cells", []):
+            if rlo >= eff_r or clo >= eff_c:
+                continue
+            r2 = min(rhi, eff_r)
+            c2 = min(chi, eff_c)
+            rs = r2 - rlo
+            cs = c2 - clo
+            if rs > 1 or cs > 1:
+                merge_span[(rlo, clo)] = (rs, cs)
+                merges_out.append([rlo, clo, rs, cs])
+                for rr in range(rlo, r2):
+                    for cc in range(clo, c2):
+                        if (rr, cc) != (rlo, clo):
+                            skip_cells.add((rr, cc))
+
+        col_widths = []
+        for c in range(eff_c):
+            ci = sh.colinfo_map.get(c) if has_fmt else None
+            w = (ci.width / 256.0) if (ci and getattr(ci, "width", 0)) else 12.0
+            col_widths.append(max(26, min(380, int(round(w * 7.4 + 6)))))
+
+        row_heights = []
+        for r in range(eff_r):
+            ri = sh.rowinfo_map.get(r) if has_fmt else None
+            h_pt = (ri.height / 20.0) if (ri and getattr(ri, "height", 0)) else 17.0
+            row_heights.append(max(20, min(140, int(round(h_pt * 1.333)))))
+
+        rows_out = []
+        for r in range(eff_r):
+            rc = []
+            for c in range(eff_c):
+                if (r, c) in skip_cells:
+                    continue
+                cell = sh.cell(r, c)
+                val = cell.value
+                if cell.ctype == xlrd.XL_CELL_DATE:
+                    try:
+                        dt = xlrd.xldate_as_datetime(val, wb.datemode)
+                        val_str = dt.strftime("%d/%m/%Y")
+                    except Exception:
+                        val_str = str(val)
+                elif cell.ctype == xlrd.XL_CELL_NUMBER:
+                    val_str = str(int(val)) if float(val).is_integer() else str(round(float(val), 4))
+                elif cell.ctype == xlrd.XL_CELL_BOOLEAN:
+                    val_str = "VERDADEIRO" if val else "FALSO"
+                elif cell.ctype in (xlrd.XL_CELL_EMPTY, xlrd.XL_CELL_BLANK):
+                    val_str = ""
+                else:
+                    val_str = str(val)
+
+                st = {}
+                if has_fmt and cell.xf_index is not None and cell.xf_index < len(xf_list):
+                    xf = xf_list[cell.xf_index]
+                    if xf.background and xf.background.fill_pattern > 0:
+                        bg = rgb_from_idx(xf.background.pattern_colour_index)
+                        if bg:
+                            st["bg"] = bg
+                    if xf.font_index < len(font_list):
+                        fn = font_list[xf.font_index]
+                        fg = rgb_from_idx(fn.colour_index)
+                        if fg and fg != "#000000":
+                            st["fg"] = fg
+                        if fn.bold:
+                            st["b"] = 1
+                        if fn.italic:
+                            st["i"] = 1
+                    if xf.alignment:
+                        hmap = {1: "l", 2: "c", 3: "r"}
+                        if xf.alignment.hor_align in hmap:
+                            st["ha"] = hmap[xf.alignment.hor_align]
+                        if xf.alignment.text_wrapped:
+                            st["w"] = 1
+                        if xf.alignment.rotation and xf.alignment.rotation >= 45 and xf.alignment.rotation <= 90:
+                            st["rot"] = int(xf.alignment.rotation)
+                    if xf.border:
+                        b_flags = ""
+                        if xf.border.top_line_style:
+                            b_flags += "T" if xf.border.top_line_style >= 2 else "t"
+                        if xf.border.right_line_style:
+                            b_flags += "R" if xf.border.right_line_style >= 2 else "r"
+                        if xf.border.bottom_line_style:
+                            b_flags += "B" if xf.border.bottom_line_style >= 2 else "b"
+                        if xf.border.left_line_style:
+                            b_flags += "L" if xf.border.left_line_style >= 2 else "l"
+                        if b_flags:
+                            st["bd"] = b_flags
+
+                st_idx = intern_style(st)
+                if val_str != "" or st_idx != 0 or (r, c) in merge_span:
+                    rc.append([c, val_str, st_idx])
+            rows_out.append(rc)
+
+        sheets_out.append({
+            "name": sh.name,
+            "tabColor": None,
+            "rows": eff_r,
+            "cols": eff_c,
+            "colWidths": col_widths,
+            "rowHeights": row_heights,
+            "merges": merges_out,
+            "cells": rows_out,
+        })
+
+    return {"file": xls_path.name, "styles": styles_list, "sheets": sheets_out}
+
+
+def extract_csv_rich(csv_path: Path, max_rows: int = 350, max_cols: int = 50):
+    import csv as csv_mod
+
+    raw_text = ""
+    for enc in ("utf-8-sig", "utf-8", "latin-1"):
+        try:
+            raw_text = csv_path.read_text(encoding=enc)
+            break
+        except Exception:
+            continue
+    lines = [l for l in raw_text.splitlines() if l.strip()]
+    if not lines:
+        return {"file": csv_path.name, "styles": [], "sheets": []}
+    delim = ";" if lines[0].count(";") >= lines[0].count(",") else ","
+    reader = csv_mod.reader(lines[:max_rows], delimiter=delim)
+    parsed = [row[:max_cols] for row in reader]
+    eff_c = max((len(r) for r in parsed), default=1)
+    styles = [{"bg": "#107C41", "fg": "#FFFFFF", "b": 1, "bd": "trbl"}]
+    rows_out = []
+    for r_idx, row in enumerate(parsed):
+        st_i = 1 if r_idx == 0 else 0
+        rows_out.append([[c_idx, v.strip(), st_i] for c_idx, v in enumerate(row) if v.strip() or r_idx == 0])
+    return {
+        "file": csv_path.name,
+        "styles": styles,
+        "sheets": [{
+            "name": "Dados CSV",
+            "tabColor": "#107C41",
+            "rows": len(rows_out),
+            "cols": eff_c,
+            "colWidths": [135] * eff_c,
+            "rowHeights": [26] + [22] * (len(rows_out) - 1),
+            "merges": [],
+            "cells": rows_out,
+        }],
+    }
+
+
+def extract_ods_rich(ods_path: Path, max_rows=360, max_cols=65) -> dict:
+    """Extrator nativo para planilhas OpenDocument (.ods) via zipfile + XML sem dependência externa."""
+    styles = [{"bg": "#107C41", "fg": "#FFFFFF", "b": 1, "bd": "trbl"}]
+    sheets_out = []
+    ns = {
+        "office": "urn:oasis:names:tc:opendocument:xmlns:office:1.0",
+        "table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0",
+        "text": "urn:oasis:names:tc:opendocument:xmlns:text:1.0",
+    }
+    with zipfile.ZipFile(ods_path, "r") as zf:
+        root = ET.fromstring(zf.read("content.xml"))
+    for tbl in root.findall(".//table:table", ns):
+        tname = tbl.attrib.get(f"{{{ns['table']}}}name", "Planilha")
+        rows_out = []
+        eff_c = 1
+        for r_el in tbl.findall("table:table-row", ns):
+            if len(rows_out) >= max_rows:
+                break
+            r_rep = int(r_el.attrib.get(f"{{{ns['table']}}}number-rows-repeated", "1") or "1")
+            r_rep = min(r_rep, 20)
+            row_cells = []
+            c_idx = 0
+            for c_el in r_el.findall("table:table-cell", ns):
+                if c_idx >= max_cols:
+                    break
+                c_rep = int(c_el.attrib.get(f"{{{ns['table']}}}number-columns-repeated", "1") or "1")
+                texts = ["".join(p.itertext()).strip() for p in c_el.findall("text:p", ns)]
+                val = "\n".join(t for t in texts if t)
+                if val:
+                    for k in range(min(c_rep, max_cols - c_idx)):
+                        st_i = 1 if len(rows_out) == 0 else 0
+                        row_cells.append([c_idx + k, val, st_i])
+                        eff_c = max(eff_c, c_idx + k + 1)
+                c_idx += c_rep
+            if row_cells or rows_out:
+                for _ in range(r_rep if row_cells else 1):
+                    if len(rows_out) < max_rows:
+                        rows_out.append(list(row_cells))
+        while rows_out and not rows_out[-1]:
+            rows_out.pop()
+        if rows_out:
+            sheets_out.append({
+                "name": tname,
+                "tabColor": "#107C41",
+                "rows": len(rows_out),
+                "cols": eff_c,
+                "colWidths": [135] * eff_c,
+                "rowHeights": [26] + [22] * max(0, len(rows_out) - 1),
+                "merges": [],
+                "cells": rows_out,
+            })
+    return {"file": ods_path.name, "styles": styles, "sheets": sheets_out}
+
+
 def main():
     OUT_DOCS.mkdir(parents=True, exist_ok=True)
     OUT_PORTAL.mkdir(parents=True, exist_ok=True)
@@ -466,11 +709,12 @@ def main():
         candidates["Escala de trabalho 2026.xlsx"] = ESCALA_ROOT
 
     if DOCS_SHEETS_DIR.exists():
-        for p in sorted(DOCS_SHEETS_DIR.glob("*.xlsx")):
-            if p.name not in candidates:
-                candidates[p.name] = p
+        for ext_pat in ("*.xlsx", "*.xlsm", "*.xls", "*.csv", "*.ods"):
+            for p in sorted(DOCS_SHEETS_DIR.glob(ext_pat)):
+                if p.name not in candidates:
+                    candidates[p.name] = p
 
-    print(f"Total de planilhas .xlsx para extração rica: {len(candidates)}")
+    print(f"Total de planilhas (.xlsx/.xlsm/.xls/.csv/.ods) para extração rica: {len(candidates)}")
     manifest = {}
     processed_paths = {}
     ok_count = 0
@@ -484,7 +728,8 @@ def main():
 
         slug = slugify(display_name)
         existing_json = OUT_DOCS / f"{slug}.json"
-        if existing_json.exists() and existing_json.stat().st_size > 200:
+        # Só reutiliza cache se o JSON for mais recente que o arquivo fonte em disco!
+        if existing_json.exists() and existing_json.stat().st_size > 200 and existing_json.stat().st_mtime >= fpath.stat().st_mtime:
             try:
                 prev = json.loads(existing_json.read_text(encoding="utf-8"))
                 if prev.get("sheets"):
@@ -501,11 +746,18 @@ def main():
             except Exception:
                 pass
         try:
-            # Limite inteligente para planilhas gigantes (>5 MB) para manter carregamento instantâneo
+            ext_low = fpath.suffix.lower()
             fsize_mb = fpath.stat().st_size / (1024 * 1024)
             m_rows = 200 if fsize_mb > 4.0 else 360
             m_cols = 55 if fsize_mb > 4.0 else 65
-            rich_data = extract_xlsx_rich(fpath, max_rows=m_rows, max_cols=m_cols, load_formulas=(fsize_mb <= 1.5))
+            if ext_low == ".xls":
+                rich_data = extract_xls_rich(fpath, max_rows=m_rows, max_cols=m_cols)
+            elif ext_low == ".csv":
+                rich_data = extract_csv_rich(fpath, max_rows=m_rows, max_cols=m_cols)
+            elif ext_low == ".ods":
+                rich_data = extract_ods_rich(fpath, max_rows=m_rows, max_cols=m_cols)
+            else:
+                rich_data = extract_xlsx_rich(fpath, max_rows=m_rows, max_cols=m_cols, load_formulas=(fsize_mb <= 1.5))
             if not rich_data["sheets"]:
                 continue
 

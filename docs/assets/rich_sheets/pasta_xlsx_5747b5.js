@@ -1,0 +1,1 @@
+window.__RICH_SHEET_CACHE = window.__RICH_SHEET_CACHE || {}; window.__RICH_SHEET_CACHE["pasta_xlsx_5747b5"] = {"file":"Pasta.xlsx","styles":[],"sheets":[{"name":"Planilha1","tabColor":null,"rows":1,"cols":1,"colWidths":[76],"rowHeights":[22],"merges":[],"cells":[[]]}]};

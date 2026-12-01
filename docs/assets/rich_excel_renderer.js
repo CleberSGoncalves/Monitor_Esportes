@@ -51,7 +51,7 @@
     }
     // Fallback parcial para arquivos sem extensão no nome
     for (const k of Object.keys(man)) {
-      const kk = normKey(k.replace(/\.xlsx$/i, ""));
+      const kk = normKey(k.replace(/\.(xlsx|xls|xlsm|xlsb|csv|ods)$/i, ""));
       if (kk && (kk === nk || nk.includes(kk) || kk.includes(nk))) {
         return { key: k, meta: man[k] };
       }
@@ -81,7 +81,7 @@
 
       // Carrega via tag <script> (funciona em https://, Google Sites e file:/// sem CORS!)
       const script = document.createElement("script");
-      script.src = `assets/rich_sheets/${slug}.js?v=20261201`;
+      script.src = `assets/rich_sheets/${slug}.js?v=20261201d`;
       script.async = true;
       const timer = setTimeout(() => resolve(window.__RICH_SHEET_CACHE[slug] || null), 8000);
       script.onload = () => {
@@ -92,7 +92,7 @@
         clearTimeout(timer);
         // Fallback via fetch JSON se disponível
         if (window.location.protocol !== "file:") {
-          fetch(`assets/rich_sheets/${slug}.json?v=20261201`)
+          fetch(`assets/rich_sheets/${slug}.json?v=20261201d`)
             .then((r) => (r.ok ? r.json() : null))
             .then((d) => {
               if (d) window.__RICH_SHEET_CACHE[slug] = d;
@@ -514,13 +514,15 @@
   // =========================================================================
   // VISUALIZADOR / EDITOR FULLSCREEN FIEL AO EXCEL PARA TODAS AS PLANILHAS
   // =========================================================================
-  async function openRichExcelModal(docNameEsc) {
-    const name = decodeURIComponent(docNameEsc || "Planilha.xlsx");
-    const encodedDoc = encodeURIComponent(name);
-    const cleanFileName = name.toLowerCase().endsWith(".xlsx") ? name : `${name}.xlsx`;
+  async function openRichExcelModal(docNameEsc, displayTitleEsc) {
+    const fileKey = decodeURIComponent(docNameEsc || "Planilha.xlsx");
+    const name = displayTitleEsc ? decodeURIComponent(displayTitleEsc) : fileKey;
+    const encodedDoc = encodeURIComponent(fileKey);
+    const hasExt = /\.(xlsx|xls|xlsm|xlsb|csv|ods)$/i.test(name);
+    const cleanFileName = hasExt ? name : `${name}.xlsx`;
     const isEscala2026 =
-      name.toLowerCase().includes("escala_de_trabalho_2026") ||
-      name.toLowerCase().includes("escala de trabalho 2026");
+      fileKey.toLowerCase().includes("escala_de_trabalho_2026") ||
+      fileKey.toLowerCase().includes("escala de trabalho 2026");
     const directDocUrl = isEscala2026 ? "Escala_de_trabalho_2026.xlsx" : `sheets/${encodedDoc}`;
 
     const storageKey = "sp_rich_edits_" + encodedDoc;
@@ -543,7 +545,7 @@
     </div>`;
     document.body.appendChild(loadingModal);
 
-    const wb = await loadRichSheetByName(name);
+    const wb = await loadRichSheetByName(fileKey);
     loadingModal.remove();
 
     if (!wb || !wb.sheets || !wb.sheets.length) {
