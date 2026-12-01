@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-01T09:54:31Z",
+  "updated_at": "2026-12-01T09:54:46Z",
   "items_count": 261,
   "items": [
     {
@@ -1451,7 +1451,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11447,
-      "lastModifiedDateTime": "2026-12-01T09:49:10Z",
+      "lastModifiedDateTime": "2026-12-01T09:54:42Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NOP_at_SAC_20261130.pdf",
       "childCount": null,
