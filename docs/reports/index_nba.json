@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-01T13:25:28Z",
+  "updated_at": "2026-12-01T13:29:02Z",
   "items_count": 261,
   "items": [
     {
@@ -1739,7 +1739,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11469,
-      "lastModifiedDateTime": "2026-12-01T13:21:58Z",
+      "lastModifiedDateTime": "2026-12-01T13:28:57Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_CHA_20261130.pdf",
       "childCount": null,
