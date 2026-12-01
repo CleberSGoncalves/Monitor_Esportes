@@ -2373,8 +2373,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <span style="font-weight:800;font-family:serif;font-style:italic;color:#107C41;font-size:13px;">fx</span>
           <input type="text" id="escala-fx-input" placeholder="Clique em qualquer célula da escala para ver fórmula ou conteúdo..." style="flex:1;padding:3px 8px;font-size:11.5px;border:1px solid #CBD5E1;border-radius:4px;font-family:Consolas,monospace;background:#fff;outline:none;">
         </div>
-        <!-- Viewport da Planilha Fiel (ocupa máximo de altura/largura da tela) -->
-        <div id="escala-excel-exact-viewport" style="height:calc(100vh - 220px);min-height:680px;overflow:auto;background:#FFFFFF;padding:0;">
+        <!-- Viewport da Planilha Fiel (ocupa 100% da altura e largura da tela) -->
+        <div id="escala-excel-exact-viewport" style="height:calc(100vh - 185px);min-height:75vh;overflow:auto;background:#FFFFFF;padding:0;">
           <div style="padding:30px;text-align:center;color:#64748B;">Carregando visualização fiel da Escala de Trabalho 2026...</div>
         </div>
         <!-- Abas Coloridas do Excel no Rodapé -->
@@ -5963,10 +5963,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
             <div style="padding:18px 20px;font-size:12.5px;color:#334155;line-height:1.5;">
               <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #10B981;border-radius:6px;padding:10px 12px;margin-bottom:14px;color:#166534;font-size:12px;">
-                💡 <b>Edição Colaborativa em Tempo Real:</b> Para que o Google Sheets carregue esta planilha exata com todas as abas e salve automaticamente na nuvem, informe o link do arquivo no seu Google Drive corporativo.
+                💡 <b>Como editar esta planilha no Google Sheets (@ibope.com):</b><br>
+                Este arquivo está hospedado localmente no portal e ainda não foi vinculado a um arquivo no Google Drive corporativo.<br>
+                <b>1.</b> Clique em <b>📥 Baixar Arquivo Original</b> abaixo e suba no seu <b>Google Drive (@ibope.com)</b> (ou importe no Google Sheets).<br>
+                <b>2.</b> Cole o link gerado (<code>docs.google.com/spreadsheets/d/...</code>) abaixo e clique <b>💾 Salvar &amp; Abrir</b> — da próxima vez abrirá em 1 clique!
               </div>
 
-              <label style="font-weight:700;display:block;margin-bottom:4px;color:#1E293B;">Link da Planilha no Google Sheets / Drive:</label>
+              <label style="font-weight:700;display:block;margin-bottom:4px;color:#1E293B;">Link da Planilha no Google Sheets / Drive (@ibope.com):</label>
               <div style="display:flex;gap:6px;margin-bottom:6px;">
                 <input type="url" id="input-modal-gsheet-url" placeholder="Cole aqui a URL (https://docs.google.com/spreadsheets/d/...)" value="${savedUrl}" style="flex:1;padding:8px 12px;font-size:12px;border:1px solid #CBD5E1;border-radius:5px;outline:none;">
                 <button type="button" onclick="saveAndOpenGSheetDirect('${encodeURIComponent(docName)}')" class="btn-action" style="background:#059669;color:#fff;font-weight:700;padding:8px 14px;border:none;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
@@ -5978,16 +5981,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               </div>
 
               <div style="border-top:1px solid #E2E8F0;padding-top:12px;">
-                <div style="font-weight:700;font-size:12px;color:#475569;margin-bottom:8px;">Ações Rápidas:</div>
+                <div style="font-weight:700;font-size:12px;color:#475569;margin-bottom:8px;">Ações Rápidas (Conta Corporativa @ibope.com):</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <a href="${directDocUrl || ('sheets/' + encodeURIComponent(docName))}" download="${cleanFileName || docName}" class="btn-action" style="background:#0F766E;color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;">
                     <span>📥</span> Baixar Arquivo Original
                   </a>
-                  <a href="https://drive.google.com/drive/u/0/my-drive" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-                    <span>📁</span> Google Drive Corporativo
+                  <a href="https://drive.google.com/a/ibope.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                    <span>📁</span> Google Drive (@ibope.com)
                   </a>
-                  <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
-                    <span>➕</span> Criar Planilha Nova (sheets.new)
+                  <a href="https://docs.google.com/spreadsheets/a/ibope.com/create" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                    <span>➕</span> Novo Google Sheets (@ibope.com)
                   </a>
                 </div>
               </div>
@@ -9774,9 +9777,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <script src="assets/rich_sheets/manifest.js?v=20261201e"></script>
-  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201e"></script>
-  <script src="assets/rich_excel_renderer.js?v=20261201e"></script>
+  <script src="assets/rich_sheets/manifest.js?v=20261201f"></script>
+  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201f"></script>
+  <script src="assets/rich_excel_renderer.js?v=20261201f"></script>
   <script>
     (function initRichExcelHooks() {
       const hojeTitle = document.getElementById('kpi-escala-hoje-title');

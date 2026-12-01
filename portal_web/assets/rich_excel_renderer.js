@@ -228,12 +228,12 @@
       thead += "</tr></thead>";
     }
 
-    // Linhas extras estilo Excel para preencher altura da viewport em planilhas curtas
+    // Linhas extras estilo Excel para preencher 100% da altura da viewport em planilhas curtas
     const baseDataH = 22 + Array.from({ length: numRows }, (_, r) => rowHeights[r] || 21).reduce((a, b) => a + b, 0);
     const targetLogicalH = opts.targetLogicalHeight || 0;
     let extraRows = 0;
     if (targetLogicalH > 0 && baseDataH < targetLogicalH) {
-      extraRows = Math.min(35, Math.ceil((targetLogicalH - baseDataH) / 22));
+      extraRows = Math.min(60, Math.ceil((targetLogicalH - baseDataH) / 22));
     }
     const renderRows = numRows + extraRows;
 
@@ -410,17 +410,8 @@
   let escalaZoom = 0; // 0 = auto-fit à largura da tela
 
   function getSafeModalHeight() {
-    const ih = window.innerHeight || 860;
-    try {
-      if (window.self !== window.top && window.screen && window.screen.availHeight) {
-        return Math.min(ih, Math.max(580, window.screen.availHeight - 165));
-      }
-    } catch (e) {
-      if (window.screen && window.screen.availHeight) {
-        return Math.min(ih, Math.max(580, window.screen.availHeight - 165));
-      }
-    }
-    return ih;
+    // Usa 100% da altura real da janela/iframe (evita corte pela metade quando o navegador usa zoom < 100% ou DPI alto)
+    return window.innerHeight || document.documentElement.clientHeight || 900;
   }
 
   function computeAutoFitZoom(viewportEl, tableWidthPx, colsCount) {
@@ -689,7 +680,7 @@
       const saveBtnText = dirtyCount > 0 ? `💾 Salvar Alterações (${dirtyCount})` : "💾 Salvar Alterações";
 
       modal.innerHTML = `
-        <div style="background:#fff;width:100vw;height:${modalH}px;max-height:100vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.45);">
+        <div id="rx-modal-shell" style="background:#fff;width:100vw;height:100vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.45);">
           <!-- TOPO ESTILO EXCEL ONLINE / GOOGLE SHEETS (SEMPRE VISÍVEL NO TOPO DA TELA) -->
           <div style="background:linear-gradient(135deg,#107C41,#0b5c30);color:#fff;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;gap:10px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">
