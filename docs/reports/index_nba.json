@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-01T14:13:41Z",
+  "updated_at": "2026-12-01T14:14:00Z",
   "items_count": 261,
   "items": [
     {
@@ -1499,7 +1499,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11447,
-      "lastModifiedDateTime": "2026-12-01T14:06:41Z",
+      "lastModifiedDateTime": "2026-12-01T14:13:54Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_MIL_20261130.pdf",
       "childCount": null,
