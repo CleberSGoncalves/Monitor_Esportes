@@ -1737,6 +1737,138 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       color: #0078D4;
       font-weight: 700;
     }
+    /* =====================================================================
+       RICH EXCEL RENDERER — FIDELIDADE VISUAL EXCEL ONLINE / SHAREPOINT
+       ===================================================================== */
+    .rx-excel-table {
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    .rx-excel-table th.rx-corner {
+      background: #E2E8F0;
+      border: 1px solid #CBD5E1;
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      width: 36px;
+      height: 22px;
+    }
+    .rx-excel-table th.rx-col-hdr {
+      background: #F1F5F9;
+      color: #475569;
+      font-weight: 700;
+      font-size: 10.5px;
+      text-align: center;
+      border: 1px solid #CBD5E1;
+      padding: 2px 3px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      user-select: none;
+    }
+    .rx-excel-table th.rx-row-hdr {
+      background: #F1F5F9;
+      color: #64748B;
+      font-weight: 600;
+      font-size: 10px;
+      text-align: center;
+      border: 1px solid #CBD5E1;
+      padding: 0 4px;
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      user-select: none;
+    }
+    .rx-excel-table th.rx-hdr-active {
+      background: #D1FAE5 !important;
+      color: #065F46 !important;
+      border-color: #107C41 !important;
+    }
+    .rx-excel-table td.rx-cell {
+      border: 1px solid #D1D5DB;
+      padding: 1px 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      outline: none;
+      line-height: 1.2;
+      box-sizing: border-box;
+    }
+    .rx-excel-table td.rx-cell.rx-selected {
+      box-shadow: inset 0 0 0 2px #107C41 !important;
+      position: relative;
+      z-index: 5;
+    }
+    .rx-excel-table td.rx-cell.rx-search-hit {
+      box-shadow: inset 0 0 0 2px #F59E0B !important;
+      background-image: linear-gradient(rgba(254, 240, 138, 0.55), rgba(254, 240, 138, 0.55));
+    }
+    .rx-excel-table td.rx-vert-cell {
+      padding: 4px 1px !important;
+      text-align: center !important;
+      vertical-align: middle !important;
+    }
+    .rx-vert-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      margin: 0 auto;
+      font-size: 10.5px;
+      line-height: 1.1;
+      max-height: 110px;
+      display: inline-block;
+    }
+    .rx-tab-btn {
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid #CBD5E1;
+      border-top-left-radius: 5px;
+      border-top-right-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .rx-tab-btn:hover {
+      filter: brightness(0.95);
+    }
+    .rx-tab-btn.active {
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+      transform: translateY(-1px);
+    }
+    .escala-excel-shell {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      margin-bottom: 18px;
+    }
+    .escala-mode-pill {
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .escala-mode-pill.active {
+      background: #107C41;
+      color: #FFFFFF;
+      border-color: #0b5c30;
+      box-shadow: 0 2px 6px rgba(16, 124, 65, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -2171,7 +2303,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div style="font-size: 11px; color: #0078D4;">Monitoração & Captação</div>
         </div>
         <div style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; border-left: 4px solid #10B981; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-          <div style="font-size: 11.5px; font-weight: 700; color: #047857; text-transform: uppercase;">🟢 Escalados Hoje (25/11)</div>
+          <div style="font-size: 11.5px; font-weight: 700; color: #047857; text-transform: uppercase;" id="kpi-escala-hoje-title">🟢 Escalados Hoje</div>
           <div style="font-size: 22px; font-weight: 800; color: #065F46; margin: 4px 0;" id="kpi-escala-hoje">11 em Turno (T)</div>
           <div style="font-size: 11px; color: #059669;">Conformidade CLT Art. 66</div>
         </div>
@@ -2187,6 +2319,66 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
 
+      <!-- BARRA SUPERIOR DE MODOS & AÇÕES DA ESCALA -->
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="btn-escala-mode-exact" class="escala-mode-pill active" onclick="switchEscalaViewMode('exact')">
+            <span>📊</span> Planilha Oficial (Fiel ao Excel)
+          </button>
+          <button type="button" id="btn-escala-mode-cards" class="escala-mode-pill" onclick="switchEscalaViewMode('cards')">
+            <span>👥</span> Busca Rápida &amp; Filtros
+          </button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn-action" style="background:linear-gradient(135deg,#059669,#047857);color:#fff;font-weight:700;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onclick="handleOpenGoogleSheetsDirect(encodeURIComponent('Escala_de_trabalho_2026.xlsx'), 'Escala_de_trabalho_2026.xlsx', 'Escala_de_trabalho_2026.xlsx')">
+            <span>📈</span> Abrir / Editar no Google Sheets
+          </button>
+          <button type="button" class="btn-action btn-action-secondary" style="display:inline-flex;align-items:center;gap:5px;" onclick="openOnlineSheetEditor(encodeURIComponent('Escala_de_trabalho_2026.xlsx'))">
+            <span>🖥️</span> Tela Cheia
+          </button>
+          <a href="javascript:void(0)" onclick="handleMenuClick('drive_escala', '📁 Arquivos da Escala (Drive)', event)" class="btn-action btn-action-secondary" title="Ver arquivos e pastas da biblioteca Escala de Trabalho">
+            📁 Biblioteca da Escala
+          </a>
+          <a href="Escala_de_trabalho_2026.xlsx" download class="btn-action btn-action-primary" title="Baixar arquivo oficial da escala">
+            📥 Baixar .xlsx
+          </a>
+        </div>
+      </div>
+
+      <!-- MODO 1 (PADRÃO): PLANILHA OFICIAL FIEL AO EXCEL / SHAREPOINT -->
+      <div id="escala-view-excel-exact" class="escala-excel-shell">
+        <div style="background:linear-gradient(135deg,#107C41,#0b5c30);color:#fff;padding:7px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:17px;">📊</span>
+            <strong style="font-size:13px;">Escala de trabalho 2026.xlsx</strong>
+            <span id="escala-excel-active-label" style="font-size:11px;background:rgba(255,255,255,0.18);padding:2px 8px;border-radius:4px;">Carregando abas...</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.16);border-radius:4px;padding:1px 4px;">
+              <button type="button" onclick="setEscalaExcelZoom((parseInt(document.getElementById('escala-zoom-label').textContent)||100)-10)" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:2px 6px;">−</button>
+              <span id="escala-zoom-label" style="font-size:11px;font-weight:700;min-width:38px;text-align:center;">100%</span>
+              <button type="button" onclick="setEscalaExcelZoom((parseInt(document.getElementById('escala-zoom-label').textContent)||100)+10)" style="background:none;border:none;color:#fff;font-weight:800;cursor:pointer;padding:2px 6px;">+</button>
+            </div>
+            <input type="text" id="escala-excel-search" placeholder="🔍 Localizar operador/turno..." oninput="window.RichExcelRenderer && RichExcelRenderer.applySearchHighlight(document.getElementById('escala-excel-exact-viewport'), this.value)" style="padding:3px 8px;font-size:11.5px;border-radius:4px;border:none;outline:none;width:190px;color:#0F172A;">
+          </div>
+        </div>
+        <!-- Barra de fórmulas estilo Excel -->
+        <div style="background:#F8FAFC;border-bottom:1px solid #CBD5E1;padding:4px 12px;display:flex;align-items:center;gap:8px;">
+          <div id="escala-fx-namebox" style="min-width:52px;text-align:center;background:#fff;border:1px solid #CBD5E1;border-radius:4px;padding:2px 6px;font-family:monospace;font-size:11.5px;font-weight:700;color:#0F172A;">A1</div>
+          <span style="font-weight:800;font-family:serif;font-style:italic;color:#107C41;font-size:13px;">fx</span>
+          <input type="text" id="escala-fx-input" placeholder="Clique em qualquer célula da escala para ver fórmula ou conteúdo..." style="flex:1;padding:3px 8px;font-size:11.5px;border:1px solid #CBD5E1;border-radius:4px;font-family:Consolas,monospace;background:#fff;outline:none;">
+        </div>
+        <!-- Viewport da Planilha Fiel -->
+        <div id="escala-excel-exact-viewport" style="max-height:660px;overflow:auto;background:#E2E8F0;padding:8px;">
+          <div style="padding:30px;text-align:center;color:#64748B;">Carregando visualização fiel da Escala de Trabalho 2026...</div>
+        </div>
+        <!-- Abas Coloridas do Excel no Rodapé -->
+        <div id="escala-excel-exact-tabs" style="background:#E2E8F0;border-top:1px solid #CBD5E1;padding:5px 12px;display:flex;gap:3px;overflow-x:auto;align-items:flex-end;">
+        </div>
+      </div>
+
+      <!-- MODO 2 (OPCIONAL): BUSCA RÁPIDA & FILTROS POR EQUIPE/TURNO -->
+      <div id="escala-view-cards-compact" style="display:none;">
       <div class="month-pills-row" id="escala-month-pills">
         <!-- Renderizado dinamicamente via JS -->
       </div>
@@ -2213,12 +2405,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <span id="escala-perm-badge" class="badge" style="background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; font-size: 11.5px; padding: 4px 10px;">
             🔒 Gestão Restrita à Administração
           </span>
-          <a href="javascript:void(0)" onclick="handleMenuClick('drive_escala', '📁 Arquivos da Escala (Drive)', event)" class="btn-action btn-action-secondary" title="Ver arquivos e pastas da biblioteca Escala de Trabalho">
-            📁 Biblioteca da Escala
-          </a>
-          <a href="Escala_de_trabalho_2026.xlsx" download class="btn-action btn-action-primary" title="Baixar arquivo oficial da escala">
-            📥 Baixar Planilha (.xlsx)
-          </a>
         </div>
       </div>
 
@@ -2273,6 +2459,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </table>
         </div>
       </div>
+
+      </div><!-- /escala-view-cards-compact -->
 
       <!-- Legenda Oficial & Regras de SobreAviso -->
       <div class="escala-footer-grid">
@@ -2434,12 +2622,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </select>
           <select id="filter-canal" class="select-field" onchange="renderTable()">
             <option value="">Todos os Canais</option>
+            <option value="Bage TV">Bage TV</option>
+            <option value="Baldasso TV">Baldasso TV</option>
+            <option value="Atlantida TV">Atlantida TV</option>
+            <option value="Gaucha Esportes">Gaucha Esportes</option>
+            <option value="Gaucha">Gaucha</option>
+            <option value="Esporte Band RS">Esporte Band RS</option>
             <option value="cazé">Cazé TV</option>
             <option value="prime">Amazon Prime Video</option>
             <option value="netflix">Netflix</option>
             <option value="tnt">TNT / Max</option>
             <option value="record">Record</option>
             <option value="dazn">DAZN</option>
+            <option value="youtube">YouTube</option>
           </select>
           <select id="filter-status" class="select-field" onchange="renderTable()">
             <option value="">Todos os Status</option>
@@ -3686,11 +3881,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="sp-form-group">
               <label class="sp-form-label">Canal de Transmissão *</label>
               <select id="new-stream-canal" class="sp-form-select" required>
+                <option value="Bage TV">Bage TV</option>
+                <option value="Baldasso TV">Baldasso TV</option>
+                <option value="Atlantida TV">Atlantida TV</option>
+                <option value="Gaucha Esportes">Gaucha Esportes</option>
+                <option value="Gaucha">Gaucha</option>
+                <option value="Esporte Band RS">Esporte Band RS</option>
                 <option value="Cazé TV" selected>Cazé TV</option>
                 <option value="Amazon Prime">Amazon Prime</option>
                 <option value="Netflix">Netflix</option>
                 <option value="TNT / MAX / Record">TNT / MAX / Record</option>
                 <option value="YouTube">YouTube</option>
+                <option value="DAZN">DAZN</option>
                 <option value="Outros">Outros</option>
               </select>
             </div>
@@ -4978,13 +5180,30 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             nameHtml = `<span style="cursor:pointer; font-weight:600; color:#0078D4;" onclick="openDriveFolder('${it.id}')">${icon} ${it.name}</span>`;
             actionHtml = `<button class="sp-btn-cmd" style="padding: 3px 8px; font-size: 11px;" onclick="openDriveFolder('${it.id}')">Abrir Pasta</button>`;
           } else {
-            nameHtml = `<span style="cursor:pointer; color:#1E293B; font-weight:600;" onclick="openAutonomousDocViewer('${it.id}', '${encodeURIComponent(it.name)}')">${icon} ${it.name}</span>`;
-            actionHtml = `
-              <div style="display:inline-flex;gap:4px;align-items:center;">
-                <button type="button" class="btn-doc-download" onclick="openAutonomousDocViewer('${it.id}', '${encodeURIComponent(it.name)}')">Visualizar 📄</button>
-                <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
-              </div>
-            `;
+            const extLow = (it.extension || (it.name || '').split('.').pop() || '').toLowerCase();
+            const isSheet = ['xlsx', 'xls', 'xlsm', 'csv'].includes(extLow);
+            const encName = encodeURIComponent(it.name || '');
+            const isEscala26 = (it.name || '').toLowerCase().includes('escala') && (it.name || '').includes('2026') && extLow === 'xlsx';
+            const dlHref = isEscala26 ? 'Escala_de_trabalho_2026.xlsx' : `sheets/${encName}`;
+            if (isSheet) {
+              nameHtml = `<span style="cursor:pointer; color:#0F766E; font-weight:700;" onclick="openOnlineSheetEditor('${encName}')" title="Abrir planilha fiel ao Excel original">${icon} ${it.name}</span>`;
+              actionHtml = `
+                <div style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;">
+                  <button type="button" class="btn-doc-download" style="background:#107C41;color:#fff;border:none;" onclick="openOnlineSheetEditor('${encName}')" title="Visualizar/Editar fiel ao Excel">📊 Abrir</button>
+                  <button type="button" class="btn-doc-download" style="background:#059669;color:#fff;border:none;" onclick="handleOpenGoogleSheetsDirect('${encName}', '${it.name.replace(/'/g, '')}', '${dlHref}')" title="Abrir no Google Sheets na nuvem">📈 Sheets</button>
+                  <a href="${dlHref}" download="${it.name}" class="btn-doc-download" style="text-decoration:none;" title="Baixar .xlsx original">📥</a>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:11px;">🗑️</button>
+                </div>
+              `;
+            } else {
+              nameHtml = `<span style="cursor:pointer; color:#1E293B; font-weight:600;" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">${icon} ${it.name}</span>`;
+              actionHtml = `
+                <div style="display:inline-flex;gap:4px;align-items:center;">
+                  <button type="button" class="btn-doc-download" onclick="openAutonomousDocViewer('${it.id}', '${encName}')">Visualizar 📄</button>
+                  <button type="button" class="btn-doc-delete" onclick="deleteSingleDriveItem('${it.id}', event)" title="Excluir arquivo da lista" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:12px;transition:all 0.2s;">🗑️</button>
+                </div>
+              `;
+            }
           }
 
           return `
@@ -5199,7 +5418,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const author = (foundItem && foundItem.lastModifiedBy) ? foundItem.lastModifiedBy : 'Equipe Captação';
       const ext = (foundItem && foundItem.extension) ? foundItem.extension.toUpperCase() : (name.split('.').pop().toUpperCase() || 'ARQUIVO');
 
-      const isEscala = name.toLowerCase().includes('escala') && name.endsWith('.xlsx');
+      const isEscala = name.toLowerCase().includes('escala') && name.includes('2026') && name.endsWith('.xlsx');
       const isRdp = name.endsWith('.rdp') || name.endsWith('.RDP');
       const isPdfReport = name.endsWith('.pdf');
       const isSpreadsheet = ['XLSX', 'XLS', 'CSV'].includes(ext) || name.toLowerCase().endsWith('.xlsx') || name.toLowerCase().endsWith('.xls');
@@ -5289,9 +5508,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       document.body.insertAdjacentHTML('beforeend', modalHtml);
     }
 
-function toggleGoogleSheetLinkBox(docNameEsc) {
-      const box = document.getElementById('gsheet-link-box');
-      if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    function toggleGoogleSheetLinkBox(docNameEsc) {
+      if (typeof openGoogleSheetLinkerModal === 'function') {
+        openGoogleSheetLinkerModal(docNameEsc, decodeURIComponent(docNameEsc || ''), '');
+      }
     }
     window.toggleGoogleSheetLinkBox = toggleGoogleSheetLinkBox;
 
@@ -5710,6 +5930,97 @@ function toggleGoogleSheetLinkBox(docNameEsc) {
     }
     window.openOnlineSheetEditor = openOnlineSheetEditor;
 
+    // ==========================================
+    // MODAL DE VINCULAÇÃO E ABERTURA DIRETA NO GOOGLE SHEETS
+    // ==========================================
+    function openGoogleSheetLinkerModal(docNameEsc, cleanFileName, directDocUrl) {
+      const docName = decodeURIComponent(docNameEsc || 'Planilha.xlsx');
+      const prev = document.getElementById('modal-gsheet-linker');
+      if (prev) prev.remove();
+
+      const savedUrl = localStorage.getItem('sp_gsheet_link_' + docName) || '';
+
+      const modalHtml = `
+        <div class="sp-modal-overlay" id="modal-gsheet-linker" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;justify-content:center;align-items:center;padding:16px;">
+          <div style="background:#fff;border-radius:10px;max-width:580px;width:100%;overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.3);">
+            <div style="background:linear-gradient(135deg,#059669,#047857);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:22px;">📊</span>
+                <div>
+                  <h4 style="margin:0;font-size:15px;font-weight:700;">Abrir no Google Sheets (Nuvem em Tempo Real)</h4>
+                  <div style="font-size:11px;opacity:0.9;margin-top:2px;">${docName}</div>
+                </div>
+              </div>
+              <button type="button" onclick="document.getElementById('modal-gsheet-linker').remove()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
+            </div>
+            <div style="padding:18px 20px;font-size:12.5px;color:#334155;line-height:1.5;">
+              <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #10B981;border-radius:6px;padding:10px 12px;margin-bottom:14px;color:#166534;font-size:12px;">
+                💡 <b>Edição Colaborativa em Tempo Real:</b> Para que o Google Sheets carregue esta planilha exata com todas as abas e salve automaticamente na nuvem, informe o link do arquivo no seu Google Drive corporativo.
+              </div>
+
+              <label style="font-weight:700;display:block;margin-bottom:4px;color:#1E293B;">Link da Planilha no Google Sheets / Drive:</label>
+              <div style="display:flex;gap:6px;margin-bottom:6px;">
+                <input type="url" id="input-modal-gsheet-url" placeholder="Cole aqui a URL (https://docs.google.com/spreadsheets/d/...)" value="${savedUrl}" style="flex:1;padding:8px 12px;font-size:12px;border:1px solid #CBD5E1;border-radius:5px;outline:none;">
+                <button type="button" onclick="saveAndOpenGSheetDirect('${encodeURIComponent(docName)}')" class="btn-action" style="background:#059669;color:#fff;font-weight:700;padding:8px 14px;border:none;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+                  <span>💾</span> Salvar &amp; Abrir
+                </button>
+              </div>
+              <div style="font-size:11px;color:#64748B;margin-bottom:16px;">
+                * Uma vez salvo, qualquer clique em "Abrir no Google Sheets" abrirá o arquivo diretamente em tempo real.
+              </div>
+
+              <div style="border-top:1px solid #E2E8F0;padding-top:12px;">
+                <div style="font-weight:700;font-size:12px;color:#475569;margin-bottom:8px;">Ações Rápidas:</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="${directDocUrl || ('sheets/' + encodeURIComponent(docName))}" download="${cleanFileName || docName}" class="btn-action" style="background:#0F766E;color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;">
+                    <span>📥</span> Baixar .xlsx Original
+                  </a>
+                  <a href="https://drive.google.com/drive/u/0/my-drive" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                    <span>📁</span> Google Drive Corporativo
+                  </a>
+                  <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary" style="font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                    <span>➕</span> Criar Planilha Nova (sheets.new)
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div style="background:#F8FAFC;border-top:1px solid #E2E8F0;padding:10px 18px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn-action btn-action-secondary" onclick="document.getElementById('modal-gsheet-linker').remove()">Fechar</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+    window.openGoogleSheetLinkerModal = openGoogleSheetLinkerModal;
+
+    function saveAndOpenGSheetDirect(docNameEsc) {
+      const docName = decodeURIComponent(docNameEsc || '');
+      const inp = document.getElementById('input-modal-gsheet-url');
+      const url = (inp ? inp.value : '').trim();
+      if (!url || !url.startsWith('http')) {
+        showToast('Informe uma URL válida do Google Sheets / Drive (https://...).', 'warning');
+        return;
+      }
+      localStorage.setItem('sp_gsheet_link_' + docName, url);
+      document.getElementById('modal-gsheet-linker')?.remove();
+      showToast('✅ Link vinculado com sucesso! Abrindo no Google Sheets...', 'success');
+      window.open(url, '_blank');
+    }
+    window.saveAndOpenGSheetDirect = saveAndOpenGSheetDirect;
+
+    function handleOpenGoogleSheetsDirect(docNameEsc, cleanFileName, directDocUrl) {
+      const docName = decodeURIComponent(docNameEsc || '');
+      const savedUrl = localStorage.getItem('sp_gsheet_link_' + docName) || '';
+      if (savedUrl && savedUrl.startsWith('http')) {
+        window.open(savedUrl, '_blank');
+        showToast('📈 Abrindo ' + docName + ' no Google Sheets...', 'success');
+      } else {
+        openGoogleSheetLinkerModal(docNameEsc, cleanFileName, directDocUrl);
+      }
+    }
+    window.handleOpenGoogleSheetsDirect = handleOpenGoogleSheetsDirect;
+
     // RESOLUÇÃO DE RELATÓRIOS OFICIAIS: In-DOM Modal + Nova Aba com URL Segura
     function openReportDocument(docId, docNameEsc) {
       const docName = decodeURIComponent(docNameEsc || '');
@@ -5803,7 +6114,7 @@ function toggleGoogleSheetLinkBox(docNameEsc) {
     window.openReportDocument = openReportDocument;
 
 
-        function downloadAutonomousMockDoc(docNameEsc) {
+    function downloadAutonomousMockDoc(docNameEsc) {
       const docName = decodeURIComponent(docNameEsc || 'documento');
       const ext = (docName.split('.').pop() || '').toLowerCase();
       if (['xlsx', 'xls'].includes(ext)) {
@@ -5817,17 +6128,10 @@ function toggleGoogleSheetLinkBox(docNameEsc) {
         showToast(`📥 Planilha autêntica '${cleanName}' baixada do repositório corporativo!`, 'success');
         return;
       }
-      const content = `Central de Suporte Captação - Documento Oficial\nArquivo: ${docName}\nRepositório: Google Workspace Autônomo\nStatus: Sincronizado\nData: 2026-11-25\n`;
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = docName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`📥 Arquivo '${docName}' baixado do repositório corporativo!`, 'success');
+      if (typeof openGoogleSheetLinkerModal === 'function') {
+        openGoogleSheetLinkerModal(docNameEsc, docName, '');
+      }
+      showToast(`ℹ️ '${docName}' está pendente de vínculo direto no Google Drive corporativo.`, 'warning');
     }
 
     function generateAndDownloadRdp(docNameEsc) {
@@ -6552,12 +6856,31 @@ function toggleGoogleSheetLinkBox(docNameEsc) {
     // ==========================================
     function getChannelBadge(canal) {
       const c = String(canal || "").toLowerCase();
+      if (c.includes("gaucha esportes") || c.includes("gaúcha esportes") || c.includes("gaucha esporte") || c.includes("gaúcha esporte")) {
+        return '<span class="badge" style="background:#9333EA;color:#fff;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block;">Gaúcha Esportes</span>';
+      }
+      if (c.includes("gaucha") || c.includes("gaúcha")) {
+        return '<span class="badge" style="background:#4B5563;color:#fff;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block;">Gaúcha</span>';
+      }
+      if (c.includes("atlantida") || c.includes("atlântida")) {
+        return '<span class="badge" style="background:#C026D3;color:#fff;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block;">Atlantida TV</span>';
+      }
+      if (c.includes("baldasso")) {
+        return '<span class="badge" style="background:#4F46E5;color:#fff;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block;">Baldasso TV</span>';
+      }
+      if (c.includes("bage") || c.includes("bagé")) {
+        return '<span class="badge" style="background:#C2410C;color:#fff;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block;">Bage TV</span>';
+      }
+      if (c.includes("band rs") || c.includes("esporte band")) {
+        return '<span class="badge" style="background:#BAE6FD;color:#0369A1;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block;">Esporte Band RS</span>';
+      }
       if (c.includes("cazé") || c.includes("caze")) return '<span class="badge badge-caze">' + canal + '</span>';
       if (c.includes("prime") || c.includes("amazon")) return '<span class="badge badge-prime">' + canal + '</span>';
       if (c.includes("netflix")) return '<span class="badge badge-netflix">' + canal + '</span>';
       if (c.includes("tnt") || c.includes("max") || c.includes("hbo")) return '<span class="badge badge-tnt">' + canal + '</span>';
       if (c.includes("record")) return '<span class="badge badge-record">' + canal + '</span>';
       if (c.includes("dazn")) return '<span class="badge badge-dazn">' + canal + '</span>';
+      if (c.includes("youtube")) return '<span class="badge" style="background:#DC2626;color:#fff;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block;">YouTube</span>';
       return '<span class="badge badge-default">' + (canal || "-") + '</span>';
     }
 
@@ -8057,6 +8380,10 @@ function toggleGoogleSheetLinkBox(docNameEsc) {
         if (ext === 'xlsx') icon = '📊';
         else if (ext === 'docx') icon = '📄';
 
+        const encDoc = encodeURIComponent(name);
+        const isSheetDoc = ['xlsx', 'xls', 'csv'].includes(ext);
+        const isEscala26Doc = name.toLowerCase().includes('escala') && name.includes('2026') && ext === 'xlsx';
+        const docHref = isEscala26Doc ? 'Escala_de_trabalho_2026.xlsx' : `sheets/${encDoc}`;
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td class="td-center" style="color: #64748B;">${count}</td>
@@ -8064,7 +8391,9 @@ function toggleGoogleSheetLinkBox(docNameEsc) {
           <td><span class="badge badge-default">${d.ContentType || ext.toUpperCase()}</span></td>
           <td style="color: #64748B;">${d.Modified ? d.Modified.substring(0,10) : '2026-11'}</td>
           <td class="td-center">
-            <a href="Escala_de_trabalho_2026.xlsx" download class="btn-action btn-action-secondary" style="text-decoration: none;">📥 Baixar</a>
+            ${isSheetDoc
+              ? `<button type="button" onclick="openOnlineSheetEditor('${encDoc}')" class="btn-action" style="background:#107C41;color:#fff;border:none;cursor:pointer;margin-right:4px;">📊 Abrir</button><a href="${docHref}" download="${name}" class="btn-action btn-action-secondary" style="text-decoration: none;">📥 Baixar</a>`
+              : `<button type="button" onclick="openAutonomousDocViewer('', '${encDoc}')" class="btn-action btn-action-secondary">📄 Abrir</button>`}
           </td>
         `;
         tbody.appendChild(tr);
@@ -9437,6 +9766,33 @@ function toggleGoogleSheetLinkBox(docNameEsc) {
     </div>
   </div>
 
+  <script src="assets/rich_sheets/manifest.js?v=20261201"></script>
+  <script src="assets/rich_sheets/escala_2026_rich.js?v=20261201"></script>
+  <script src="assets/rich_excel_renderer.js?v=20261201"></script>
+  <script>
+    (function initRichExcelHooks() {
+      const hojeTitle = document.getElementById('kpi-escala-hoje-title');
+      if (hojeTitle) {
+        const dt = new Date();
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        hojeTitle.textContent = `🟢 Escalados Hoje (${dd}/${mm})`;
+      }
+      if (typeof window.renderEscalaExcelExact === 'function') {
+        window.renderEscalaExcelExact();
+      }
+      if (typeof window.showPane === 'function') {
+        const _origShowPane = window.showPane;
+        window.showPane = function(paneId, title, desc) {
+          const r = _origShowPane.apply(this, arguments);
+          if (paneId === 'escala' && typeof window.renderEscalaExcelExact === 'function') {
+            setTimeout(() => window.renderEscalaExcelExact(), 40);
+          }
+          return r;
+        };
+      }
+    })();
+  </script>
 </body>
 </html>"""
 
