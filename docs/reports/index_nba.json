@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-01T07:00:27Z",
+  "updated_at": "2026-12-01T07:00:46Z",
   "items_count": 261,
   "items": [
     {
@@ -1691,7 +1691,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-01T06:55:42Z",
+      "lastModifiedDateTime": "2026-12-01T07:00:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_DET_20261130.pdf",
       "childCount": null,
