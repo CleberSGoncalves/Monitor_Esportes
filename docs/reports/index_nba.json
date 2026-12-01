@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-01T01:19:21Z",
+  "updated_at": "2026-12-01T01:19:39Z",
   "items_count": 254,
   "items": [
     {
@@ -1595,7 +1595,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11436,
-      "lastModifiedDateTime": "2026-12-01T01:12:28Z",
+      "lastModifiedDateTime": "2026-12-01T01:19:33Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_TOR_20261129.pdf",
       "childCount": null,
