@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-01T11:20:40Z",
+  "updated_at": "2026-12-01T11:28:04Z",
   "items_count": 41,
   "items": [
     {
@@ -442,9 +442,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 891662,
-      "lastModifiedDateTime": "2026-11-25T11:12:09Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 891528,
+      "lastModifiedDateTime": "2026-12-01T11:27:56Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_athleticopr_x_vasco_da_gama_20261104.pdf",
       "childCount": null,
       "fields": {
@@ -454,16 +454,16 @@
         "Partida": "Athletico-PR x Vasco da Gama",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "90.0%",
+        "Confianca": "90.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Athletico-PR x Vasco da Gama",
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "90.0%"
       },
       "meta": {
         "Data_Hora": "04/11/2026 19:30",
@@ -472,16 +472,16 @@
         "Partida": "Athletico-PR x Vasco da Gama",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "90.0%",
+        "Confianca": "90.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Athletico-PR x Vasco da Gama",
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "90.0%"
       }
     },
     {
