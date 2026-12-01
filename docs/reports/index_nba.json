@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-01T03:18:46Z",
+  "updated_at": "2026-12-01T03:19:01Z",
   "items_count": 254,
   "items": [
     {
@@ -1162,8 +1162,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3517,
-      "lastModifiedDateTime": "2026-11-30T18:42:07Z",
+      "size": 11447,
+      "lastModifiedDateTime": "2026-12-01T03:18:58Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_MIL_20261130.pdf",
       "childCount": null,
@@ -1174,16 +1174,16 @@
         "Partida": "San Antonio Spurs @ Milwaukee Bucks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "San Antonio Spurs 125 x 132 Milwaukee Bucks",
         "Criado_Por": "svc.captacao",
         "partida": "San Antonio Spurs @ Milwaukee Bucks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "30/11/2026 22:00",
@@ -1192,16 +1192,16 @@
         "Partida": "San Antonio Spurs @ Milwaukee Bucks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "San Antonio Spurs 125 x 132 Milwaukee Bucks",
         "Criado_Por": "svc.captacao",
         "partida": "San Antonio Spurs @ Milwaukee Bucks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
