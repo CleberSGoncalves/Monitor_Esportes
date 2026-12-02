@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-02T23:00:46Z",
+  "updated_at": "2026-12-02T23:01:01Z",
   "items_count": 269,
   "items": [
     {
@@ -1643,7 +1643,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11449,
-      "lastModifiedDateTime": "2026-12-02T22:55:13Z",
+      "lastModifiedDateTime": "2026-12-02T23:00:58Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_NYK_at_CHI_20261201.pdf",
       "childCount": null,
