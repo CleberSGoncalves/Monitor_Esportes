@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-02T04:32:37Z",
+  "updated_at": "2026-12-02T04:32:55Z",
   "items_count": 261,
   "items": [
     {
@@ -1162,8 +1162,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3516,
-      "lastModifiedDateTime": "2026-12-01T18:59:33Z",
+      "size": 11442,
+      "lastModifiedDateTime": "2026-12-02T04:32:50Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAC_at_PHX_20261201.pdf",
       "childCount": null,
@@ -1174,16 +1174,16 @@
         "Partida": "LA Clippers @ Phoenix Suns",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "LA Clippers 104 x 94 Phoenix Suns",
         "Criado_Por": "svc.captacao",
         "partida": "LA Clippers @ Phoenix Suns",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "01/12/2026 23:00",
@@ -1192,16 +1192,16 @@
         "Partida": "LA Clippers @ Phoenix Suns",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "LA Clippers 104 x 94 Phoenix Suns",
         "Criado_Por": "svc.captacao",
         "partida": "LA Clippers @ Phoenix Suns",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
