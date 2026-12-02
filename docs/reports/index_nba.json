@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-02T02:33:05Z",
+  "updated_at": "2026-12-02T02:33:25Z",
   "items_count": 261,
   "items": [
     {
@@ -1402,8 +1402,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3518,
-      "lastModifiedDateTime": "2026-12-01T18:59:16Z",
+      "size": 11446,
+      "lastModifiedDateTime": "2026-12-02T02:33:19Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_IND_at_CLE_20261201.pdf",
       "childCount": null,
@@ -1414,16 +1414,16 @@
         "Partida": "Indiana Pacers @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Indiana Pacers 124 x 107 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
         "partida": "Indiana Pacers @ Cleveland Cavaliers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "01/12/2026 21:00",
@@ -1432,16 +1432,16 @@
         "Partida": "Indiana Pacers @ Cleveland Cavaliers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Indiana Pacers 124 x 107 Cleveland Cavaliers",
         "Criado_Por": "svc.captacao",
         "partida": "Indiana Pacers @ Cleveland Cavaliers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
