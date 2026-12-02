@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-02T03:12:52Z",
+  "updated_at": "2026-12-02T03:13:11Z",
   "items_count": 261,
   "items": [
     {
@@ -1306,8 +1306,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3510,
-      "lastModifiedDateTime": "2026-12-01T18:59:23Z",
+      "size": 11459,
+      "lastModifiedDateTime": "2026-12-02T03:13:05Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_ATL_at_MIA_20261201.pdf",
       "childCount": null,
@@ -1318,16 +1318,16 @@
         "Partida": "Atlanta Hawks @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Atlanta Hawks 100 x 105 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "Atlanta Hawks @ Miami Heat",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "01/12/2026 21:30",
@@ -1336,16 +1336,16 @@
         "Partida": "Atlanta Hawks @ Miami Heat",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Atlanta Hawks 100 x 105 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "Atlanta Hawks @ Miami Heat",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
