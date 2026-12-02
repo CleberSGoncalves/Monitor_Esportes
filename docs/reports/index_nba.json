@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-02T10:28:45Z",
+  "updated_at": "2026-12-02T10:29:03Z",
   "items_count": 269,
   "items": [
     {
@@ -1595,7 +1595,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11466,
-      "lastModifiedDateTime": "2026-12-02T10:23:16Z",
+      "lastModifiedDateTime": "2026-12-02T10:28:57Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_TOR_at_HOU_20261201.pdf",
       "childCount": null,
