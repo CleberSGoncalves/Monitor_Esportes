@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T06:11:11Z",
+  "updated_at": "2026-12-03T06:11:29Z",
   "items_count": 269,
   "items": [
     {
@@ -922,8 +922,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3520,
-      "lastModifiedDateTime": "2026-12-02T19:15:58Z",
+      "size": 11450,
+      "lastModifiedDateTime": "2026-12-03T06:11:23Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIN_at_LAC_20261202.pdf",
       "childCount": null,
@@ -934,16 +934,16 @@
         "Partida": "Minnesota Timberwolves @ LA Clippers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Minnesota Timberwolves 124 x 122 LA Clippers",
         "Criado_Por": "svc.captacao",
         "partida": "Minnesota Timberwolves @ LA Clippers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "03/12/2026 00:30",
@@ -952,16 +952,16 @@
         "Partida": "Minnesota Timberwolves @ LA Clippers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (00:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Minnesota Timberwolves 124 x 122 LA Clippers",
         "Criado_Por": "svc.captacao",
         "partida": "Minnesota Timberwolves @ LA Clippers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
