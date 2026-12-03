@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T02:23:21Z",
+  "updated_at": "2026-12-03T02:23:36Z",
   "items_count": 269,
   "items": [
     {
@@ -1354,8 +1354,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3517,
-      "lastModifiedDateTime": "2026-12-02T19:15:29Z",
+      "size": 11452,
+      "lastModifiedDateTime": "2026-12-03T02:23:33Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_DEN_at_PHI_20261202.pdf",
       "childCount": null,
@@ -1366,16 +1366,16 @@
         "Partida": "Denver Nuggets @ Philadelphia 76ers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 103 x 119 Philadelphia 76ers",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Philadelphia 76ers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "02/12/2026 21:00",
@@ -1384,16 +1384,16 @@
         "Partida": "Denver Nuggets @ Philadelphia 76ers",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Denver Nuggets 103 x 119 Philadelphia 76ers",
         "Criado_Por": "svc.captacao",
         "partida": "Denver Nuggets @ Philadelphia 76ers",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
