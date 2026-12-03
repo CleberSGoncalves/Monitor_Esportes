@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T00:54:45Z",
+  "updated_at": "2026-12-03T00:54:59Z",
   "items_count": 269,
   "items": [
     {
@@ -1739,7 +1739,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11449,
-      "lastModifiedDateTime": "2026-12-03T00:48:37Z",
+      "lastModifiedDateTime": "2026-12-03T00:54:56Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MEM_at_PHI_20261201.pdf",
       "childCount": null,
