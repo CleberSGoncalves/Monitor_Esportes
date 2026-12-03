@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T09:26:15Z",
+  "updated_at": "2026-12-03T09:26:34Z",
   "items_count": 279,
   "items": [
     {
@@ -1403,7 +1403,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11450,
-      "lastModifiedDateTime": "2026-12-03T09:19:28Z",
+      "lastModifiedDateTime": "2026-12-03T09:26:28Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_MIN_at_LAC_20261202.pdf",
       "childCount": null,
