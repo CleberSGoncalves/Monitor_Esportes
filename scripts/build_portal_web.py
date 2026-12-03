@@ -1425,6 +1425,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       overflow-y: auto;
     }
 
+    #pane-list-viewer .sp-table-scroll {
+      max-height: calc(100vh - 220px);
+      min-height: 540px;
+      overflow: auto;
+    }
+
+    #pane-list-viewer .sp-list-table {
+      font-size: 12.5px;
+      min-width: 100%;
+      width: max-content;
+    }
+
+    #pane-list-viewer .sp-list-table th,
+    #pane-list-viewer .sp-list-table td {
+      padding: 7px 11px;
+      white-space: nowrap;
+      max-width: 360px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .sp-list-table {
       width: 100%;
       border-collapse: collapse;
@@ -1435,8 +1456,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       background: #FAF9F8;
       color: var(--sp-text-secondary);
       font-weight: 600;
+      font-size: 12.5px;
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 12px;
+      white-space: nowrap;
       border-bottom: 2px solid var(--sp-border);
       position: sticky;
       top: 0;
@@ -1449,9 +1472,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .sp-list-table td {
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--sp-border);
       color: var(--sp-text-main);
+      vertical-align: middle;
+      font-size: 13px;
     }
 
     .sp-list-table tr:hover td {
@@ -3184,20 +3209,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div style="font-size: 12px; color: #64748B; margin-bottom: 4px;">Suporte Captação &rsaquo; Listas do SharePoint</div>
           <h2 class="sp-list-main-title" id="list-viewer-title">Lista do SharePoint <span class="star-icon">☆</span></h2>
         </div>
-        <div class="sp-views-bar">
+        <div class="sp-views-bar" id="list-viewer-views-bar">
           <span class="sp-view-tab active">Todos os Itens</span>
         </div>
       </div>
 
-      <p id="list-viewer-desc" style="color: #64748B; font-size: 13px; margin: 4px 0 14px 0; line-height: 1.5;">
+      <p id="list-viewer-desc" style="color: #64748B; font-size: 13px; margin: 4px 0 12px 0; line-height: 1.5;">
         Esta lista está sincronizada 1:1 com a esteira oficial do SharePoint Online da Central de Suporte Captação.
       </p>
-
-      <div class="filter-bar">
-        <div class="filter-inputs" style="width: 100%;">
-          <input type="text" id="list-viewer-search" class="search-field" oninput="filterRealListTable()" placeholder="🔍 Buscar registros nesta lista...">
-        </div>
-      </div>
 
       <div class="sp-table-wrap">
         <div class="sp-table-scroll">
@@ -4284,7 +4303,58 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       return '📄';
     }
 
-    function formatCellContent(val, colName) {
+    let _broadcasterLogoIndex = null;
+    function getBroadcasterLogoUrl(veiculo) {
+      const v = String(veiculo || '').trim();
+      if (!v) return 'assets/logos/Outro.png';
+      if (!_broadcasterLogoIndex) {
+        _broadcasterLogoIndex = {
+          'sbt': 'assets/logos/SBT.png',
+          'todos': 'assets/logos/Todos.png',
+          'outro': 'assets/logos/Outro.png',
+          'rede bandeirantes': 'assets/logos/Rede%20Bandeirantes.png',
+          'band': 'assets/logos/Band_Marca.png',
+          'rede tv': 'assets/logos/Rede%20TV.png',
+          'redetv': 'assets/logos/RedeTV.png',
+          'rede globo': 'assets/logos/Rede%20Globo.png',
+          'globo': 'assets/logos/Globo.png',
+          'record tv': 'assets/logos/Record%20TV.png',
+          'record': 'assets/logos/Record.png',
+          'radio br': 'assets/logos/Radio%20BR.png',
+          'rádio br': 'assets/logos/Radio%20BR.png'
+        };
+        const logoList = (SP_MASTER_DATA && SP_MASTER_DATA.lists && SP_MASTER_DATA.lists['data_emissoras_logo'] && SP_MASTER_DATA.lists['data_emissoras_logo'].items) || [];
+        logoList.forEach(it => {
+          const title = String(it.Title || '').trim().toLowerCase();
+          const url = it.field_1 && it.field_1.Url ? String(it.field_1.Url) : '';
+          if (title && url && url.includes('/LogosEmissoras/')) {
+            const fname = url.split('/LogosEmissoras/').pop().split('?')[0];
+            if (fname) _broadcasterLogoIndex[title] = 'assets/logos/' + encodeURIComponent(decodeURIComponent(fname));
+          }
+        });
+      }
+      const key = v.toLowerCase();
+      if (_broadcasterLogoIndex[key]) return _broadcasterLogoIndex[key];
+      const noAcc = key.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (_broadcasterLogoIndex[noAcc]) return _broadcasterLogoIndex[noAcc];
+      return 'assets/logos/' + encodeURIComponent(v + '.png');
+    }
+
+    function getRedmineStatusDotColor(rowItem) {
+      const st = String((rowItem && rowItem.RedmineStatus) || '').toLowerCase();
+      if (st.includes('resolvido') || st.includes('fechado')) return '#10B981';
+      if (st.includes('andamento')) return '#0284C7';
+      if (st.includes('aguardando') || st.includes('pendente')) return '#7C3AED';
+      if (st.includes('novo')) return '#3B82F6';
+      return '#64748B';
+    }
+
+    function formatCellContent(val, colName, rowItem) {
+      if (colName === '_LogoEmissora' || colName === 'Logo') {
+        const veiculo = (rowItem && (rowItem.Veiculo || rowItem['Veículo'])) || val || 'Outro';
+        const src = getBroadcasterLogoUrl(veiculo);
+        return `<img src="${src}" alt="${String(veiculo).replace(/"/g, '')}" title="${String(veiculo).replace(/"/g, '')}" onerror="this.onerror=null;this.src='assets/logos/Outro.png';" style="height:26px;max-width:44px;object-fit:contain;display:block;margin:0 auto;">`;
+      }
       if (val === null || val === undefined || val === '') return '-';
       if (typeof val === 'object') {
         if (val.Url) return `<a href="${val.Url}" target="_blank" class="sp-table-link">${val.Description || val.Url} ↗</a>`;
@@ -4347,34 +4417,36 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (colName === 'Redmine') {
         const cleanNum = s.replace(/^#/, '').trim();
         if (/^\d+$/.test(cleanNum)) {
-          return `<a href="http://10.1.0.39/redmine/issues/${cleanNum}" target="_blank" rel="noopener" class="sp-redmine-link" onclick="event.stopPropagation();" style="color:#03787C;font-weight:700;text-decoration:underline;">#${cleanNum}</a>`;
+          const dotColor = getRedmineStatusDotColor(rowItem);
+          return `<span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap;"><span style="width:13px;height:13px;border-radius:50%;background:${dotColor};display:inline-block;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);"></span><a href="http://10.1.0.39/redmine/issues/${cleanNum}" target="_blank" rel="noopener" class="sp-redmine-link" onclick="event.stopPropagation();" style="color:#03787C;font-weight:700;text-decoration:underline;">#${cleanNum}</a></span>`;
         }
       }
 
       if (colName === 'MesReferencia') {
         const isDez = s.toLowerCase().includes('dez');
-        const bg = isDez ? '#7F1D1D' : '#0284C7';
-        return `<span class="badge" style="background:${bg};color:#FFFFFF;font-weight:700;padding:3px 12px;border-radius:12px;display:inline-block;min-width:84px;text-align:center;">${s}</span>`;
+        const bg = isDez ? '#8B0000' : '#0078D4';
+        return `<span class="badge" style="background:${bg};color:#FFFFFF;font-weight:700;padding:4px 16px;border-radius:16px;font-size:12px;display:inline-block;min-width:92px;text-align:center;">${s}</span>`;
       }
 
       if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(s)) {
         return formatDate(s);
       }
       // Cores e Badges Oficiais SharePoint (Redmine, Falhas, Operação)
-      if (['Ativo', 'Online', 'Concluído', 'Resolvido', 'Fechado', 'Vigente', 'Operacional', 'Sim', 'Confirmado', 'Dentro do Prazo'].includes(s)) {
-        return `<span class="badge" style="background:#DCFCE7;color:#166534;border:1px solid #BBF7D0;font-weight:600;padding:2px 8px;border-radius:12px;">${s}</span>`;
+      const sLower = s.toLowerCase();
+      if (['ativo', 'online', 'concluído', 'resolvido', 'fechado', 'vigente', 'operacional', 'sim', 'confirmado', 'dentro do prazo'].includes(sLower)) {
+        return `<span class="badge" style="background:#DCFCE7;color:#166534;border:1px solid #BBF7D0;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap;">${s}</span>`;
       }
-      if (['Pendente', 'Em Análise', 'Em Análise N1', 'Em Análise N2', 'Em Tratativa'].includes(s)) {
-        return `<span class="badge" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-weight:600;padding:2px 8px;border-radius:12px;">${s}</span>`;
+      if (['pendente', 'em análise', 'em análise n1', 'em análise n2', 'em tratativa', 'aguardando feedback'].includes(sLower) || sLower.includes('aguardando')) {
+        return `<span class="badge" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap;">${s}</span>`;
       }
-      if (['Não confirmado', 'Não', 'Rejeitado', 'Cancelado'].includes(s)) {
-        return `<span class="badge" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;font-weight:600;padding:2px 8px;border-radius:12px;">${s}</span>`;
+      if (['não confirmado', 'não', 'rejeitado', 'cancelado'].includes(sLower)) {
+        return `<span class="badge" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap;">${s}</span>`;
       }
-      if (s.includes('SLA Estourado') || ['Alta', 'Urgente', 'Crítico', 'Atrasado', 'Fora do Prazo'].includes(s)) {
-        return `<span class="badge" style="background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;font-weight:600;padding:2px 8px;border-radius:12px;">${s}</span>`;
+      if (s.includes('SLA Estourado') || ['alta', 'urgente', 'crítico', 'atrasado', 'fora do prazo'].includes(sLower)) {
+        return `<span class="badge" style="background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap;">${s}</span>`;
       }
-      if (['Em andamento', 'Novo', 'Aberto', 'Feedback'].includes(s)) {
-        return `<span class="badge" style="background:#DBEAFE;color:#1E40AF;border:1px solid #BFDBFE;font-weight:600;padding:2px 8px;border-radius:12px;">${s}</span>`;
+      if (['em andamento', 'novo', 'aberto', 'feedback'].includes(sLower)) {
+        return `<span class="badge" style="background:#DBEAFE;color:#1E40AF;border:1px solid #BFDBFE;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap;">${s}</span>`;
       }
       if (['Preços', 'SAC', 'Engenharia', 'Captação'].includes(s)) {
         return `<span class="badge" style="background:#F3E8FF;color:#6B21A8;border:1px solid #E9D5FF;font-weight:600;padding:2px 8px;border-radius:12px;">${s}</span>`;
@@ -6239,12 +6311,37 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       return derived;
     }
 
+    let currentGenericListView = 'all';
+
+    function setGenericListView(viewKey) {
+      currentGenericListView = viewKey || 'all';
+      document.querySelectorAll('#list-viewer-views-bar .sp-view-tab').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-view') === currentGenericListView);
+      });
+      filterRealListTable();
+    }
+
     function openRealList(listName, title) {
       currentRealListName = listName;
       currentRealListTitle = title || listName;
+      currentGenericListView = 'all';
       isGenericListGridEditMode = false;
       genericSortCol = (listName === 'Redmine') ? 'Redmine' : null;
       genericSortAsc = (listName === 'Redmine') ? false : true;
+
+      const viewsBar = document.getElementById('list-viewer-views-bar');
+      if (viewsBar) {
+        if (listName === 'Redmine') {
+          viewsBar.innerHTML = `
+            <span class="sp-view-tab" data-view="andamento" onclick="setGenericListView('andamento')">Andamento</span>
+            <span class="sp-view-tab" data-view="pendente" onclick="setGenericListView('pendente')">Pendente</span>
+            <span class="sp-view-tab" data-view="resolvido" onclick="setGenericListView('resolvido')">Resolvido</span>
+            <span class="sp-view-tab active" data-view="all" onclick="setGenericListView('all')">Todos os Itens</span>
+          `;
+        } else {
+          viewsBar.innerHTML = `<span class="sp-view-tab active" data-view="all" onclick="setGenericListView('all')">Todos os Itens</span>`;
+        }
+      }
 
       const btn = document.getElementById("btn-grid-generic");
       const icon = document.getElementById("btn-grid-generic-icon");
@@ -6310,6 +6407,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       const items = listData.items || [];
       let filtered = items.filter(it => {
+        if (currentRealListName === 'Redmine' && currentGenericListView && currentGenericListView !== 'all') {
+          const st = String(it.RedmineStatus || '').toLowerCase();
+          if (currentGenericListView === 'andamento' && !(st.includes('andamento') || st === 'novo' || st === 'aberto')) return false;
+          if (currentGenericListView === 'pendente' && !(st.includes('pendente') || st.includes('aguardando'))) return false;
+          if (currentGenericListView === 'resolvido' && !(st.includes('resolvido') || st.includes('fechado'))) return false;
+        }
         if (!q) return true;
         return Object.values(it).some(val => String(val || '').toLowerCase().includes(q));
       });
@@ -6340,7 +6443,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               if (isGenericListGridEditMode) {
                 return `<td><div contenteditable="true" class="sp-grid-cell" onblur="updateGenericListField(${origIdx}, '${c.name}', this.innerText.trim())">${String(val || '')}</div></td>`;
               }
-              return `<td>${formatCellContent(val, c.name)}</td>`;
+              return `<td>${formatCellContent(val, c.name, it)}</td>`;
             }).join('');
             const trClick = isGenericListGridEditMode ? "" : `onclick="openEditListItemModal(${origIdx})" ondblclick="handleRowDblClick(${origIdx})" style="cursor: pointer;" title="Clique para ver detalhes / Clique duplo para abrir relatório PDF se disponível"`;
             return `<tr ${trClick} class="sp-list-row-clickable">
@@ -6699,6 +6802,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     function showPane(paneId, title, desc) {
       if (paneId === 'rdp') paneId = 'remoto';
       document.querySelectorAll('.tab-link').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.sp-menu-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.pane-container').forEach(pane => pane.classList.remove('active'));
 
       const res = SP_RESOURCE_MAP[paneId];
@@ -6761,13 +6865,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       // Fechar dropdowns abertos
       document.querySelectorAll('.sp-menu-item').forEach(item => item.classList.remove('open'));
 
-      // Marcar menu pai como ativo
-      document.querySelectorAll('.sp-dropdown-menu').forEach(menu => {
-        if (menu.innerHTML.includes("'" + paneId + "'")) {
-          const parentBtn = menu.parentElement.querySelector('.sp-menu-btn');
-          if (parentBtn) parentBtn.classList.add('active');
+      // Marcar apenas o menu pai correspondente (sem iluminar múltiplos menus repetidos)
+      if (window.__lastClickedMenuItem) {
+        const parentBtn = window.__lastClickedMenuItem.querySelector('.sp-menu-btn');
+        if (parentBtn) parentBtn.classList.add('active');
+        window.__lastClickedMenuItem = null;
+      } else {
+        const menus = Array.from(document.querySelectorAll('.sp-dropdown-menu'));
+        for (const menu of menus) {
+          if (menu.innerHTML.includes("'" + paneId + "'")) {
+            const parentBtn = menu.parentElement.querySelector('.sp-menu-btn');
+            if (parentBtn) parentBtn.classList.add('active');
+            break;
+          }
         }
-      });
+      }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -6787,6 +6899,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function handleMenuClick(paneId, title, ev) {
+      window.__lastClickedMenuItem = (ev && ev.target && ev.target.closest) ? ev.target.closest('.sp-menu-item') : null;
       if (ev) {
         ev.stopPropagation();
         ev.preventDefault();
@@ -9027,6 +9140,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.filterRealListTable = filterRealListTable;
     window.exportGenericListCSV = exportGenericListCSV;
     window.copyGenericListToSheets = copyGenericListToSheets;
+    window.setGenericListView = setGenericListView;
     window.renderGenericList = openRealList;
     window.filterListViewerTable = filterRealListTable;
     window.renderAntenistasTable = renderAntenistasTable;

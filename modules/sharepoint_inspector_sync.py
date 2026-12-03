@@ -121,6 +121,7 @@ CURATED_LIST_COLUMNS = {
         {"name": "Ano", "displayName": "AnoReferencia", "type": "text"},
         {"name": "Praca", "displayName": "Praça", "type": "text"},
         {"name": "Veiculo", "displayName": "Veículo", "type": "text"},
+        {"name": "_LogoEmissora", "displayName": "Logo", "type": "logo"},
         {"name": "TituloTarefa", "displayName": "TituloTarefa", "type": "text"},
         {"name": "Projeto", "displayName": "Projeto", "type": "text"},
         {"name": "RedmineStatus", "displayName": "Status", "type": "choice"},
@@ -262,7 +263,21 @@ class SharePointInspectorSync:
         self.chat_webhook_file = os.path.join(self.project_root, "config", "google_chat_webhook.json")
         self.session = requests.Session()
         self._token: Optional[str] = None
+        self.user_lookup_map: dict = self._load_user_lookup_map()
         self._ensure_config_files()
+
+    def _load_user_lookup_map(self) -> dict:
+        """Carrega mapeamento de IDs de usuário SharePoint -> Nome completo."""
+        path = os.path.join(self.project_root, "config", "sharepoint_user_lookup.json")
+        if os.path.exists(path):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    if isinstance(data, dict):
+                        return data
+            except Exception:
+                pass
+        return {}
 
     def _ensure_config_files(self) -> None:
         """Garante que os arquivos essenciais de configuração existam no disco."""
@@ -489,8 +504,14 @@ class SharePointInspectorSync:
         }
 
     def clean_item_fields(self, fields: dict) -> dict:
-        """Limpa campos de ruído do SharePoint mantendo dados de negócio."""
-        return {k: v for k, v in fields.items() if k not in SYSTEM_FIELDS_NOISE}
+        """Limpa campos de ruído do SharePoint mantendo dados de negócio e resolvendo lookups."""
+        cleaned = {k: v for k, v in fields.items() if k not in SYSTEM_FIELDS_NOISE}
+        uid = cleaned.get("TecnicoResponsavelLookupId")
+        if not cleaned.get("TecnicoResponsavel") and uid is not None:
+            resolved = self.user_lookup_map.get(str(uid))
+            if resolved:
+                cleaned["TecnicoResponsavel"] = resolved
+        return cleaned
 
     def _resolve_list_columns(self, list_name: str, items: List[dict], existing_cols: Optional[list] = None) -> List[dict]:
         """Garante colunas válidas e nunca deixa listData.columns como None."""
@@ -619,6 +640,12 @@ class SharePointInspectorSync:
                         }
                     else:
                         if dn == "Redmine":
+                            for it in cur.get("items", []):
+                                uid = it.get("TecnicoResponsavelLookupId")
+                                if not it.get("TecnicoResponsavel") and uid is not None:
+                                    resolved = self.user_lookup_map.get(str(uid))
+                                    if resolved:
+                                        it["TecnicoResponsavel"] = resolved
                             cur["items"].sort(
                                 key=lambda x: (
                                     int(str(x.get("Redmine") or 0).split(".")[0]) if str(x.get("Redmine") or "").split(".")[0].isdigit() else 0,
@@ -626,7 +653,8 @@ class SharePointInspectorSync:
                                 ),
                                 reverse=True,
                             )
-                        if not cur.get("columns"):
+                            cur["columns"] = [dict(c) for c in CURATED_LIST_COLUMNS["Redmine"]]
+                        elif not cur.get("columns"):
                             cur["columns"] = self._resolve_list_columns(dn, cur.get("items", []), None)
             except Exception as e:
                 logger.warning(f"Falha ao restaurar listas base: {e}")

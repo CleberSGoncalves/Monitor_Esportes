@@ -65,14 +65,38 @@ def test_portal_redmine_sheets_and_all_restored_tabs_e2e():
 
         assert page.locator("#pane-list-viewer.active").count() == 1
         headers = page.locator("#list-viewer-thead th").all_inner_texts()
-        assert len(headers) >= 12, f"Esperado >= 12 cabeçalhos (checkbox + # + cols), obtido {headers}"
+        assert len(headers) >= 13, f"Esperado >= 13 cabeçalhos (checkbox + # + Logo + cols), obtido {headers}"
+        assert any("Logo" in h for h in headers), f"Coluna Logo ausente nos cabeçalhos: {headers}"
+
+        # Apenas Qualidade deve estar ativo no menu superior (nao DEV junto)
+        active_menu_btns = page.locator(".sp-menu-btn.active").all_inner_texts()
+        assert len(active_menu_btns) == 1 and "Qualidade" in active_menu_btns[0], f"Menus ativos inesperados: {active_menu_btns}"
 
         rows = page.locator("#list-viewer-tbody tr")
         assert rows.count() >= 400
         top_row = rows.nth(0).inner_text().replace("\n", " | ")
         second_row = rows.nth(1).inner_text().replace("\n", " | ")
         assert "#9876" in top_row and "Ji-Paraná" in top_row, f"Top row inesperada: {top_row}"
-        assert "#9875" in second_row, f"Segunda row inesperada: {second_row}"
+        assert "#9875" in second_row and "Marcelo Pereira Silva" in second_row, f"Segunda row inesperada (deve conter #9875 e responsável): {second_row}"
+
+        # Logos reais renderizadas na tabela (naturalWidth > 0)
+        broken_logos = page.evaluate("""() => {
+            const imgs = Array.from(document.querySelectorAll('#list-viewer-tbody img')).slice(0, 10);
+            return {
+                count: imgs.length,
+                broken: imgs.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.src)
+            };
+        }""")
+        assert broken_logos["count"] >= 5 and len(broken_logos["broken"]) == 0, f"Logos com falha de carregamento: {broken_logos}"
+
+        # Abas de exibição rápidas estilo SharePoint (Andamento | Pendente | Resolvido | Todos os Itens)
+        page.locator("#list-viewer-views-bar .sp-view-tab", has_text="Pendente").click()
+        page.wait_for_timeout(150)
+        pend_count = page.locator("#list-viewer-tbody tr").count()
+        assert 0 < pend_count < 500, f"Filtro Pendente inesperado: {pend_count}"
+        page.locator("#list-viewer-views-bar .sp-view-tab", has_text="Todos os Itens").click()
+        page.wait_for_timeout(150)
+        assert page.locator("#list-viewer-tbody tr").count() >= 400
 
         # Botão Abrir no Google Sheets no viewer de listas
         gs_btn = page.locator("#pane-list-viewer button", has_text="Abrir no Google Sheets")
