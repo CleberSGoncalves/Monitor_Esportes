@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T10:07:08Z",
+  "updated_at": "2026-12-03T10:07:24Z",
   "items_count": 279,
   "items": [
     {
@@ -1595,7 +1595,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11469,
-      "lastModifiedDateTime": "2026-12-03T09:59:54Z",
+      "lastModifiedDateTime": "2026-12-03T10:07:21Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_BKN_at_OKC_20261202.pdf",
       "childCount": null,
