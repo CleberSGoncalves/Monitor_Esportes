@@ -1946,6 +1946,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('contratos', '📝 Controle de Contratos Parceiros', event)">📝 Controle de Contratos Parceiros <span class="item-count-badge">114</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('fornecedores', '🏢 Avaliação Técnica de Fornecedores', event)">🏢 Avaliação Técnica de Fornecedores <span class="item-count-badge">13</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('solicitacoes', '🔑 Solicitações de Acesso', event)">🔑 Solicitações de Acesso <span class="item-count-badge">45</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('projetos', '🚀 Projetos & Iniciativas', event)">🚀 Projetos & Iniciativas</a>
           </div>
         </div>
 
@@ -1953,12 +1954,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="sp-menu-item">
           <button type="button" class="sp-menu-btn" onclick="toggleDropdown(this, event)">Qualidade <span class="sp-caret">⌵</span></button>
           <div class="sp-dropdown-menu">
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redmine', '🐞 Redmine (Chamados & Qualidade)', event)">🐞 Redmine <span class="item-count-badge" id="badge-redmine-qualidade">500</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('sla', '⏱️ SLA de Atendimento', event)">⏱️ SLA de Atendimento <span class="item-count-badge">9</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('dashboard', '📊 Dashboard & Indicadores', event)">📊 Dashboard & Indicadores</a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('notificacoes', '🔔 Análise de Notificações', event)">🔔 Análise de Notificações <span class="item-count-badge">12</span></a>
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('backup', '💾 Validação de Backup', event)">💾 Validação de Backup <span class="item-count-badge">300</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('backup', '💾 Validação de Backup', event)">💾 Validação de Backup <span class="item-count-badge">450</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('analisedados', '📈 Análise de Dados', event)">📈 Análise de Dados <span class="item-count-badge">1</span></a>
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('falhas', '⚠️ Confirmação de Falhas', event)">⚠️ Confirmação de Falhas <span class="item-count-badge">156</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('falhas', '⚠️ Confirmação de Falhas', event)">⚠️ Confirmação de Falhas <span class="item-count-badge">160</span></a>
           </div>
         </div>
 
@@ -1968,6 +1970,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="sp-dropdown-menu">
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('hospedeiros', '📞 Contato Técnico de Hospedeiros', event)">📞 Contato Técnico de Hospedeiros <span class="item-count-badge">__HOSPEDEIROS_COUNT__</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('antenistas', '🛠️ Contatos de Antenistas', event)">🛠️ Contatos de Antenistas <span class="item-count-badge">5</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('contatos_captacao', '📋 Contatos do Suporte Captação', event)">📋 Contatos do Suporte Captação <span class="item-count-badge">12</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('equipe', '👥 Equipe do Suporte Captação', event)">👥 Equipe do Suporte Captação</a>
           </div>
         </div>
@@ -1976,10 +1979,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="sp-menu-item">
           <button type="button" class="sp-menu-btn" onclick="toggleDropdown(this, event)">DEV <span class="sp-caret">⌵</span></button>
           <div class="sp-dropdown-menu">
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('automacoes', '🤖 Repositório de Automações', event)">🤖 Repositório de Automações <span class="item-count-badge">82</span></a>
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redmine', '🐞 Redmine (Demandas)', event)">🐞 Redmine (Demandas) <span class="item-count-badge">300</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('automacoes', '🤖 Repositório de Automações', event)">🤖 Repositório de Automações <span class="item-count-badge">11</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redmine', '🐞 Redmine (Demandas)', event)">🐞 Redmine (Demandas) <span class="item-count-badge">500</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redmine_json', '🧩 Redmine JSON (Sync)', event)">🧩 Redmine JSON (Sync) <span class="item-count-badge">8</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('hosts', '📡 Cadastro de Hosts', event)">📡 Cadastro de Hosts <span class="item-count-badge">__HOSTS_COUNT__</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('cidades', '🏙️ Mapeamento de Cidades e Emissoras', event)">🏙️ Mapeamento de Cidades e Emissoras <span class="item-count-badge">229</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('pvs_unificado', '📺 Base Unificada PVs / Cidade', event)">📺 Base Unificada PVs / Cidade <span class="item-count-badge">416</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('emissoras_base', '📻 Base de Emissoras', event)">📻 Base de Emissoras <span class="item-count-badge">131</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="openRelatorioTecnicoModal(event)"><span style="color:#10B981;">🛡️</span> Relatório Técnico & Arquitetura NOC (Segurança) <span class="item-count-badge" style="background:#10B981; color:#fff;">OFICIAL</span></a>
           </div>
         </div>
@@ -1990,21 +1996,24 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div class="sp-dropdown-menu">
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('ocorrencias', '🚨 Painel de Ocorrências', event)">🚨 Painel de Ocorrências <span class="item-count-badge">__OCORRENCIAS_COUNT__</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('streaming', '⚽ Programação Streaming', event)">⚽ Programação Streaming <span class="item-count-badge">__EVENTS_COUNT__</span></a>
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('gestaoservicos', '⚙️ Painel de Gestão de Serviços dos CS', event)">⚙️ Painel de Gestão de Serviços dos CS <span class="item-count-badge">300</span></a>
-            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('monitoramentocanais', '📺 Monitoramento de Canais CS', event)">📺 Monitoramento de Canais CS <span class="item-count-badge">300</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('gestaoservicos', '⚙️ Painel de Gestão de Serviços dos CS', event)">⚙️ Painel de Gestão de Serviços dos CS <span class="item-count-badge">500</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('monitoramentocanais', '📺 Monitoramento de Canais CS', event)">📺 Monitoramento de Canais CS <span class="item-count-badge">500</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('streaming_cgd', '🛰️ Mapeamento de Streaming CGD', event)">🛰️ Mapeamento de Streaming CGD <span class="item-count-badge">91</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redescs', '🌐 Configurações de Rede do CS', event)">🌐 Configurações de Rede do CS <span class="item-count-badge">137</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('redepcd', '🖥️ Mapeamento de Rede do CPD', event)">🖥️ Mapeamento de Rede do CPD <span class="item-count-badge">46</span></a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('remoto_latam', '🌎 Acesso Remoto América Central', event)">🌎 Acesso Remoto América Central <span class="item-count-badge">19</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('remoto', '🎮 Acesso Remoto & América Central', event)">🎮 Acesso Remoto & América Central <span class="item-count-badge">18</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_futebol', '⚽ Relatórios de Jogos', event)">⚽ Relatórios de Jogos <span class="item-count-badge">41</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_youtube', '📺 Relatório Jogos Youtube', event)">📺 Relatório Jogos Youtube <span class="item-count-badge">51</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('relatorios_nba', '🏀 Relatórios de Jogos NBA', event)">🏀 Relatórios de Jogos NBA <span class="item-count-badge">168</span></a>
             <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('mapacampeonatos', '🗺️ Mapa Campeonatos 2026 SAM', event)">🗺️ Mapa Campeonatos 2026 SAM</a>
+            <a href="javascript:void(0)" class="sp-dropdown-link" onclick="handleMenuClick('links', '🔗 Diretório de Sistemas & Ferramentas', event)">🔗 Diretório de Sistemas & Ferramentas</a>
           </div>
         </div>
 
         <!-- Links de Internet dos Parceiros -->
         <div class="sp-menu-item">
-          <button type="button" class="sp-menu-btn tab-link" onclick="handleMenuClick('links', 'Links de Internet dos Parceiros', event)">Links de Internet dos Parceiros <span class="item-count-badge">126</span></button>
+          <button type="button" class="sp-menu-btn tab-link" onclick="handleMenuClick('links_parceiros', 'Links de Internet dos Parceiros', event)">Links de Internet dos Parceiros <span class="item-count-badge">126</span></button>
         </div>
 
         <!-- Permissões (RBAC) -->
@@ -3153,7 +3162,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <button id="btn-grid-generic" class="sp-btn-cmd btn-grid-edit" onclick="toggleGenericListGridEdit()" title="Editar linhas e colunas diretamente no navegador"><span id="btn-grid-generic-icon">田</span> <span id="btn-grid-generic-text">Editar no modo de exibição de grade</span></button>
           <button id="btn-delete-generic" class="sp-btn-cmd" style="display:none; color: #EF4444; border-color: rgba(239, 68, 68, 0.4); font-weight: 600;" onclick="deleteSelectedGenericItems()" title="Excluir registros selecionados"><span>🗑️</span> Excluir (<span id="delete-count-generic">0</span>)</button>
           <button class="sp-btn-cmd" onclick="filterRealListTable()" title="Atualizar dados da lista"><span>↺</span> Atualizar</button>
-          <button class="sp-btn-cmd" onclick="exportGenericListCSV()" title="Exportar para CSV"><span>📥</span> Exportar CSV</button>
+          <button class="sp-btn-cmd" onclick="exportGenericListCSV()" title="Exportar para CSV / Excel"><span>📥</span> Exportar CSV</button>
+          <button class="sp-btn-cmd" onclick="copyGenericListToSheets()" style="background:#107C41;color:#fff;border-color:#107C41;" title="Copia os dados e abre uma planilha no Google Sheets (@ibope.com) para colar com Ctrl+V"><span>📈</span> Abrir no Google Sheets</button>
           <button class="sp-btn-cmd" onclick="handleMenuClick('home', 'Página Inicial')"><span>🏠</span> Voltar ao Início</button>
         </div>
         <div class="sp-command-search">
@@ -4205,6 +4215,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       'analisedados': { type: 'drive', name: 'Analise de Dados', title: 'Análise de Dados' },
       'remoto': { type: 'drive', name: 'Acesso Remoto', title: 'Acesso Remoto & América Central' },
       'automacoes': { type: 'drive', name: 'Repositorio_Automacoes', title: 'Repositório de Automações' },
+      'redmine_json': { type: 'drive', name: 'Redmine_JSON', title: 'Redmine JSON (Snapshots & Sync)' },
       'projetos': { type: 'drive', name: 'Projetos', title: 'Projetos' },
       'mapacampeonatos': { type: 'drive', name: 'Mapa Campeonatos 2026 SAM', title: 'Mapa Campeonatos 2026 SAM' },
 
@@ -4221,14 +4232,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       'backup': { type: 'list', name: 'Validação de Backup', title: 'Validação de Backup' },
       'falhas': { type: 'list', name: 'Confirmação de Falhas Suporte Captação', title: 'Confirmação de Falhas' },
       'antenistas': { type: 'list', name: 'Contatos de Antenistas', title: 'Contatos de Antenistas' },
-      'redmine': { type: 'list', name: 'Redmine', title: 'Redmine (Demandas & Chamados)' },
+      'contatos_captacao': { type: 'list', name: 'Contatos do Suporte Captação', title: 'Contatos do Suporte Captação' },
+      'redmine': { type: 'list', name: 'Redmine', title: 'Redmine (Chamados & Qualidade)' },
       'hosts': { type: 'list', name: 'Cadastro - Hosts', title: 'Cadastro de Hosts' },
       'cidades': { type: 'list', name: 'Cidades', title: 'Mapeamento de Cidades e Emissoras' },
+      'pvs_unificado': { type: 'list', name: 'data_unificado_pvs_cidade_regiao', title: 'Base Unificada de PVs por Cidade e Região' },
+      'emissoras_base': { type: 'list', name: 'data_emissoras', title: 'Base de Emissoras' },
       'gestaoservicos': { type: 'list', name: 'Painel de gestão de serviços dos CS', title: 'Painel de Gestão de Serviços dos CS' },
       'monitoramentocanais': { type: 'list', name: 'Monitoramento de Canais CS', title: 'Monitoramento de Canais CS' },
+      'streaming_cgd': { type: 'list', name: 'Mapeamento de Streaming CGD', title: 'Mapeamento de Streaming CGD' },
       'redescs': { type: 'list', name: 'Configurações de Rede do CS', title: 'Configurações de Rede do CS' },
       'redepcd': { type: 'list', name: 'Mapeamento de Rede do CPD', title: 'Mapeamento de Rede do CPD' },
-      'links': { type: 'list', name: 'Links de Internet dos Parceiros', title: 'Links de Internet dos Parceiros' }
+      'remoto_latam': { type: 'list', name: 'Acesso Remote Control - America Central', title: 'Acesso Remoto — América Central' },
+      'links_parceiros': { type: 'list', name: 'Links de Internet dos Parceiros', title: 'Links de Internet dos Parceiros' }
     };
 
     // --- Utilitários de Formatação ---
@@ -4326,6 +4342,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       if ((colName === 'Title' || colName === 'FileLeafRef' || colName === 'Arquivo / Relatório PDF') && String(val).toLowerCase().endsWith('.pdf')) {
         return `<span class="sp-pdf-pill" onclick="event.stopPropagation(); openReportPdf('${val}')" title="Clique duplo na linha ou clique aqui para abrir o PDF" style="display: inline-flex; align-items: center; gap: 4px; color: #DC2626; background: #FEF2F2; border: 1px solid #FECACA; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; cursor: pointer;">📄 ${val}</span>`;
+      }
+
+      if (colName === 'Redmine') {
+        const cleanNum = s.replace(/^#/, '').trim();
+        if (/^\d+$/.test(cleanNum)) {
+          return `<a href="http://10.1.0.39/redmine/issues/${cleanNum}" target="_blank" rel="noopener" class="sp-redmine-link" onclick="event.stopPropagation();" style="color:#03787C;font-weight:700;text-decoration:underline;">#${cleanNum}</a>`;
+        }
+      }
+
+      if (colName === 'MesReferencia') {
+        const isDez = s.toLowerCase().includes('dez');
+        const bg = isDez ? '#7F1D1D' : '#0284C7';
+        return `<span class="badge" style="background:${bg};color:#FFFFFF;font-weight:700;padding:3px 12px;border-radius:12px;display:inline-block;min-width:84px;text-align:center;">${s}</span>`;
       }
 
       if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(s)) {
@@ -6189,12 +6218,33 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       filterRealListTable();
     }
 
+    function resolveGenericListColumns(listData) {
+      if (listData && Array.isArray(listData.columns) && listData.columns.length > 0) {
+        return listData.columns;
+      }
+      const items = (listData && Array.isArray(listData.items)) ? listData.items : [];
+      if (items.length === 0) return [];
+      const ignoreKeys = new Set(['@odata.etag', 'LinkTitleNoMenu', 'LinkTitle', 'Attachments', 'Edit', 'FolderChildCount', 'ItemChildCount', 'ContentType', '_sp_id', '_sp_modified']);
+      const seen = new Set();
+      const derived = [];
+      items.slice(0, 10).forEach(it => {
+        if (!it || typeof it !== 'object') return;
+        Object.keys(it).forEach(k => {
+          if (!ignoreKeys.has(k) && !seen.has(k)) {
+            seen.add(k);
+            derived.push({ name: k, displayName: k });
+          }
+        });
+      });
+      return derived;
+    }
+
     function openRealList(listName, title) {
       currentRealListName = listName;
       currentRealListTitle = title || listName;
       isGenericListGridEditMode = false;
-      genericSortCol = null;
-      genericSortAsc = true;
+      genericSortCol = (listName === 'Redmine') ? 'Redmine' : null;
+      genericSortAsc = (listName === 'Redmine') ? false : true;
 
       const btn = document.getElementById("btn-grid-generic");
       const icon = document.getElementById("btn-grid-generic-icon");
@@ -6206,6 +6256,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (alertBox) alertBox.style.display = "none";
 
       const listData = SP_MASTER_DATA.lists && SP_MASTER_DATA.lists[listName];
+      const cols = resolveGenericListColumns(listData);
+      if (listData && (!listData.columns || listData.columns.length === 0) && cols.length > 0) {
+        listData.columns = cols;
+      }
 
       // Restaurar edições locais se existirem
       try {
@@ -6228,14 +6282,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const searchBox = document.getElementById('list-viewer-search');
 
       if (tEl) tEl.innerHTML = currentRealListTitle + ' <span class="star-icon">☆</span>';
-      if (dEl) dEl.innerText = `Lista oficial sincronizada 1:1 com o Microsoft SharePoint Online (${listData ? listData.items.length : 0} registros ativos).`;
+      if (dEl) dEl.innerText = `Lista oficial sincronizada 1:1 com o Microsoft SharePoint Online (${listData && listData.items ? listData.items.length : 0} registros ativos).`;
       if (searchBox) searchBox.value = '';
 
       if (thead) {
-        if (!listData || !listData.columns || listData.columns.length === 0) {
+        if (!listData || cols.length === 0) {
           thead.innerHTML = '<tr><th>Registro</th></tr>';
         } else {
-          thead.innerHTML = '<tr><th class="td-center" style="width: 36px;"><input type="checkbox" id="checkall-generic" onchange="toggleCheckAllGeneric(this.checked)" title="Selecionar todos os registros"></th><th class="td-center" style="width: 45px;">#</th>' + listData.columns.map(col =>
+          thead.innerHTML = '<tr><th class="td-center" style="width: 36px;"><input type="checkbox" id="checkall-generic" onchange="toggleCheckAllGeneric(this.checked)" title="Selecionar todos os registros"></th><th class="td-center" style="width: 45px;">#</th>' + cols.map(col =>
             `<th class="th-sortable" onclick="sortGenericList('${col.name}')" title="Clique para ordenar por ${col.displayName || col.name}">${col.displayName || col.name} <span id="sort-gen-${col.name}" class="sort-icon">↕</span></th>`
           ).join('') + '</tr>';
         }
@@ -6252,7 +6306,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const q = (document.getElementById('list-viewer-search')?.value || '').toLowerCase().trim();
       const tbody = document.getElementById('list-viewer-tbody');
       const footer = document.getElementById('list-viewer-footer');
-      const cols = listData.columns || [];
+      const cols = resolveGenericListColumns(listData);
 
       const items = listData.items || [];
       let filtered = items.filter(it => {
@@ -6264,6 +6318,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         filtered.sort((a, b) => {
           let va = a[genericSortCol] !== undefined ? a[genericSortCol] : '';
           let vb = b[genericSortCol] !== undefined ? b[genericSortCol] : '';
+          const na = String(va).replace(/^#/, '').trim();
+          const nb = String(vb).replace(/^#/, '').trim();
+          if (/^\d+$/.test(na) && /^\d+$/.test(nb)) {
+            const cmpNum = parseInt(na, 10) - parseInt(nb, 10);
+            return genericSortAsc ? cmpNum : -cmpNum;
+          }
           const cmp = String(va).localeCompare(String(vb), undefined, { numeric: true, sensitivity: 'base' });
           return genericSortAsc ? cmp : -cmp;
         });
@@ -6271,7 +6331,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       if (tbody) {
         if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${cols.length + 1}" style="text-align:center; padding: 26px; color: #94A3B8;">Nenhum registro encontrado nesta lista.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="${cols.length + 2}" style="text-align:center; padding: 26px; color: #94A3B8;">Nenhum registro encontrado nesta lista.</td></tr>`;
         } else {
           tbody.innerHTML = filtered.map((it, idx) => {
             const origIdx = items.indexOf(it);
@@ -6538,7 +6598,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const listData = SP_MASTER_DATA.lists && SP_MASTER_DATA.lists[currentRealListName];
       if (!listData || !listData.items) return;
 
-      const cols = listData.columns || [];
+      const cols = resolveGenericListColumns(listData);
       let csv = cols.map(c => `"${(c.displayName || c.name).replace(/"/g, '""')}"`).join(',') + String.fromCharCode(10);
       listData.items.forEach(it => {
         const row = cols.map(c => {
@@ -6557,6 +6617,80 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    }
+
+    async function copyGenericListToSheets() {
+      if (!currentRealListName) return;
+      const listData = SP_MASTER_DATA.lists && SP_MASTER_DATA.lists[currentRealListName];
+      if (!listData || !listData.items) {
+        showToast('Nenhum dado carregado para copiar ao Google Sheets.', 'warning');
+        return;
+      }
+
+      const cols = resolveGenericListColumns(listData);
+      const q = (document.getElementById('list-viewer-search')?.value || '').toLowerCase().trim();
+      let items = (listData.items || []).filter(it => {
+        if (!q) return true;
+        return Object.values(it).some(val => String(val || '').toLowerCase().includes(q));
+      });
+      if (genericSortCol) {
+        items = [...items].sort((a, b) => {
+          let va = a[genericSortCol] !== undefined ? a[genericSortCol] : '';
+          let vb = b[genericSortCol] !== undefined ? b[genericSortCol] : '';
+          const na = String(va).replace(/^#/, '').trim();
+          const nb = String(vb).replace(/^#/, '').trim();
+          if (/^\d+$/.test(na) && /^\d+$/.test(nb)) {
+            const cmpNum = parseInt(na, 10) - parseInt(nb, 10);
+            return genericSortAsc ? cmpNum : -cmpNum;
+          }
+          const cmp = String(va).localeCompare(String(vb), undefined, { numeric: true, sensitivity: 'base' });
+          return genericSortAsc ? cmp : -cmp;
+        });
+      }
+
+      const TAB = String.fromCharCode(9);
+      const LF = String.fromCharCode(10);
+      const CR = String.fromCharCode(13);
+      const cleanCell = (v) => String(v === undefined || v === null ? '' : v).split(TAB).join(' ').split(CR).join(' ').split(LF).join(' ').trim();
+      const headerLine = cols.map(c => cleanCell(c.displayName || c.name)).join(TAB);
+      const dataLines = items.map(it =>
+        cols.map(c => {
+          const val = it[c.name] !== undefined ? it[c.name] : (it[c.displayName] !== undefined ? it[c.displayName] : '');
+          return cleanCell(val);
+        }).join(TAB)
+      );
+      const tsv = [headerLine, ...dataLines].join(LF);
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(tsv);
+          copied = true;
+        }
+      } catch (e) {
+        console.warn('navigator.clipboard.writeText falhou, usando fallback textarea:', e);
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = tsv;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {
+          console.warn('Fallback execCommand copy falhou:', err);
+        }
+      }
+
+      if (copied) {
+        showToast(`📋 ${items.length} linhas de "${currentRealListTitle}" copiadas! Cole (Ctrl+V) no Google Sheets aberto.`, 'success');
+      } else {
+        showToast(`⚠️ Abrindo Google Sheets. Se necessário, use "Exportar para CSV" para importar.`, 'warning');
+      }
+      window.open('https://docs.google.com/spreadsheets/a/ibope.com/create', '_blank', 'noopener');
     }
 
     // ==========================================
@@ -8892,6 +9026,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.openRealList = openRealList;
     window.filterRealListTable = filterRealListTable;
     window.exportGenericListCSV = exportGenericListCSV;
+    window.copyGenericListToSheets = copyGenericListToSheets;
     window.renderGenericList = openRealList;
     window.filterListViewerTable = filterRealListTable;
     window.renderAntenistasTable = renderAntenistasTable;
@@ -9711,6 +9846,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         ev.stopPropagation();
         ev.preventDefault();
       }
+      document.querySelectorAll('.sp-menu-item').forEach(item => item.classList.remove('open'));
       const modal = document.getElementById("modal-relatorio-tecnico-pdf");
       const iframe = document.getElementById("iframe-relatorio-pdf");
       if (modal && iframe) {

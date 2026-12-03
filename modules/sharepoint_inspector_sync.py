@@ -15,6 +15,7 @@ import os
 import sys
 import time
 import json
+import shutil
 import logging
 import requests
 from datetime import datetime, timezone
@@ -111,6 +112,130 @@ SYSTEM_FIELDS_NOISE = {
     "_ComplianceTagWrittenTime", "_ComplianceTagUserId", "ItemChildCount",
     "FolderChildCount", "Edit", "LinkTitleNoMenu", "LinkTitle",
     "LinkFilenameNoMenu", "LinkFilename", "DocIcon", "AppAuthor", "AppEditor"
+}
+
+CURATED_LIST_COLUMNS = {
+    "Redmine": [
+        {"name": "Redmine", "displayName": "Redmine", "type": "text"},
+        {"name": "MesReferencia", "displayName": "MesReferencia", "type": "choice"},
+        {"name": "Ano", "displayName": "AnoReferencia", "type": "text"},
+        {"name": "Praca", "displayName": "Praça", "type": "text"},
+        {"name": "Veiculo", "displayName": "Veículo", "type": "text"},
+        {"name": "TituloTarefa", "displayName": "TituloTarefa", "type": "text"},
+        {"name": "Projeto", "displayName": "Projeto", "type": "text"},
+        {"name": "RedmineStatus", "displayName": "Status", "type": "choice"},
+        {"name": "TecnicoResponsavel", "displayName": "Responsável", "type": "text"},
+        {"name": "AreaRequisitante", "displayName": "Área Requisitante", "type": "text"},
+        {"name": "Atualizacao", "displayName": "Atualização", "type": "text"},
+    ],
+    "Validação de Backup": [
+        {"name": "StatusEmoji", "displayName": "Status", "type": "text"},
+        {"name": "Title", "displayName": "Checagem", "type": "text"},
+        {"name": "Cidade", "displayName": "Cidade", "type": "text"},
+        {"name": "Emissora", "displayName": "Emissora", "type": "text"},
+        {"name": "Host", "displayName": "Host", "type": "text"},
+        {"name": "PV", "displayName": "PV", "type": "text"},
+        {"name": "DataAmostra", "displayName": "Data Amostra", "type": "dateTime"},
+        {"name": "QTD", "displayName": "QTD", "type": "number"},
+        {"name": "Amostra", "displayName": "Amostra", "type": "text"},
+        {"name": "Observacao", "displayName": "Observação", "type": "text"},
+        {"name": "Redmine", "displayName": "Redmine", "type": "text"},
+    ],
+    "Confirmação de Falhas Suporte Captação": [
+        {"name": "Pra_x00e7_a", "displayName": "Praça", "type": "text"},
+        {"name": "Rede_x002f_Emissora", "displayName": "Rede / Emissora", "type": "text"},
+        {"name": "Dataehoradasolicita_x00e7__x00e3", "displayName": "Solicitação", "type": "dateTime"},
+        {"name": "Dataehorainiciodafalha", "displayName": "Início Falha", "type": "dateTime"},
+        {"name": "Dataehorafimdafalha", "displayName": "Fim Falha", "type": "dateTime"},
+        {"name": "Falhapresenteat_x00e9_omomento_x", "displayName": "Presente?", "type": "text"},
+        {"name": "Ind_x00ed_ciosdaocorr_x00ea_ncia", "displayName": "Indícios", "type": "text"},
+        {"name": "Area", "displayName": "Área", "type": "text"},
+        {"name": "Status", "displayName": "Status", "type": "text"},
+    ],
+    "Solicitações de Acesso": [
+        {"name": "StatusDisp", "displayName": "Status", "type": "text"},
+        {"name": "RequestedForDisplayNameDisp", "displayName": "Solicitado para", "type": "text"},
+        {"name": "RequestedByDisplayNameDisp", "displayName": "Solicitado por", "type": "text"},
+        {"name": "PermissionLevelRequested", "displayName": "Nível Solicitado", "type": "text"},
+        {"name": "RequestDate", "displayName": "Solicitação em", "type": "dateTime"},
+        {"name": "Conversation", "displayName": "Conversa", "type": "text"},
+    ],
+    "Painel de gestão de serviços dos CS": [
+        {"name": "Hostname", "displayName": "Hostname", "type": "text"},
+        {"name": "Pra_x00e7_a", "displayName": "Praça", "type": "text"},
+        {"name": "CS", "displayName": "CS", "type": "text"},
+        {"name": "Nome_Servico", "displayName": "Serviço", "type": "text"},
+        {"name": "Versao_Instalada", "displayName": "Versão Instalada", "type": "text"},
+        {"name": "Versao_Desejada", "displayName": "Versão Desejada", "type": "text"},
+        {"name": "Status_Servico", "displayName": "Status Serviço", "type": "text"},
+        {"name": "Status_Atualizacao", "displayName": "Status Atualização", "type": "text"},
+        {"name": "Ultima_atualizacao", "displayName": "Última Atualização", "type": "text"},
+    ],
+    "Monitoramento de Canais CS": [
+        {"name": "Pais", "displayName": "País", "type": "text"},
+        {"name": "Cidade", "displayName": "Cidade", "type": "text"},
+        {"name": "Veiculo", "displayName": "Veículo", "type": "text"},
+        {"name": "MeiodeTransmiss_x00e3_o", "displayName": "Meio", "type": "text"},
+        {"name": "StatusTuner", "displayName": "Status Tuner", "type": "text"},
+        {"name": "QualidadeSinal", "displayName": "Qualidade", "type": "number"},
+        {"name": "ForcaSinal", "displayName": "Força", "type": "number"},
+        {"name": "VideoCongelado", "displayName": "Congelado", "type": "text"},
+        {"name": "AudioMudo", "displayName": "Mudo", "type": "text"},
+        {"name": "GravandoMP4", "displayName": "Gravando MP4", "type": "text"},
+    ],
+    "Configurações de Rede do CS": [
+        {"name": "Title", "displayName": "Praça", "type": "text"},
+        {"name": "field_1", "displayName": "ROUTER", "type": "text"},
+        {"name": "field_4", "displayName": "DIGITAL CS1", "type": "text"},
+        {"name": "field_5", "displayName": "DIGITAL CS2", "type": "text"},
+        {"name": "field_6", "displayName": "DIGITAL CS3", "type": "text"},
+        {"name": "field_7", "displayName": "REMOTE RESET(MCosta)", "type": "text"},
+        {"name": "field_8", "displayName": "OBSERVAÇÃO REMOTE RESET", "type": "text"},
+        {"name": "field_10", "displayName": "VOLT", "type": "text"},
+    ],
+    "Mapeamento de Rede do CPD": [
+        {"name": "Title", "displayName": "Local / Host", "type": "text"},
+        {"name": "CS", "displayName": "CS", "type": "text"},
+        {"name": "_x0020_WAN", "displayName": "WAN", "type": "text"},
+        {"name": "LAN_x0020_router", "displayName": "LAN Router", "type": "text"},
+        {"name": "Servidor_x0020_", "displayName": "Servidor", "type": "text"},
+        {"name": "Porta_x0020_NAT", "displayName": "Porta NAT", "type": "text"},
+    ],
+    "Mapeamento de Streaming CGD": [
+        {"name": "Title", "displayName": "Canal / Título", "type": "text"},
+        {"name": "field_1", "displayName": "Bloco de Gravação", "type": "text"},
+        {"name": "field_2", "displayName": "Operadora", "type": "text"},
+        {"name": "field_3", "displayName": "IP Rede Local", "type": "text"},
+        {"name": "field_4", "displayName": "End. Streaming", "type": "text"},
+        {"name": "field_5", "displayName": "Id Host", "type": "text"},
+        {"name": "field_6", "displayName": "IdPV", "type": "text"},
+        {"name": "field_7", "displayName": "Smart Card", "type": "text"},
+    ],
+    "Acesso Remote Control - America Central": [
+        {"name": "Title", "displayName": "Nome", "type": "text"},
+        {"name": "Pais", "displayName": "País", "type": "text"},
+        {"name": "Local", "displayName": "Local", "type": "text"},
+        {"name": "Linkdeacesso", "displayName": "Link de Acesso", "type": "text"},
+        {"name": "Usuariodeacesso", "displayName": "Usuário", "type": "text"},
+        {"name": "AcessoaDetalhesdaRegua", "displayName": "Detalhes da Régua", "type": "text"},
+    ],
+    "Links de Internet dos Parceiros": [
+        {"name": "Title", "displayName": "Cidades", "type": "text"},
+        {"name": "Link_x0020_Contratado_x0028_Kbps", "displayName": "Link Contratado (Kbps)", "type": "text"},
+        {"name": "Modified", "displayName": "Modificado", "type": "dateTime"},
+    ],
+    "Cidades": [
+        {"name": "ID", "displayName": "ID", "type": "text"},
+        {"name": "Title", "displayName": "Praça", "type": "text"},
+        {"name": "Modified", "displayName": "Modificado", "type": "dateTime"},
+    ],
+    "Contatos do Suporte Captação": [
+        {"name": "Title", "displayName": "Nome", "type": "text"},
+        {"name": "field_1", "displayName": "Empresa", "type": "text"},
+        {"name": "field_2", "displayName": "Telefone Comercial", "type": "text"},
+        {"name": "field_4", "displayName": "Telefone Celular", "type": "text"},
+        {"name": "field_5", "displayName": "E-mail", "type": "text"},
+    ],
 }
 
 
@@ -367,10 +492,150 @@ class SharePointInspectorSync:
         """Limpa campos de ruído do SharePoint mantendo dados de negócio."""
         return {k: v for k, v in fields.items() if k not in SYSTEM_FIELDS_NOISE}
 
-    def sync_list_items(self, list_meta: dict, top_n: int = 50) -> Tuple[int, int]:
+    def _resolve_list_columns(self, list_name: str, items: List[dict], existing_cols: Optional[list] = None) -> List[dict]:
+        """Garante colunas válidas e nunca deixa listData.columns como None."""
+        if existing_cols and isinstance(existing_cols, list) and len(existing_cols) > 0:
+            return existing_cols
+        if list_name in CURATED_LIST_COLUMNS:
+            return [dict(c) for c in CURATED_LIST_COLUMNS[list_name]]
+
+        real_lists_path = os.path.join(self.project_root, "config", "sharepoint_real_lists_data.json")
+        if os.path.exists(real_lists_path):
+            try:
+                with open(real_lists_path, "r", encoding="utf-8") as f:
+                    raw_lists = json.load(f).get("lists", [])
+                for lst in raw_lists:
+                    if lst.get("displayName") == list_name or lst.get("name") == list_name:
+                        cols = [
+                            {"name": c.get("name"), "displayName": c.get("displayName") or c.get("name"), "type": c.get("type", "text")}
+                            for c in (lst.get("columns") or [])
+                            if not c.get("hidden")
+                            and (c.get("name") or "") not in SYSTEM_FIELDS_NOISE
+                            and (c.get("displayName") or "") not in ("Tipo de Conteúdo", "Anexos", "Editar", "Versão", "Configuração do rótulo", "Rótulo de retenção", "Rótulo de retenção Aplicado", "Rótulo aplicado por", "O item é um Registro", "Contagem de Itens Filhos", "Contagem de Elementos Filho da Pasta", "Aplicativo Criado por", "Aplicativo Modificado por", "ID de Ativo de Conformidade", "Pressione Delete para excluir o ícone.")
+                        ]
+                        if cols:
+                            return cols[:10]
+            except Exception:
+                pass
+
+        # Fallback automático pelas chaves dos itens
+        ignored = set(SYSTEM_FIELDS_NOISE) | {"ContentType", "AuthorLookupId", "EditorLookupId", "Attachments", "AppAuthorLookupId", "AppEditorLookupId"}
+        seen = []
+        for it in (items or [])[:20]:
+            if isinstance(it, dict):
+                for k in it.keys():
+                    if k not in ignored and k not in seen:
+                        seen.append(k)
+        return [{"name": k, "displayName": k, "type": "text"} for k in seen[:10]]
+
+    def _ensure_master_integrity(self, master_data: dict) -> dict:
+        """Preserva todos os drives e listas curadas no master_data sem apagar dados legados."""
+        if "drives" not in master_data or not isinstance(master_data["drives"], dict):
+            master_data["drives"] = {}
+        if "lists" not in master_data or not isinstance(master_data["lists"], dict):
+            master_data["lists"] = {}
+
+        is_prod_master = os.path.abspath(self.master_data_file) == os.path.abspath(
+            os.path.join(self.project_root, "config", "sharepoint_portal_master_data.json")
+        )
+        if not is_prod_master:
+            return master_data
+
+        drives_file = os.path.join(self.project_root, "config", "sharepoint_real_drives_data.json")
+        if os.path.exists(drives_file):
+            try:
+                with open(drives_file, "r", encoding="utf-8") as fd:
+                    real_drives = json.load(fd).get("drives", [])
+                for drv in real_drives:
+                    dname = drv.get("name")
+                    if dname and (dname not in master_data["drives"] or not master_data["drives"][dname].get("items")):
+                        master_data["drives"][dname] = {
+                            "name": dname,
+                            "drive_id": drv.get("drive_id"),
+                            "webUrl": drv.get("webUrl"),
+                            "items_count": drv.get("root_items_count", len(drv.get("items", []))),
+                            "items": drv.get("items", []),
+                        }
+            except Exception as e:
+                logger.warning(f"Falha ao restaurar drives base: {e}")
+
+        real_lists_file = os.path.join(self.project_root, "config", "sharepoint_real_lists_data.json")
+        if os.path.exists(real_lists_file):
+            try:
+                with open(real_lists_file, "r", encoding="utf-8") as fl:
+                    real_lists = json.load(fl).get("lists", [])
+                for lst in real_lists:
+                    dn = lst.get("displayName")
+                    if not dn:
+                        continue
+                    cur = master_data["lists"].get(dn)
+                    raw_real = lst.get("items") or []
+                    if not cur or not cur.get("items") or len(cur.get("items", [])) < min(len(raw_real), 500):
+                        clean_items = []
+                        existing_by_id = {}
+                        if cur and isinstance(cur.get("items"), list):
+                            for ex_it in cur["items"]:
+                                if isinstance(ex_it, dict) and ex_it.get("id") is not None:
+                                    existing_by_id[str(ex_it["id"])] = ex_it
+                        for r_item in raw_real:
+                            raw_f = r_item.get("fields", r_item) if isinstance(r_item, dict) else {}
+                            cf = self.clean_item_fields(raw_f)
+                            iid = str(r_item.get("id") or cf.get("id") or "")
+                            if iid:
+                                cf["id"] = iid
+                            if cf:
+                                if iid and iid in existing_by_id:
+                                    # Preserva atualizacoes mais recentes ja sincronizadas
+                                    merged_it = dict(cf)
+                                    merged_it.update(existing_by_id[iid])
+                                    existing_by_id[iid] = merged_it
+                                elif iid:
+                                    existing_by_id[iid] = cf
+                                else:
+                                    clean_items.append(cf)
+                        clean_items.extend(existing_by_id.values())
+                        if dn == "Redmine":
+                            clean_items.sort(
+                                key=lambda x: (
+                                    int(str(x.get("Redmine") or 0).split(".")[0]) if str(x.get("Redmine") or "").split(".")[0].isdigit() else 0,
+                                    int(x["id"]) if str(x.get("id", "")).isdigit() else 0,
+                                ),
+                                reverse=True,
+                            )
+                        else:
+                            clean_items.sort(
+                                key=lambda x: (str(x.get("Modified") or ""), int(x["id"]) if str(x.get("id", "")).isdigit() else 0),
+                                reverse=True,
+                            )
+                        cols = self._resolve_list_columns(dn, clean_items, (cur or {}).get("columns"))
+                        master_data["lists"][dn] = {
+                            "displayName": dn,
+                            "name": lst.get("name") or dn,
+                            "id": lst.get("id") or ALL_LISTS_MAP.get(dn, ""),
+                            "template": lst.get("template", "genericList"),
+                            "columns": cols,
+                            "items_count": len(clean_items),
+                            "items": clean_items[:500],
+                        }
+                    else:
+                        if dn == "Redmine":
+                            cur["items"].sort(
+                                key=lambda x: (
+                                    int(str(x.get("Redmine") or 0).split(".")[0]) if str(x.get("Redmine") or "").split(".")[0].isdigit() else 0,
+                                    int(x["id"]) if str(x.get("id", "")).isdigit() else 0,
+                                ),
+                                reverse=True,
+                            )
+                        if not cur.get("columns"):
+                            cur["columns"] = self._resolve_list_columns(dn, cur.get("items", []), None)
+            except Exception as e:
+                logger.warning(f"Falha ao restaurar listas base: {e}")
+        return master_data
+
+    def sync_list_items(self, list_meta: dict, top_n: int = 200) -> Tuple[int, int]:
         """
-        Sincroniza itens de uma lista específica de forma incremental (Upsert).
-        Retorna (novos_inseridos, atualizados).
+        Sincroniza itens de uma lista específica de forma incremental (Upsert),
+        preservando colunas, drives e ordenação mais recente no topo.
         """
         list_id = list_meta["id"]
         list_name = list_meta["displayName"]
@@ -378,26 +643,32 @@ class SharePointInspectorSync:
 
         logger.info(f"🔄 Sincronizando lista '{list_name}' ({list_id})...")
 
-        # Buscar itens ordenados por Modified desc
         extra_headers = {"Prefer": "HonorNonIndexedQueriesWarningMayFailRandomly"}
         url = f"https://graph.microsoft.com/v1.0/sites/{self.site_id}/lists/{list_id}/items?$expand=fields&$orderby=fields/Modified desc&$top={top_n}"
         resp = self._request_graph(url, extra_headers=extra_headers)
 
-        if resp.status_code != 200:
-            logger.warning(f"Fallback buscando itens sem orderby para '{list_name}'...")
-            url = f"https://graph.microsoft.com/v1.0/sites/{self.site_id}/lists/{list_id}/items?$expand=fields&$top={top_n}"
-            resp = self._request_graph(url)
+        raw_items = []
+        if resp.status_code == 200:
+            payload = resp.json()
+            raw_items = payload.get("value", []) or []
+        else:
+            logger.warning(f"Fallback buscando itens paginados para '{list_name}'...")
+            page_url = f"https://graph.microsoft.com/v1.0/sites/{self.site_id}/lists/{list_id}/items?$expand=fields&$top={top_n}"
+            pages = 0
+            while page_url and pages < 6:
+                p_resp = self._request_graph(page_url, extra_headers=extra_headers)
+                if p_resp.status_code != 200:
+                    break
+                p_json = p_resp.json()
+                raw_items.extend(p_json.get("value", []) or [])
+                nxt = p_json.get("@odata.nextLink")
+                page_url = nxt if isinstance(nxt, str) and nxt.startswith("http") else None
+                pages += 1
 
-        if resp.status_code != 200:
-            logger.error(f"Falha ao obter itens da lista '{list_name}': HTTP {resp.status_code}")
-            return (0, 0)
-
-        raw_items = resp.json().get("value", [])
         if not raw_items:
             logger.info(f"Nenhum item retornado para '{list_name}'.")
             return (0, 0)
 
-        # 1. Atualizar config/sharepoint_portal_master_data.json
         master_data = {}
         if os.path.exists(self.master_data_file):
             try:
@@ -406,8 +677,7 @@ class SharePointInspectorSync:
             except Exception:
                 master_data = {}
 
-        if "lists" not in master_data:
-            master_data["lists"] = {}
+        master_data = self._ensure_master_integrity(master_data)
 
         if list_name not in master_data["lists"]:
             master_data["lists"][list_name] = {
@@ -415,6 +685,7 @@ class SharePointInspectorSync:
                 "name": list_name,
                 "id": list_id,
                 "lastModifiedDateTime": last_mod,
+                "columns": None,
                 "items_count": 0,
                 "items": []
             }
@@ -440,10 +711,22 @@ class SharePointInspectorSync:
                 existing_by_id[item_id] = cleaned_fields
                 inserted_count += 1
 
+        if list_name == "Redmine":
+            existing_items.sort(
+                key=lambda x: (
+                    int(str(x.get("Redmine") or 0).split(".")[0]) if str(x.get("Redmine") or "").split(".")[0].isdigit() else 0,
+                    int(x["id"]) if str(x.get("id", "")).isdigit() else 0,
+                ),
+                reverse=True,
+            )
+
         target_list_obj["items"] = existing_items
         target_list_obj["items_count"] = len(existing_items)
         target_list_obj["lastModifiedDateTime"] = last_mod
         target_list_obj["last_sync_utc"] = datetime.now(timezone.utc).isoformat()
+        target_list_obj["columns"] = self._resolve_list_columns(
+            list_name, existing_items, target_list_obj.get("columns")
+        )
 
         try:
             with open(self.master_data_file, "w", encoding="utf-8") as f_out:
@@ -729,30 +1012,75 @@ class SharePointInspectorSync:
         return (inserted_count, updated_count)
 
     def sync_drive_items(self, drive_meta: dict) -> int:
-        """Sincroniza bibliotecas de arquivos/relatórios (ex: Escala de trabalho ou relatórios)."""
+        """Sincroniza bibliotecas de arquivos/relatórios no master_data e Escala."""
         drive_name = drive_meta["name"]
         drive_id = drive_meta["id"]
 
         logger.info(f"📁 Verificando alterações na biblioteca '{drive_name}' ({drive_id})...")
 
-        # Caso especial: Escala de trabalho
         if "escala" in drive_name.lower():
             try:
                 from scripts.sync_escala_excel import sync_from_sharepoint_if_possible, parse_escala_excel
                 logger.info("📥 Baixando versão mais recente de 'Escala de trabalho 2026.xlsx'...")
                 sync_from_sharepoint_if_possible(self.escala_excel_file)
                 parse_escala_excel(self.escala_excel_file, self.escala_json_file)
-                return 1
             except Exception as e:
                 logger.error(f"Erro ao sincronizar Escala de Trabalho: {e}")
-                return 0
 
-        # Outras bibliotecas: registrar última modificação
+        # Atualizar itens da biblioteca em master_data["drives"]
+        try:
+            url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/root/children?$top=300"
+            resp = self._request_graph(url)
+            if resp.status_code == 200:
+                children = resp.json().get("value", []) or []
+                mapped_items = []
+                for it in children:
+                    is_folder = "folder" in it
+                    name = it.get("name", "")
+                    mapped_items.append({
+                        "id": it.get("id", ""),
+                        "name": name,
+                        "type": "folder" if is_folder else "file",
+                        "extension": (name.split(".")[-1].lower() if (not is_folder and "." in name) else ""),
+                        "size": it.get("size", 0),
+                        "lastModifiedDateTime": it.get("lastModifiedDateTime", ""),
+                        "webUrl": it.get("webUrl", ""),
+                    })
+                master_data = {}
+                if os.path.exists(self.master_data_file):
+                    try:
+                        with open(self.master_data_file, "r", encoding="utf-8") as fm:
+                            master_data = json.load(fm)
+                    except Exception:
+                        master_data = {}
+                master_data = self._ensure_master_integrity(master_data)
+                master_data["drives"][drive_name] = {
+                    "name": drive_name,
+                    "drive_id": drive_id,
+                    "webUrl": drive_meta.get("webUrl") or master_data["drives"].get(drive_name, {}).get("webUrl", ""),
+                    "items_count": len(mapped_items),
+                    "items": mapped_items,
+                }
+                with open(self.master_data_file, "w", encoding="utf-8") as fout:
+                    json.dump(master_data, fout, indent=2, ensure_ascii=False)
+                return len(mapped_items)
+        except Exception as e:
+            logger.warning(f"Falha ao atualizar drive '{drive_name}' no master_data: {e}")
         return 0
 
     def rebuild_portal_web(self) -> bool:
-        """Recompila o portal web (portal_web/ e docs/) com os dados atualizados."""
+        """Recompila o portal web (portal_web/ e docs/) garantindo integridade completa do master_data."""
         try:
+            if os.path.exists(self.master_data_file):
+                try:
+                    with open(self.master_data_file, "r", encoding="utf-8") as fm:
+                        md = json.load(fm)
+                    md = self._ensure_master_integrity(md)
+                    with open(self.master_data_file, "w", encoding="utf-8") as fout:
+                        json.dump(md, fout, indent=2, ensure_ascii=False)
+                except Exception as ie:
+                    logger.warning(f"Aviso ao validar integridade antes de rebuild: {ie}")
+
             logger.info("🚀 Recompilando Portal Web com os novos dados sincronizados...")
             from scripts.build_portal_web import generate_portal
             generate_portal()

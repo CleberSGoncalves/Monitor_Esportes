@@ -1,7 +1,360 @@
 [
   {
-    "id": "15558",
+    "id": "15575",
+    "Status": "Concluido",
+    "Criado": "2026-12-03T19:35:50Z",
+    "hostLookupId": "136",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Estamos sem acesso aos nossos equipamentos, aguardando retorno do parceiro",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15574",
+    "Status": "Concluido",
+    "Criado": "2026-12-03T19:05:28Z",
+    "hostLookupId": "136",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "todos",
+    "Equipamento": [
+      "Switch / Roteador",
+      "Maquina"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Enviado mensagem ao parceiro verificar, aguardando resp",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15573",
     "Status": "Em andamento",
+    "Criado": "2026-12-03T17:12:14Z",
+    "hostLookupId": "74",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Band",
+    "Equipamento": [
+      "ATRIA"
+    ],
+    "TipoProblema": "Sem sinal",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Canal Band sem gravar em ambas, feito nova sintonia não encontra canal",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15572",
+    "Status": "Concluido",
+    "Criado": "2026-12-03T11:45:47Z",
+    "hostLookupId": "135",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "SBT",
+    "Equipamento": [
+      "ATRIA"
+    ],
+    "TipoProblema": "Sem sinal",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Canal SBT fora do ar, feito nova sintonia canal não encontrado",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15571",
+    "Status": "Concluido",
+    "Criado": "2026-12-03T11:44:44Z",
+    "hostLookupId": "126",
+    "CS": [
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "Dt02 sem comunicação, enviado msg ao parceiro",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15570",
+    "Status": "Concluido",
+    "Criado": "2026-12-03T10:54:48Z",
+    "hostLookupId": "107",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Equipamentos sem comunicação, enviado msg ao parceiro",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15569",
+    "Status": "Concluido",
+    "Criado": "2026-12-03T10:53:23Z",
+    "hostLookupId": "119",
+    "CS": [
+      "01"
+    ],
+    "Veiculo": "Globo",
+    "Equipamento": [
+      "Maquina"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Sim",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Equipamento Dt01 sem comunicação, enviado msg ao parceiro",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15568",
+    "Status": "Concluido",
+    "Criado": "2026-12-03T01:35:06Z",
+    "hostLookupId": "76",
+    "CS": [
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n ",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15567",
+    "Status": "Concluido",
+    "Criado": "2026-12-02T17:21:29Z",
+    "hostLookupId": "57",
+    "CS": [
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina",
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "Estamos sem comunicação com nossa maquina DT02, Enviado e-mail para suporte.",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15566",
+    "Status": "Concluido",
+    "Criado": "2026-12-02T14:12:12Z",
+    "hostLookupId": "95",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Switch / Roteador",
+      "Maquina"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15565",
+    "Status": "Concluido",
+    "Criado": "2026-12-02T09:04:58Z",
+    "hostLookupId": "135",
+    "CS": [
+      "01"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Sim",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "Sem comunicação com a Maquina CS1 de Nova Friburgo, realizado reboot pela regua sem sucesso",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15564",
+    "Status": "Concluido",
+    "Criado": "2026-12-02T08:09:08Z",
+    "hostLookupId": "41",
+    "CS": [
+      "01"
+    ],
+    "Veiculo": "TLNOVELAS",
+    "Equipamento": [
+      "Decoder Guatemala"
+    ],
+    "TipoProblema": "Sem sinal",
+    "EmRecuperacao": "Sim",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "TLNOVELAS de Ciudad de Guatemala(TigoStar) TV CS1 (2394) – sin señal. Realizado reboot pelo remote control sem sucesso, CS2 OK. Enviado email",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15563",
+    "Status": "Concluido",
+    "Criado": "2026-12-02T01:08:18Z",
+    "hostLookupId": "90",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina",
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Enviado mensagem ao parceiro verificar comunicação ",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15562",
+    "Status": "Concluido",
+    "Criado": "2026-12-01T21:35:01Z",
+    "hostLookupId": "36",
+    "CS": [
+      "01"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina"
+    ],
+    "TipoProblema": "Não está gravando",
+    "EmRecuperacao": "Sim",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "O servico de gravação nao esta gravando o tamanho certo dos arquivos, gerando problema no AG",
+    "AreaResponsavel": "N1",
+    "Redmine": "Marcelo Pereira Silva  "
+  },
+  {
+    "id": "15561",
+    "Status": "Concluido",
+    "Criado": "2026-12-01T13:57:53Z",
+    "hostLookupId": "126",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15560",
+    "Status": "Concluido",
+    "Criado": "2026-12-01T12:03:35Z",
+    "hostLookupId": "119",
+    "CS": [
+      "01"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina",
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS1. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15559",
+    "Status": "Em andamento",
+    "Criado": "2026-12-01T11:30:52Z",
+    "hostLookupId": "120",
+    "CS": [
+      "02"
+    ],
+    "Veiculo": "SBT / GLOBO",
+    "Equipamento": [
+      "ATRIA"
+    ],
+    "TipoProblema": "Não está gravando",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "O bkp nao esta gravando, aberto redmine",
+    "AreaResponsavel": "N1",
+    "Redmine": "Lucieudes Vicente Ferreira"
+  },
+  {
+    "id": "15558",
+    "Status": "Concluido",
     "Criado": "2026-11-30T13:13:53Z",
     "hostLookupId": "168",
     "CS": [
@@ -22,7 +375,7 @@
   },
   {
     "id": "15557",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-11-30T10:50:25Z",
     "hostLookupId": "63",
     "CS": [
@@ -63,7 +416,7 @@
   },
   {
     "id": "15555",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-11-29T19:27:45Z",
     "hostLookupId": "51",
     "CS": [
@@ -84,7 +437,7 @@
   },
   {
     "id": "15554",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-11-29T18:19:14Z",
     "hostLookupId": "1",
     "CS": [
@@ -145,7 +498,7 @@
   },
   {
     "id": "15551",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-11-28T23:13:05Z",
     "hostLookupId": "201",
     "CS": [
@@ -166,7 +519,7 @@
   },
   {
     "id": "15550",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-11-28T18:41:32Z",
     "hostLookupId": "177",
     "CS": [
@@ -289,7 +642,7 @@
   },
   {
     "id": "15544",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-11-27T17:42:24Z",
     "hostLookupId": "144",
     "CS": [
@@ -1651,7 +2004,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com a nossa máquina CS1. O parceiro local foi acionado para verificar.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15478",
@@ -1694,7 +2047,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15476",
@@ -1715,7 +2068,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora SBT nas máquinas CS1 e CS2. Foi realizada tentativa de nova sintonia, porém sem sucesso. O parceiro local foi acionado para verificar se a emissora está fora do ar na região. Estamos aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15475",
@@ -1737,7 +2090,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15474",
@@ -1757,7 +2110,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Maquina Dt01 sem comunicação, enviado e-mail ao parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15473",
@@ -1778,7 +2131,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Canal Rede TV não esta gravando ambas CS, feito nova sintonia não encontra canal.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15472",
@@ -1798,7 +2151,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Equipamento DT01 esta sem comunicação, enviado msg ao parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15471",
@@ -1819,7 +2172,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem gravar canal TV Gazeta, feito nova sintonia não encontra canal. ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15470",
@@ -1839,7 +2192,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Enviado e-mail ao parceiro verificar ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15469",
@@ -1879,7 +2232,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "•\tEl trece de Bahia blanca TV CS2 (2557) – pantalla azul \n•\tTelefe de Bahia blanca TV CS2 (2558) – pantalla azul\n•\tTelefe de Buenos Aires TV CS3 (2502)  - sin señal \n\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15467",
@@ -1899,7 +2252,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Campos CS1 - sem comunicação. ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15466",
@@ -1919,7 +2272,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Nova Friburgo CS1 sem comunicação. ",
     "AreaResponsavel": "N1",
-    "Redmine": 9853.0
+    "Redmine": "Marcelo Pereira Silva  "
   },
   {
     "id": "15465",
@@ -1940,7 +2293,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15464",
@@ -1961,7 +2314,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "O link está temporariamente inoperante. Estamos aguardando a normalização do serviço.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15463",
@@ -1981,7 +2334,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "A praça apresentou problemas na recepção do sinal da Record TV nas máquinas CS1 e CS2. Foi acionado o parceiro local para verificar se a emissora estava fora do ar na região, bem como para verificar possíveis problemas no cabo coaxial.\n\nDurante a verificação, o parceiro identificou uma falha no cabo coaxial, realizando a devida correção, conforme informado via WhatsApp.\n\nApós o reparo, a máquina CS2 voltou a realizar as gravações normalmente. Entretanto, a máquina CS1 continua apresentando problemas, não localizando o canal durante o processo de nova sintonia.",
     "AreaResponsavel": "N1",
-    "Redmine": 9851.0
+    "Redmine": "Marcelo Pereira Silva  "
   },
   {
     "id": "15462",
@@ -2003,7 +2356,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15461",
@@ -2024,7 +2377,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora TV Nativa Imperatriz (Record) nas máquinas CS1 e CS2. O parceiro local foi acionado para verificar se a emissora está fora do ar na região e para realizar o reset dos decoders. Estamos aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15460",
@@ -2045,7 +2398,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS1. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15459",
@@ -2066,7 +2419,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15458",
@@ -2106,7 +2459,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "MIX TV - PV2734 esta gravando em colobar, enviado e-mail para suporte local.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15456",
@@ -2127,7 +2480,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15455",
@@ -2148,7 +2501,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas. O parceiro local informou que houve uma queda de energia na região, Estamos acompanhando a situação junto ao parceiro local para normalizar os serviços o mais breve possível.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15454",
@@ -2169,7 +2522,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15453",
@@ -2190,7 +2543,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora Rede TV nas máquinas CS1 e CS2. O parceiro local foi acionado para verificar se a emissora está fora do ar na região e para realizar o reset dos decoders. Estamos aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15452",
@@ -2211,7 +2564,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro verificar",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15451",
@@ -2232,7 +2585,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Encaminhado e-mail para filial, aguardando retorno!\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15450",
@@ -2272,7 +2625,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Equipamento Dt02 sem comunicação, enviado msg ao parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15448",
@@ -2293,7 +2646,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15447",
@@ -2314,7 +2667,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro verificar se emissora está funcionando na praça pois nova sintonia não resolveu.\n-Conforme imagem de colorbar em alguns arquivos da Pv e também informação no Instagram da TV Correio(sbt) de Marabá estão fora do ar por problemas tecnicos.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15446",
@@ -2334,7 +2687,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Equipamento Dt02 sem comunicação, enviado msg ao parceiro.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15445",
@@ -2355,7 +2708,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Equipamentos estão offline, enviado mensagem ao parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15444",
@@ -2375,7 +2728,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "El trece PV2557 - DATCO - Províncias - Bloque 02 - gravando sem audio, enviado email para DATCO",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15443",
@@ -2397,7 +2750,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Sem comunicação com os equipamentos, o parceiro foi acionado e estamos aguardando o retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15442",
@@ -2417,7 +2770,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15441",
@@ -2437,7 +2790,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15440",
@@ -2458,7 +2811,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Foi informado pelo NOC , problema no Link, aguardo normalização.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15439",
@@ -2479,7 +2832,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Foi informado pelo NOC , problema no Link, aguardo normalização",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15438",
@@ -2500,7 +2853,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Emissora esta do ar, feito  nova sintonia não encontra canal. Estamos acompanhando o caso e aguardando normalização.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15437",
@@ -2521,7 +2874,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Não esta gravando canal SBT em ambas CS, feito nova sintonia erro persiste. Seguimos acompanhando a situação e aguardando a normalização.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15436",
@@ -2542,7 +2895,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Sem comunicação com os equipamentos em Joaçaba. Enviado msg para o parceiro. ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15435",
@@ -2563,7 +2916,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "A emissora está sem sinal. Foi realizada uma nova sintonia, porém, até o momento, não houve retorno do sinal. Seguimos acompanhando a situação e aguardando a normalização.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15434",
@@ -2583,7 +2936,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS1. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15433",
@@ -2604,7 +2957,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas devido à indisponibilidade do link de internet. No momento, estamos aguardando o retorno da equipe responsável para o restabelecimento da conexão.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15432",
@@ -2625,7 +2978,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15431",
@@ -2645,7 +2998,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossa maquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15430",
@@ -2666,7 +3019,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora JOVEM PAN (TV CIDADE VERDE) nas máquinas CS1 e CS2. Foi realizada tentativa de nova sintonia, porém sem sucesso. O parceiro local foi acionado para verificar se a emissora está fora do ar na região. Estamos aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15429",
@@ -2688,7 +3041,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15428",
@@ -2709,7 +3062,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "O parceiro local informou que estamos enfrentando múltiplos rompimentos em nosso backbone estadual, o que ocasionou o isolamento de toda a cidade de Cabo Frio.\n\nNossas equipes já estão atuando nas três ocorrências, trabalhando para restabelecer os serviços o mais rápido possível.\n\nA previsão é de normalização dos serviços em até 6 horas.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15427",
@@ -2730,7 +3083,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora SBT nas máquinas CS1 e CS2. O parceiro local foi acionado para verificar se a emissora está fora do ar na região e para realizar o reset dos decoders. Estamos aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15426",
@@ -2751,7 +3104,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora TV Brasil Jataí TV\t nas máquinas CS1 e CS2. O parceiro local foi acionado para verificar se a emissora está fora do ar na região e para realizar o reset dos decoders. Estamos aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15425",
@@ -2793,7 +3146,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "SBT | BAND via WADT com imagem congelada, parceiro ja foi acionado. Ira executar o restart na segunda. ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15423",
@@ -2814,7 +3167,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "SBT de Montes Claros, não esta gravando. Realizado busca em ambos equipamentos sem sucesso.  Sem gravação desde as 15:43 07/11",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15422",
@@ -2835,7 +3188,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Band CS1 e CS2 com imagem congelada, solicitado ao parceiro restart do WADT. ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15421",
@@ -2856,7 +3209,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15420",
@@ -2876,7 +3229,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS1. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15419",
@@ -2896,7 +3249,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Após uma queda de energia, a máquina CS1 parou de reconhecer a placa TBS. Foi realizado o reinício da máquina, porém o problema persistiu. Erro No DVB tunner\n",
     "AreaResponsavel": "N1",
-    "Redmine": 9840.0
+    "Redmine": "Lucieudes Vicente Ferreira"
   },
   {
     "id": "15418",
@@ -2916,7 +3269,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "O canal Alpha está exibindo a logo do canal Bravo. Foi enviado um e-mail ao suporte local para reportar o problema e solicitar a correção.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15417",
@@ -2938,7 +3291,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15416",
@@ -2960,7 +3313,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15415",
@@ -2981,7 +3334,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora Rede TV nas máquinas CS1 e CS2. O parceiro local foi acionado para verificar se a emissora está fora do ar na região e para realizar o reset dos decoders. Estamos aguardando retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15414",
@@ -3002,7 +3355,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos enfrentando problemas com o link de internet da praça, o que está impactando o envio de arquivos de vídeo e o acesso às máquinas. Acionamos o parceiro local para realizar uma verificação e estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15413",
@@ -3023,7 +3376,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro verificar, aguardando retorno! ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15412",
@@ -3044,7 +3397,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Parceiro informou ira verificar, aguardando retorno",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15411",
@@ -3065,7 +3418,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15410",
@@ -3085,7 +3438,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro verificar.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15409",
@@ -3106,7 +3459,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro verificar",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15408",
@@ -3127,7 +3480,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Equipamentos sem comunicação, enviado msg ao parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15407",
@@ -3148,7 +3501,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15406",
@@ -3168,7 +3521,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS1. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15405",
@@ -3188,7 +3541,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS1. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15404",
@@ -3210,7 +3563,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15403",
@@ -3230,7 +3583,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "A emissora Record TV, na máquina CS1, está apresentando problemas na gravação.\n\nAo realizar uma nova sintonia, a gravação volta a funcionar normalmente. Porém, após determinado período, o sistema aparentemente perde o sinal, como se o ATRIA realizasse uma nova busca pela emissora, fazendo com que a gravação seja interrompida.\n\nTambém foi identificado que os parâmetros de configuração do canal são alterados, mesmo quando a emissora está funcionando normalmente.\n\nQuando o ATRIA realiza a configuração automática, o canal fica sem áudio. Em alguns casos, no Multiview, é exibido apenas o ícone do alto-falante, sem a reprodução da imagem.",
     "AreaResponsavel": "N1",
-    "Redmine": 9832.0
+    "Redmine": "Marcelo Fialho"
   },
   {
     "id": "15402",
@@ -3251,7 +3604,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Sem comunicação com a maquina CS1 e CS2. NOC esta tratando junto com a operadora",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15401",
@@ -3271,7 +3624,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15400",
@@ -3292,7 +3645,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15399",
@@ -3314,7 +3667,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15398",
@@ -3335,7 +3688,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "O parceiro local informou que a região está sem energia elétrica e que estão aguardando o restabelecimento do fornecimento.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15397",
@@ -3355,7 +3708,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Pessoal, Foi relatado queda de energia por volta das 14h 02/11.\nComeçamos ter problemas nas gravação na filial de Goiânia nos canais abaixo afetando CS1 e CS2\n\nGoiânia / BRGO-GNA-ATRIA - DT01\n\n- Band\n-TV Brasil Central\n-TV Goiânia(Canal UOL)\n-Fonte TV\n\nGoiânia / BRGO-GNA-ATRIA - DT02\n\n- Globo\n-TV Gazeta\n-TV Goiânia(Canal UOL)\n-Fonte TV",
     "AreaResponsavel": "N1",
-    "Redmine": 9828.0
+    "Redmine": "Vinicius Dantas Ferreira da silva"
   },
   {
     "id": "15396",
@@ -3375,7 +3728,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Sem comunicação com a maquina CS2 de Macapá. Enviado msg para o parceiro. ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15395",
@@ -3395,7 +3748,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Sem comunicação com a maquina CS1 de Porangatu. Enviado msg para o parceiro. ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15394",
@@ -3416,7 +3769,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Esatmos sem acesso as maquinas, aguardando retorno do parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15393",
@@ -3437,7 +3790,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "A filial encontra-se sem energia elétrica no prédio. A concessionária já foi acionada e estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15392",
@@ -3458,7 +3811,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS1. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15391",
@@ -3479,7 +3832,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossas máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15390",
@@ -3500,7 +3853,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Estamos sem comunicação com nossa máquina CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15389",
@@ -3521,7 +3874,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Estamos sem sinal da emissora BAND nas máquinas CS1 e CS2. Foi realizada tentativa de nova sintonia, porém sem sucesso. O parceiro local foi acionado para verificar se a emissora está fora do ar na região. Estamos aguardando retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15388",
@@ -3541,7 +3894,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Equipamento Dt01 sem comunicação, enviado msg ao parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15387",
@@ -3561,7 +3914,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Equipamento Dt01 sem comunicação, enviado mensagem ao parceiro",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15386",
@@ -3581,7 +3934,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Canal MIxTV esta sem sinal, enviado e-mail ao parceiro.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15385",
@@ -3601,7 +3954,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Sem acesso ao equipamento DT02, o parceiro foi notificado e estamos aguardando o retorno.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15384",
@@ -3621,7 +3974,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro verificar aguarandando retorno",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15383",
@@ -3641,7 +3994,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Encaminhada mensagem para o parceiro verificar pois pelo remoto a máquina não está subindo",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15382",
@@ -3682,7 +4035,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "CS2 de Montes Claros sem comunicação. Enviado msg ",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15380",
@@ -3950,7 +4303,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "A emissora encontra-se fora do ar. Foram realizados os procedimentos, porém, não obtivemos sucesso na resolução do problema até o momento.",
     "AreaResponsavel": "N1",
-    "Redmine": ""
+    "Redmine": "N1"
   },
   {
     "id": "15367",
@@ -4299,7 +4652,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "Rede TV de Passo Fundo esta sem gravar desde as 16h26 26/10",
     "AreaResponsavel": "N1",
-    "Redmine": 9823.0
+    "Redmine": "Marcos Silva"
   },
   {
     "id": "15350",
@@ -4862,7 +5215,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "CS1 de Brasília em manutenção, nenhum canal esta gravando desde as 14h 21/10. Todos os canais esta na recuperação automática. ",
     "AreaResponsavel": "N1",
-    "Redmine": 9816.0
+    "Redmine": "Marcos Silva"
   },
   {
     "id": "15323",
@@ -5725,7 +6078,9 @@
     "Status": "Concluido",
     "Criado": "2026-10-14T01:58:35Z",
     "hostLookupId": "87",
-    "CS": [],
+    "CS": [
+      "01"
+    ],
     "Veiculo": "Todos",
     "Equipamento": [
       "Nobreak / Bateria"
@@ -5736,7 +6091,7 @@
     "InformarOperacao": false,
     "AcoesExecutadas": "Pessoal, poderiam realizar a troca do Nobreak da praça por favor? Computadores estão ligados diretamente na tomada, pois o nobreak está com falha e não liga as máquinas.",
     "AreaResponsavel": "N1",
-    "Redmine": 9802.0
+    "Redmine": "Vinicius Dantas Ferreira da silva"
   },
   {
     "id": "15281",
@@ -8360,7 +8715,6 @@
     "Criado": "2026-09-19T20:09:08Z",
     "hostLookupId": "112",
     "CS": [
-      "01",
       "02"
     ],
     "Veiculo": "BAND",
@@ -11558,7 +11912,7 @@
     "InformarOperacao": true,
     "AcoesExecutadas": "tomate queimado, parceiro não tem outro p troca, abri chamado para N2 tratar ",
     "AreaResponsavel": "N1",
-    "Redmine": 9316.0
+    "Redmine": "Vinicius Dantas Ferreira da silva"
   },
   {
     "id": "14999",
