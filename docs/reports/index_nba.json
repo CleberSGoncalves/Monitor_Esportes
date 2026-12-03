@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T06:50:48Z",
+  "updated_at": "2026-12-03T06:51:02Z",
   "items_count": 269,
   "items": [
     {
@@ -1067,7 +1067,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-03T06:43:43Z",
+      "lastModifiedDateTime": "2026-12-03T06:50:58Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_IND_at_ATL_20261202.pdf",
       "childCount": null,
