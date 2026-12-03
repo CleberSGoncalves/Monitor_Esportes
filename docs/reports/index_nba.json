@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T04:30:22Z",
+  "updated_at": "2026-12-03T04:30:37Z",
   "items_count": 269,
   "items": [
     {
@@ -970,8 +970,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3518,
-      "lastModifiedDateTime": "2026-12-02T19:15:55Z",
+      "size": 11440,
+      "lastModifiedDateTime": "2026-12-03T04:30:34Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAC_at_PHX_20261202.pdf",
       "childCount": null,
@@ -982,16 +982,16 @@
         "Partida": "Sacramento Kings @ Phoenix Suns",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Sacramento Kings 101 x 116 Phoenix Suns",
         "Criado_Por": "svc.captacao",
         "partida": "Sacramento Kings @ Phoenix Suns",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "02/12/2026 23:00",
@@ -1000,16 +1000,16 @@
         "Partida": "Sacramento Kings @ Phoenix Suns",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Sacramento Kings 101 x 116 Phoenix Suns",
         "Criado_Por": "svc.captacao",
         "partida": "Sacramento Kings @ Phoenix Suns",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
