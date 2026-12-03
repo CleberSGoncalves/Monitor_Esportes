@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-03T03:35:28Z",
+  "updated_at": "2026-12-03T03:35:42Z",
   "items_count": 269,
   "items": [
     {
@@ -1066,8 +1066,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3511,
-      "lastModifiedDateTime": "2026-12-02T19:15:49Z",
+      "size": 11442,
+      "lastModifiedDateTime": "2026-12-03T03:35:39Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_IND_at_ATL_20261202.pdf",
       "childCount": null,
@@ -1078,16 +1078,16 @@
         "Partida": "Indiana Pacers @ Atlanta Hawks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Indiana Pacers 127 x 119 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
         "partida": "Indiana Pacers @ Atlanta Hawks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "02/12/2026 22:00",
@@ -1096,16 +1096,16 @@
         "Partida": "Indiana Pacers @ Atlanta Hawks",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (22:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Indiana Pacers 127 x 119 Atlanta Hawks",
         "Criado_Por": "svc.captacao",
         "partida": "Indiana Pacers @ Atlanta Hawks",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
