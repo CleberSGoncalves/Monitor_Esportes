@@ -40,6 +40,7 @@ def get_status():
         "is_live": False
     }
 
+    snap = getattr(app_inst, '_api_state_snapshot', None) or {}
     try:
         if hasattr(app_inst, 'detector') and app_inst.detector:
             st = getattr(app_inst.detector, '_state', None)
@@ -50,7 +51,7 @@ def get_status():
                     "clock": str(getattr(st, 'last_clock_text', '--:--')),
                     "is_live": bool(getattr(st, 'is_live', False)),
                     "visual_confidence": float(getattr(app_inst.runtime, 'last_visual_confidence', 0.0)),
-                    "detector_stage": str(getattr(app_inst.detector_stage_var, 'get', lambda: 'Ocioso')()),
+                    "detector_stage": str(snap.get('detector_stage', 'Ocioso')),
                     "frames_seen": int(getattr(app_inst.runtime, 'frames_seen', 0)),
                     "current_match": str(getattr(app_inst.runtime, 'current_match_display', '—')),
                     "current_competition": str(getattr(app_inst.runtime, 'current_competition', '—')),
@@ -95,14 +96,14 @@ def get_status():
         "ia_stats": ia_stats,
         "ia_logs": ia_logs,
         "perf": perf,
-        "current_url": str(getattr(app_inst.channel_url_var, 'get', lambda: '')()),
+        "current_url": str(snap.get('current_url', '')),
         "settings": {
-            "cloud_enabled": bool(getattr(app_inst.cloud_enabled_var, 'get', lambda: False)()),
-            "cloud_interval": int(getattr(app_inst.cloud_interval_var, 'get', lambda: 5)()),
-            "banner_ocr_interval": float(getattr(app_inst.banner_ocr_interval_var, 'get', lambda: 1.2)()),
-            "email_enabled": bool(getattr(app_inst.send_report_email_var, 'get', lambda: False)()),
-            "recipients": str(getattr(app_inst.email_recipients_var, 'get', lambda: '')()),
-            "cleanup_days": int(getattr(app_inst.cleanup_days_var, 'get', lambda: 7)())
+            "cloud_enabled": bool(snap.get('cloud_enabled', False)),
+            "cloud_interval": int(snap.get('cloud_interval', 5)),
+            "banner_ocr_interval": float(snap.get('banner_ocr_interval', 1.2)),
+            "email_enabled": bool(snap.get('email_enabled', False)),
+            "recipients": str(snap.get('recipients', '')),
+            "cleanup_days": int(snap.get('cleanup_days', 7))
         }
     })
 
@@ -111,45 +112,50 @@ def send_command():
     global _monitor_app
     if not _monitor_app: return jsonify({"status": "error"}), 400
     
-    data = request.json
+    data = request.json or {}
     cmd = data.get('command')
     params = data.get('params', {})
     
     print(f"[API] Comando recebido: {cmd} | Params: {params}")
-    
-    if cmd == 'start':
-        url = params.get('url')
-        if url: _monitor_app.channel_url_var.set(url)
-        _monitor_app._on_start_stop()
-    elif cmd == 'stop':
-        _monitor_app._on_start_stop()
-    elif cmd == 'cleanup':
-        days = params.get('days', 7)
-        _monitor_app.cleanup_days_var.set(days)
-        _monitor_app._run_cleanup_now()
-    elif cmd == 'start_ads':
-        files = params.get('files', [])
-        _monitor_app._run_ad_analysis(files)
-    elif cmd == 'expert_batch':
-        events = params.get('events', [])
-        _monitor_app._run_expert_batch_analysis(events)
-    elif cmd == 'export_expert_pdf':
-        _monitor_app._log("[API] Exportando PDF Expert...")
-        _monitor_app._generate_report(finalize=False, reason='manual_export_expert')
-    elif cmd == 'export_monitor_pdf':
-        _monitor_app._log("[API] Exportando PDF Monitoramento...")
-        _monitor_app._generate_report(finalize=False, reason='manual_export_monitor')
-        
+
+    # ✅ FIX ANTI-DEADLOCK: despacha TODOS os comandos GUI via fila thread-safe _monitor_app.after(0, ...)
+    def _exec_cmd():
+        if cmd == 'start':
+            url = params.get('url')
+            if url: _monitor_app.channel_url_var.set(url)
+            _monitor_app._on_start_stop()
+        elif cmd == 'stop':
+            _monitor_app._on_start_stop()
+        elif cmd == 'cleanup':
+            days = params.get('days', 7)
+            _monitor_app.cleanup_days_var.set(days)
+            _monitor_app._run_cleanup_now()
+        elif cmd == 'start_ads':
+            files = params.get('files', [])
+            _monitor_app._run_ad_analysis(files)
+        elif cmd == 'expert_batch':
+            events = params.get('events', [])
+            _monitor_app._run_expert_batch_analysis(events)
+        elif cmd == 'export_expert_pdf':
+            _monitor_app._log("[API] Exportando PDF Expert...")
+            _monitor_app._generate_report(finalize=False, reason='manual_export_expert')
+        elif cmd == 'export_monitor_pdf':
+            _monitor_app._log("[API] Exportando PDF Monitoramento...")
+            _monitor_app._generate_report(finalize=False, reason='manual_export_monitor')
+
+    _monitor_app.after(0, _exec_cmd)
     return jsonify({"status": "ok"})
 
 @app.route('/api/settings', methods=['POST'])
 def update_settings():
     global _monitor_app
     if not _monitor_app: return jsonify({"status": "error"}), 400
-    data = request.json
-    if 'cloud_enabled' in data: _monitor_app.cloud_enabled_var.set(data['cloud_enabled'])
-    if 'cloud_interval' in data: _monitor_app.cloud_interval_var.set(data['cloud_interval'])
-    if 'banner_ocr_interval' in data: _monitor_app.banner_ocr_interval_var.set(data['banner_ocr_interval'])
+    data = request.json or {}
+    def _apply_settings():
+        if 'cloud_enabled' in data: _monitor_app.cloud_enabled_var.set(data['cloud_enabled'])
+        if 'cloud_interval' in data: _monitor_app.cloud_interval_var.set(data['cloud_interval'])
+        if 'banner_ocr_interval' in data: _monitor_app.banner_ocr_interval_var.set(data['banner_ocr_interval'])
+    _monitor_app.after(0, _apply_settings)
     return jsonify({"status": "ok"})
 
 @app.route('/api/scan_youtube', methods=['POST'])

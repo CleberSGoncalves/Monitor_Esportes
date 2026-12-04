@@ -1050,13 +1050,33 @@ class ReporteEventosMixin:
             if hasattr(self, "re_kpi_plat_count") and self.re_kpi_plat_count:
                 self.re_kpi_plat_count.configure(text=f"{n_plats}/{total_plats}")
 
-            # 3. Status Chrome DevTools
-            c9222_on = verificar_chrome_debug("9222")
-            if hasattr(self, "re_kpi_chrome_status") and self.re_kpi_chrome_status:
-                if c9222_on:
-                    self.re_kpi_chrome_status.configure(text="9222: ATIVO", text_color="#10b981")
-                else:
-                    self.re_kpi_chrome_status.configure(text="9222: OFFLINE", text_color="#888888")
+            # 3. Status Chrome DevTools (100% assíncrono em background thread — ZERO HTTP na main thread!)
+            now_chk = time.time()
+            last_chk = getattr(self, "_re_last_chrome_kpi_check_t", 0.0)
+            if not getattr(self, "_re_chrome_kpi_checking", False) and (now_chk - last_chk >= 5.0):
+                self._re_chrome_kpi_checking = True
+                self._re_last_chrome_kpi_check_t = now_chk
+                def _chrome_kpi_worker():
+                    try:
+                        c9222_on = verificar_chrome_debug("9222")
+                    except Exception:
+                        c9222_on = False
+                    finally:
+                        self._re_chrome_kpi_checking = False
+                    def _apply_chrome_kpi(is_on=c9222_on):
+                        try:
+                            if hasattr(self, "re_kpi_chrome_status") and self.re_kpi_chrome_status:
+                                if is_on:
+                                    self.re_kpi_chrome_status.configure(text="9222: ATIVO", text_color="#10b981")
+                                else:
+                                    self.re_kpi_chrome_status.configure(text="9222: OFFLINE", text_color="#888888")
+                        except Exception:
+                            pass
+                    try:
+                        self.after(0, _apply_chrome_kpi)
+                    except Exception:
+                        pass
+                threading.Thread(target=_chrome_kpi_worker, name="ChromeKPICheck", daemon=True).start()
 
             # 4. Status do Monitor
             if hasattr(self, "re_kpi_monitor_status") and self.re_kpi_monitor_status:
@@ -1705,44 +1725,64 @@ class ReporteEventosMixin:
 
     def _re_pos_busca_tarefa_diaria(self, sucesso: bool, msg: str) -> None:
         """
-        Callback executado após o término da varredura diária agendada:
-        1. Sincroniza a grade com o SharePoint (push_events_from_tuples).
-        2. Dispara a sincronização paralela com Google Sheets e Google Portal.
-        3. Se 'Auto E-mail' estiver ativo, dispara o e-mail com a grade atualizada.
+        Callback executado após o término da varredura diária agendada.
+        ✅ FIX ANTI-TRAVAMENTO: Captura as linhas da grade na main thread e executa
+        toda a sincronização de rede (SharePoint + Google Sheets) em background thread
+        para NUNCA bloquear o event loop do Tkinter (evita travamento em retries 429!).
         """
         try:
             linhas = [list(self.re_tree.item(i, "values")) for i in self.re_tree.get_children()]
+            auto_email_ativo = bool(self.re_auto_email_var.get())
             logger.info(f"[ReporteEventos] Pós-busca diária: {len(linhas)} evento(s) na grade.")
-
-            if linhas:
-                # 1. Sincronização direta com SharePoint
-                try:
-                    logger.info("[ReporteEventos] Sincronizando eventos da tarefa diária no SharePoint...")
-                    sp_res = push_events_from_tuples(linhas)
-                    logger.info(f"[ReporteEventos] SharePoint atualizado: {sp_res.get('inserted', 0)} inseridos, {sp_res.get('skipped_existing', 0)} já existentes.")
-                except Exception as e_sp:
-                    logger.error(f"[ReporteEventos] Erro ao sincronizar SharePoint na tarefa diária: {e_sp}")
-
-                # 2. Sincronização em paralelo com Google Sheets & Google Portal
-                try:
-                    logger.info("[ReporteEventos] Sincronizando eventos da tarefa diária com Google Sheets...")
-                    trigger_parallel_google_sheets_sync(linhas)
-                except Exception as e_gs:
-                    logger.debug(f"[ReporteEventos] Erro ao sincronizar Google Sheets na tarefa diária: {e_gs}")
-
-            # 3. Disparo do e-mail diário agendado com os eventos consolidados
-            if self.re_auto_email_var.get():
-                if self.re_tree.get_children():
-                    logger.info("[ReporteEventos] Disparando e-mail diário agendado com os eventos encontrados...")
-                    self._re_enviar_email(forcar=False)
-                else:
-                    logger.warning("[ReporteEventos] Nenhum dado encontrado na grade para enviar no auto e-mail.")
-
+            if hasattr(self, "re_lbl_status") and self.re_lbl_status:
+                self.re_lbl_status.configure(text=f"Sincronizando {len(linhas)} evento(s) em segundo plano...")
         except Exception as ex:
-            logger.error(f"[ReporteEventos] Erro no pós-busca da tarefa diária: {ex}", exc_info=True)
-        finally:
+            logger.error(f"[ReporteEventos] Erro ao capturar grade no pós-busca diária: {ex}", exc_info=True)
             self._re_tarefa_diaria_em_execucao = False
-            self.re_lbl_status.configure(text=f"Tarefa diária concluída em {datetime.now().strftime('%H:%M:%S')}.")
+            return
+
+        def _sync_worker():
+            try:
+                if linhas:
+                    # 1. Sincronização direta com SharePoint (em background thread!)
+                    try:
+                        logger.info("[ReporteEventos] Sincronizando eventos da tarefa diária no SharePoint (async)...")
+                        sp_res = push_events_from_tuples(linhas)
+                        logger.info(f"[ReporteEventos] SharePoint atualizado: {sp_res.get('inserted', 0)} inseridos, {sp_res.get('skipped_existing', 0)} já existentes.")
+                    except Exception as e_sp:
+                        logger.error(f"[ReporteEventos] Erro ao sincronizar SharePoint na tarefa diária: {e_sp}")
+
+                    # 2. Sincronização em paralelo com Google Sheets & Google Portal (em background thread!)
+                    try:
+                        logger.info("[ReporteEventos] Sincronizando eventos da tarefa diária com Google Sheets (async)...")
+                        trigger_parallel_google_sheets_sync(linhas)
+                    except Exception as e_gs:
+                        logger.debug(f"[ReporteEventos] Erro ao sincronizar Google Sheets na tarefa diária: {e_gs}")
+            finally:
+                def _finalize_on_main():
+                    try:
+                        # 3. Disparo do e-mail diário agendado (já roda em thread própria dentro de _re_enviar_email)
+                        if auto_email_ativo:
+                            if self.re_tree.get_children():
+                                logger.info("[ReporteEventos] Disparando e-mail diário agendado com os eventos encontrados...")
+                                self._re_enviar_email(forcar=False)
+                            else:
+                                logger.warning("[ReporteEventos] Nenhum dado encontrado na grade para enviar no auto e-mail.")
+                    except Exception as ex_em:
+                        logger.error(f"[ReporteEventos] Erro ao disparar auto e-mail: {ex_em}")
+                    finally:
+                        self._re_tarefa_diaria_em_execucao = False
+                        try:
+                            if hasattr(self, "re_lbl_status") and self.re_lbl_status:
+                                self.re_lbl_status.configure(text=f"Tarefa diária concluída em {datetime.now().strftime('%H:%M:%S')}.")
+                        except Exception:
+                            pass
+                try:
+                    self.after(0, _finalize_on_main)
+                except Exception:
+                    self._re_tarefa_diaria_em_execucao = False
+
+        threading.Thread(target=_sync_worker, name="ReporteEventosDailySync", daemon=True).start()
 
     def _re_executar_ciclo_monitoramento(self) -> None:
         if getattr(self, "re_modulo_ativo_var", None) and not self.re_modulo_ativo_var.get():

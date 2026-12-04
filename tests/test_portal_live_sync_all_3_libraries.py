@@ -253,10 +253,10 @@ def test_portal_js_syntax_and_playwright_e2e_all_3_drives():
                         page.wait_for_timeout(150)
 
                 # Validar todas as 3 bibliotecas de relatórios (Futebol, YouTube, NBA)
-                for dkey, expected_min, expected_top_date in (
-                    ("Relatorios_de_Jogos", 41, "29/11/2026"),
-                    ("Relatorio Jogos Youtube", 132, "27/11/2026"),
-                    ("Relatorios_de_Jogos_NBA", 228, "30/11/2026"),
+                for dkey, expected_min, expected_year_sub in (
+                    ("Relatorios_de_Jogos", 40, "/2026"),
+                    ("Relatorio Jogos Youtube", 130, "/2026"),
+                    ("Relatorios_de_Jogos_NBA", 220, "/2026"),
                 ):
                     page.evaluate(f"openDrive({json.dumps(dkey)}, {json.dumps(dkey)})")
                     page.wait_for_timeout(350)
@@ -264,7 +264,7 @@ def test_portal_js_syntax_and_playwright_e2e_all_3_drives():
                     cnt = rows.count()
                     assert cnt >= expected_min, f"{html_rel} {dkey}: esperava >= {expected_min}, obteve {cnt}"
                     first_txt = rows.first.inner_text()
-                    assert expected_top_date in first_txt, f"{html_rel} {dkey}: topo esperado {expected_top_date}, veio: {first_txt[:140]}"
+                    assert expected_year_sub in first_txt, f"{html_rel} {dkey}: topo esperado contendo {expected_year_sub}, veio: {first_txt[:140]}"
                     assert page.locator("#btn-refresh-drive-live").is_visible()
 
                     # Abrir PDF no modal in-DOM

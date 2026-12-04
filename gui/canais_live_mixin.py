@@ -56,7 +56,7 @@ class CanaisLiveMixin:
             pass
 
     def _on_service_state_changed(self) -> None:
-        """Callback acionado pelo serviço de monitoramento em background com debounce suave."""
+        """Callback acionado pelo serviço de monitoramento em background com debounce anti-tempestade."""
         if getattr(self, "_user_toggling", False):
             return
         if hasattr(self, "_refresh_timer") and self._refresh_timer is not None:
@@ -64,11 +64,25 @@ class CanaisLiveMixin:
                 self.after_cancel(self._refresh_timer)
             except Exception:
                 pass
-        self._refresh_timer = self.after(350, self._debounced_refresh_ui)
+        # ✅ FIX ANTI-TRAVAMENTO/GDI LEAK: debounce de 1500ms evita reconstruções frenéticas de widgets
+        self._refresh_timer = self.after(1500, self._debounced_refresh_ui)
+
+    def _is_canais_tab_visible(self) -> bool:
+        try:
+            if hasattr(self, "tabs") and self.tabs:
+                return "Canais Live" in str(self.tabs.get() or "")
+        except Exception:
+            pass
+        return True
 
     def _debounced_refresh_ui(self) -> None:
         self._refresh_timer = None
-        self._refresh_canais_tab_ui()
+        if not self._is_canais_tab_visible():
+            # ✅ FIX ANTI-GDI LEAK: quando a aba Canais Live não está visível, não destrói/recria 200+ widgets!
+            self._canais_ui_dirty = True
+            return
+        self._canais_ui_dirty = False
+        self._refresh_canais_tab_ui(force=False)
 
     def _get_live_service_config(self) -> Dict[str, Any]:
         """Lê credenciais e configurações para transcrição, cronologia e e-mail."""
@@ -436,15 +450,34 @@ class CanaisLiveMixin:
     # =========================================================================
     # REFRESH E ATUALIZAÇÃO DOS CARDS
     # =========================================================================
-    def _refresh_canais_tab_ui(self) -> None:
-        """Atualiza KPIs, canais, lista incoming e cards da fila de análise."""
+    def _refresh_canais_tab_ui(self, force: bool = True) -> None:
+        """Atualiza KPIs, canais, lista incoming e cards da fila com proteção contra re-renders redundantes."""
         if not hasattr(self, "scroll_canais") or not hasattr(self, "scroll_fila"):
             return
 
+        channels = self.live_service.list_channels()
+        events = self.live_service.list_events()
         self._refresh_kpis()
-        self._render_canais_list()
-        self._render_incoming_list()
-        self._render_fila_cards()
+
+        # Assinaturas leves para evitar destruir/recriar centenas de widgets CTk sem mudança real (evita exaustão GDI/USER)
+        canais_sig = tuple((c.get("id"), c.get("name"), c.get("url")) for c in channels)
+        if force or getattr(self, "_last_canais_list_sig", None) != canais_sig:
+            self._last_canais_list_sig = canais_sig
+            self._render_canais_list()
+
+        inc_limit = getattr(self, "_incoming_limit", 25)
+        inc_sig = (inc_limit, tuple((e.get("video_id"), e.get("status"), bool(e.get("selected")), e.get("title")) for e in events[:60]))
+        if force or getattr(self, "_last_incoming_sig", None) != inc_sig:
+            self._last_incoming_sig = inc_sig
+            self._render_incoming_list()
+
+        fila_mode = getattr(self, "_fila_filter_mode", "all")
+        fila_limit = getattr(self, "_fila_limit", 15)
+        sel_ev = [e for e in events if e.get("selected") and e.get("pipeline") != "not_match" and e.get("is_match_narration") is not False]
+        fila_sig = (fila_mode, fila_limit, tuple((e.get("video_id"), e.get("pipeline"), e.get("status"), e.get("pdf_path"), e.get("sharepoint_synced"), e.get("email_sent"), e.get("error"), e.get("progress")) for e in sel_ev[:40]))
+        if force or getattr(self, "_last_fila_sig", None) != fila_sig:
+            self._last_fila_sig = fila_sig
+            self._render_fila_cards()
 
     def _refresh_kpis(self) -> None:
         """Atualiza os contadores numéricos superiores."""

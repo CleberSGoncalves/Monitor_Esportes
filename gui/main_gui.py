@@ -1112,6 +1112,109 @@ def _load_cbf_streaming_events() -> list:
 
 class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEventosMixin, ctk.CTk):
 
+    def after(self, ms, func=None, *args):
+        """
+        ✅ BARREIRA GLOBAL ANTI-DEADLOCK TKINTER/WINDOWS:
+        No Windows (tcl86t.dll), chamar widget.after(0, fn) a partir de múltiplas threads
+        de background concorrentes causa deadlock no lock interno do Tcl ('Não está respondendo').
+        Qualquer chamada originada fora da main_thread() é enfileirada em queue.Queue Python pura
+        (ZERO contato com Tcl/Tk) e drenada com orçamento de tempo na main thread.
+        """
+        if func is not None and threading.current_thread() is not threading.main_thread():
+            q = getattr(self, "_ui_dispatch_queue", None)
+            if q is not None:
+                try:
+                    delay_s = max(0.0, float(ms) / 1000.0) if isinstance(ms, (int, float)) else 0.0
+                except Exception:
+                    delay_s = 0.0
+                job_id = f"bg_after_{id(func)}_{time.monotonic_ns()}"
+                try:
+                    q.put_nowait((time.monotonic() + delay_s, job_id, func, args))
+                except Exception:
+                    pass
+                return job_id
+        return super().after(ms, func, *args)
+
+    def after_cancel(self, id):
+        if isinstance(id, str) and id.startswith("bg_after_"):
+            canceled = getattr(self, "_ui_dispatch_canceled", None)
+            if canceled is not None:
+                canceled.add(id)
+            return
+        try:
+            return super().after_cancel(id)
+        except Exception:
+            pass
+
+    def _drain_ui_dispatch_queue(self) -> None:
+        """Drena callbacks agendados por background threads na main thread com orçamento de 30ms/tick."""
+        q = getattr(self, "_ui_dispatch_queue", None)
+        if q is None:
+            return
+        deferred = getattr(self, "_ui_dispatch_deferred", None)
+        if deferred is None:
+            deferred = []
+            self._ui_dispatch_deferred = deferred
+        canceled = getattr(self, "_ui_dispatch_canceled", set())
+
+        now_m = time.monotonic()
+        ready = []
+
+        # 1. Reavaliar callbacks diferidos (ms > 0)
+        if deferred:
+            still_waiting = []
+            for item in deferred:
+                if item[1] in canceled:
+                    canceled.discard(item[1])
+                    continue
+                if item[0] <= now_m:
+                    ready.append(item)
+                else:
+                    still_waiting.append(item)
+            self._ui_dispatch_deferred = still_waiting
+
+        # 2. Puxar novos itens da fila Python pura
+        for _ in range(120):
+            try:
+                item = q.get_nowait()
+            except Exception:
+                break
+            if item[1] in canceled:
+                canceled.discard(item[1])
+                continue
+            if item[0] <= now_m:
+                ready.append(item)
+            else:
+                self._ui_dispatch_deferred.append(item)
+
+        # 3. Executar com orçamento máximo de 30ms por tick para NUNCA congelar a janela
+        tick_start = time.monotonic()
+        for idx, (_, _, fn, fn_args) in enumerate(ready):
+            cb_t0 = time.monotonic()
+            try:
+                fn(*fn_args)
+            except Exception as e_cb:
+                try:
+                    print(f"[UI-DISPATCH WARN] Erro em callback assíncrono: {e_cb}", flush=True)
+                except Exception:
+                    pass
+            cb_ms = (time.monotonic() - cb_t0) * 1000.0
+            if cb_ms > 500.0:
+                try:
+                    fn_name = getattr(fn, "__name__", str(fn))
+                    print(f"[UI-PERF WARN] Callback '{fn_name}' levou {cb_ms:.0f}ms na main thread!", flush=True)
+                except Exception:
+                    pass
+            if (time.monotonic() - tick_start) > 0.030 and idx + 1 < len(ready):
+                # Devolve o restante para o próximo tick (40ms depois) preservando responsividade Win32
+                self._ui_dispatch_deferred.extend(ready[idx + 1:])
+                break
+
+        try:
+            super().after(40, self._drain_ui_dispatch_queue)
+        except Exception:
+            pass
+
     def _load_ui_scale_preference(self) -> float:
 
         path = _get_config_read_path("ui_settings.json")
@@ -1164,7 +1267,23 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
 
     def __init__(self) -> None:
 
+        import queue as _q_init
+        self._ui_dispatch_queue = _q_init.Queue(maxsize=10000)
+        self._ui_dispatch_deferred = []
+        self._ui_dispatch_canceled = set()
+        self._api_state_snapshot = {
+            "detector_stage": "Ocioso",
+            "current_url": "",
+            "cloud_enabled": False,
+            "cloud_interval": 5,
+            "banner_ocr_interval": 1.2,
+            "email_enabled": False,
+            "recipients": "",
+            "cleanup_days": 7,
+        }
+
         super().__init__()
+        super().after(40, self._drain_ui_dispatch_queue)
 
 
 
@@ -5629,6 +5748,14 @@ class MonitorApp(MonitorCoreMixin, CanaisLiveMixin, NBAEventsMixin, ReporteEvent
         except Exception:
 
             return
+
+        # ✅ Lazy refresh: se a aba Canais Live estava oculta e recebeu updates em background, renderiza agora 1 vez
+        if "Canais Live" in active_tab and getattr(self, "_canais_ui_dirty", False):
+            try:
+                self._canais_ui_dirty = False
+                self._refresh_canais_tab_ui(force=True)
+            except Exception:
+                pass
 
 
 
@@ -15984,7 +16111,22 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
             # ✅ Drena em lote mensagens de log enfileiradas por threads de background (anti-deadlock Tkinter)
             self._drain_ui_log_queue()
 
-            # Cleanup periódico (a cada 12 horas)
+            # ✅ Atualiza snapshot Python puro para o servidor Flask API (zero acesso a tk.Variable fora da main thread)
+            try:
+                self._api_state_snapshot = {
+                    "detector_stage": str(self.detector_stage_var.get()) if hasattr(self, "detector_stage_var") else "Ocioso",
+                    "current_url": str(self.channel_url_var.get()) if hasattr(self, "channel_url_var") else "",
+                    "cloud_enabled": bool(self.cloud_enabled_var.get()) if hasattr(self, "cloud_enabled_var") else False,
+                    "cloud_interval": int(self.cloud_interval_var.get() or 5) if hasattr(self, "cloud_interval_var") else 5,
+                    "banner_ocr_interval": float(self.banner_ocr_interval_var.get() or 1.2) if hasattr(self, "banner_ocr_interval_var") else 1.2,
+                    "email_enabled": bool(self.send_report_email_var.get()) if hasattr(self, "send_report_email_var") else False,
+                    "recipients": str(self.email_recipients_var.get()) if hasattr(self, "email_recipients_var") else "",
+                    "cleanup_days": int(self.cleanup_days_var.get() or 7) if hasattr(self, "cleanup_days_var") else 7,
+                }
+            except Exception:
+                pass
+
+            # Cleanup periódico (a cada 12 horas) - executa em background thread!
 
             now_cleanup = time.time()
 
@@ -17844,67 +17986,46 @@ MINUTAGEM DOS GOLS, CARTÕES E SUBSTITUIÇÕES."""
 
             days = 7
 
-
-
-        # 1. Cleanup data/events (pastas de frames/debug)
-
-        base_events = os.path.join("data", "events")
-
-        _ensure_dir(base_events)
-
-        cutoff_events = time.time() - (days * 86400)
-
-        removed_ev = 0
-
-        for name in os.listdir(base_events):
-
-            p = os.path.join(base_events, name)
-
-            if not os.path.isdir(p): continue
-
+        # ✅ FIX ANTI-TRAVAMENTO: limpeza de disco (os.listdir / shutil.rmtree) 100% em background thread
+        def _cleanup_worker(days_keep: int = days) -> None:
+            base_events = os.path.join("data", "events")
+            _ensure_dir(base_events)
+            cutoff_events = time.time() - (days_keep * 86400)
+            removed_ev = 0
             try:
+                for name in os.listdir(base_events):
+                    p = os.path.join(base_events, name)
+                    if not os.path.isdir(p):
+                        continue
+                    try:
+                        if os.path.getmtime(p) < cutoff_events:
+                            shutil.rmtree(p, ignore_errors=True)
+                            removed_ev += 1
+                    except Exception:
+                        pass
+            except Exception:
+                pass
 
-                if os.path.getmtime(p) < cutoff_events:
+            base_reports = os.path.join("data", "reports")
+            _ensure_dir(base_reports)
+            cutoff_reports = time.time() - (5 * 86400)
+            removed_rep = 0
+            try:
+                for name in os.listdir(base_reports):
+                    p = os.path.join(base_reports, name)
+                    if os.path.isfile(p) and (p.endswith(".pdf") or p.endswith(".json")):
+                        try:
+                            if os.path.getmtime(p) < cutoff_reports:
+                                os.remove(p)
+                                removed_rep += 1
+                        except Exception:
+                            pass
+            except Exception:
+                pass
 
-                    shutil.rmtree(p, ignore_errors=True)
+            self._log(f"[CLEANUP] Eventos: {removed_ev} (>{days_keep}d) | Relatórios: {removed_rep} (>5d)")
 
-                    removed_ev += 1
-
-            except: pass
-
-
-
-        # 2. Cleanup data/reports (PDFs e JSONs de auditoria) - MANDATÓRIO 5 DIAS
-
-        base_reports = os.path.join("data", "reports")
-
-        _ensure_dir(base_reports)
-
-        cutoff_reports = time.time() - (5 * 86400) # 5 dias conforme solicitado
-
-        removed_rep = 0
-
-        for name in os.listdir(base_reports):
-
-            p = os.path.join(base_reports, name)
-
-            # Remove arquivos .pdf e .json antigos
-
-            if os.path.isfile(p) and (p.endswith(".pdf") or p.endswith(".json")):
-
-                try:
-
-                    if os.path.getmtime(p) < cutoff_reports:
-
-                        os.remove(p)
-
-                        removed_rep += 1
-
-                except: pass
-
-
-
-        self._log(f"[CLEANUP] Eventos: {removed_ev} (>{days}d) | Relatórios: {removed_rep} (>5d)")
+        threading.Thread(target=_cleanup_worker, name="DiskCleanupWorker", daemon=True).start()
 
 
 

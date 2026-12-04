@@ -18,20 +18,22 @@ def publish_release():
         return False
 
     repo = "CleberSGoncalves/Monitor_Esportes"
-    tag = "v2.5.28"
-    release_name = "v2.5.28 - Correção Definitiva Anti-Travamento da GUI, Agenda CBF Dezembro 2026 e Relatório FDS"
+    tag = "v2.5.29"
+    release_name = "v2.5.29 - Blindagem Definitiva 24/7 Anti-Travamento da Interface (Tcl/Tk, Reporte Eventos, Canais Live e Flask)"
     body = (
-        "### Novidades da versão v2.5.28:\n"
-        "- 🛡️ **Correção Definitiva de Travamentos ('Não está respondendo') no Windows Tkinter**:\n"
-        "  - Eliminados **100% (44/44)** os acessos diretos a `tk.Variable` e widgets Tkinter de dentro de threads de background (causa raiz de deadlocks no `tcl86t.dll`), incluindo o watchdog de 5 segundos em `reporte_eventos_mixin.py`, 23 acessos em `main_gui.py` e 20 em `nba_events_mixin.py`.\n"
-        "  - Novo sistema de logs 100% thread-safe via `queue.Queue` com drenagem em lote no `_tick_ui()` e poda automática de buffer (máx. 2.000 linhas) para operação contínua 24/7 sem degradação.\n"
-        "- 📅 **Agenda CBF Atualizada (Dezembro 2026 — Brasileirão 38ª Rodada + Final Copa do Brasil)**:\n"
-        "  - Inclusão dos próximos jogos oficiais homologados: **Vasco da Gama x Vitória** (02/12 21:30 — Amazon Prime), **Athletico-PR x São Paulo** (02/12 21:30 — CazéTV) e **Grêmio x Palmeiras — FINAL Copa do Brasil** (06/12 16:00 — Amazon Prime).\n"
-        "  - `get_upcoming_matches()` agora sempre mescla a tabela oficial com o cache local (evitando fila vazia quando o cache anterior expira) e popula automaticamente a Fila de Agendamentos 3s após abrir o aplicativo.\n"
-        "  - Mural de **Últimos Jogos** ordenado do mais recente para o mais antigo (eliminando os jogos antigos de agosto do topo).\n"
-        "- ⚡ **Recuperação Automática de Jogos do Fim de Semana + Publicação Corinthians x Grêmio (29/11)**:\n"
-        "  - Corrigida regra do agendador que arquivava jogos >8h sem relatório como `expired`; agora recupera automaticamente jogos pendentes de até 7 dias.\n"
-        "  - Relatório oficial de **Corinthians 3 x 1 Grêmio (29/11/2026 18:30 — Amazon Prime Video)** gerado e publicado simultaneamente no SharePoint e no Google Sites.\n"
+        "### Novidades da versão v2.5.29:\n"
+        "- 🛡️ **Barreira Global Anti-Deadlock `MonitorApp.after()` (Windows `tcl86t.dll`)**:\n"
+        "  - Todas as chamadas `self.after()` originadas de background threads (`LiveNarrationService`, `NBAAutonomousAuditor`, `AutonomousAuditor`, `ReporteEventos`, `Flask`, `AutoUpdater`) agora são interceptadas e enfileiradas em `queue.Queue` Python pura — ZERO contato com Tcl/Tk fora da main thread!\n"
+        "  - Drenagem na main thread com orçamento de **30ms por tick** + detector automático `[UI-PERF WARN]` para qualquer callback > 500ms.\n"
+        "- ⚡ **Eliminação de Bloqueios Síncronos de Rede na Main Thread (`reporte_eventos_mixin.py`)**:\n"
+        "  - `_re_pos_busca_tarefa_diaria()` (envio SharePoint com retries 429 + Google Sheets) movida 100% para thread dedicada — nunca mais congela a janela!\n"
+        "  - `_re_atualizar_kpis()` agora checa o Chrome DevTools 9222 de forma assíncrona em background.\n"
+        "- 🧱 **Anti-Exaustão de Handles GDI/USER (`canais_live_mixin.py`)**:\n"
+        "  - Debounce elevado para 1500ms + Lazy Render (quando a aba `Canais Live` está oculta, não destrói/recria os ~200 widgets `CTkFrame`/`CTkButton`!) + Diff-Signature Guard evitando reconstruções redundantes.\n"
+        "- 🔌 **Isolamento Total da API Flask (`api_provider.py`) e Limpeza de Disco (`_run_cleanup_now`)**:\n"
+        "  - `GET /api/status` lê snapshot Python puro atualizado na main thread; `POST /api/command` e `/api/settings` despacham via fila segura; `shutil.rmtree` roda em background thread.\n"
+        "- 🧪 **Testes Reais de Estresse Anti-Freeze**:\n"
+        "  - 12 threads concorrentes (1.200 chamadas `after()`), verificação de retorno < 200ms sob I/O lento de 1,5s, lazy render e auditoria AST em 100% dos arquivos `gui/*.py` e `api_provider.py`.\n"
     )
 
     headers = {
