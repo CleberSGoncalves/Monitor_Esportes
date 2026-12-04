@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 
 # Repositório oficial que alimenta o GitHub Pages / Google Sites do Suporte Captação
 GITHUB_OWNER = "CleberSGoncalves"
-GITHUB_REPO = "Monitor_Esportes"
+GITHUB_REPO = "SuporteCaptacao_GoogleSites"
 GITHUB_BRANCH = "main"
 
 # Token cifrado em AES-256-CBC (mesmo padrão seguro do SharePointReporter)
