@@ -18,8 +18,8 @@
 [CmdletBinding()]
 param()
 
-# URL base do Web App Google (definida na implantação do Google Apps Script)
-$script:GoogleApiEndpoint = "https://script.google.com/macros/s/AKfycbx_SEU_DEPLOYMENT_ID/exec"
+# URL base oficial do Web App Google Apps Script (Portal Suporte Captação)
+$script:GoogleApiEndpoint = "https://script.google.com/macros/s/AKfycbxzWKi1dNiGUiF15Ysl_69Pe2dt2vUpe1UBQ9xadPenmnsH68VOk6W1ZMwhRQkRpkBX/exec"
 
 function Get-GoogleOcorrencias {
     <#
@@ -153,15 +153,211 @@ function Update-GoogleOcorrencia {
     }
 }
 
-# Exemplos de uso interativo (descomente para testar quando tiver a URL do Web App implantada):
+function Get-GoogleRedmine {
+    <#
+    .SYNOPSIS
+        Consulta chamados da aba Redmine (47 colunas PascalCase) no Portal Google / Sheets.
+    #>
+    param(
+        [string]$Redmine = "",
+        [string]$Status = "",
+        [string]$Praca = "",
+        [string]$MesReferencia = "",
+        [string]$Endpoint = $script:GoogleApiEndpoint
+    )
+
+    $url = "$Endpoint`?resource=redmine"
+    if (-not [string]::IsNullOrWhiteSpace($Redmine)) {
+        $url += "&redmine=" + [System.Uri]::EscapeDataString($Redmine.TrimStart('#'))
+    }
+    if (-not [string]::IsNullOrWhiteSpace($Status)) {
+        $url += "&status=" + [System.Uri]::EscapeDataString($Status)
+    }
+    if (-not [string]::IsNullOrWhiteSpace($Praca)) {
+        $url += "&praca=" + [System.Uri]::EscapeDataString($Praca)
+    }
+    if (-not [string]::IsNullOrWhiteSpace($MesReferencia)) {
+        $url += "&mes=" + [System.Uri]::EscapeDataString($MesReferencia)
+    }
+
+    Write-Host "[API GOOGLE REDMINE] Consultando chamados em: $url" -ForegroundColor Cyan
+    try {
+        return Invoke-RestMethod -Uri $url -Method Get -ContentType "application/json; charset=utf-8"
+    } catch {
+        Write-Error "❌ Falha ao consultar lista Redmine no Google: $_"
+        return $null
+    }
+}
+
+function Sync-GoogleRedmineItem {
+    <#
+    .SYNOPSIS
+        Insere ou atualiza (Upsert por #Redmine) um ou mais chamados usando o catálogo oficial de 47 colunas PascalCase.
+    .EXAMPLE
+        Sync-GoogleRedmineItem -Redmine "9876" -Praca "Ji-Paraná" -Veiculo "SBT" -TituloTarefa "Ji-Paraná - SBT - Imagem travando" -RedmineStatus "Novo" -Projeto "Coleta e CQ"
+    #>
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$Redmine,
+
+        [string]$Praca = "",
+        [string]$Veiculo = "Todos",
+        [string]$TituloTarefa = "",
+        [string]$RedmineStatus = "Novo",
+        [string]$AreaRequisitante = "Controle Qualidade(CQ)",
+        [string]$TecnicoResponsavel = "",
+        [string]$Autor = "",
+        [string]$Projeto = "Coleta e CQ",
+        [string]$DataInicio = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"),
+        [string]$DataFim = "",
+        [string]$LiderHoraAlocacao = "",
+        [string]$DataPrevisao = "",
+        [string]$DataEncerramento = "",
+        [string]$EnvioEquipamento = "Nao",
+        [string]$Atualizacao = (Get-Date).ToString("dd/MM/yyyy HH:mm"),
+        [string]$TarefaReaberta = "",
+        [double]$HorasUteis = 0,
+        [string]$TarefasRelacionadas = "",
+        [string]$HorasSegundaFase = "",
+        [string]$MesReferencia = "",
+        [string]$AnoReferencia = (Get-Date).ToString("yyyy"),
+        [bool]$ViolacaoSLA48h = $false,
+        [string]$StatusPrazo48h = "",
+        [string]$PrazoSLA24h = "",
+        [bool]$ViolacaoSLAPendente = $false,
+        [string]$StatusPrazoPendente = "",
+        [string]$DataEntradaPendente = "",
+        [string]$DataSaidaPendente = "",
+        [string]$Trigger = "PowerShell",
+        [string]$Match = "",
+        [string]$Endpoint = $script:GoogleApiEndpoint
+    )
+
+    $mesesPt = @("Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro")
+    if ([string]::IsNullOrWhiteSpace($MesReferencia)) {
+        $MesReferencia = $mesesPt[(Get-Date).Month - 1]
+    }
+
+    $nowIso = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+    $itemPayload = [ordered]@{
+        "Indicadores de Prazos e Etapa" = "Timeline de Tarefas"
+        "Praca"                         = $Praca
+        "Veiculo"                       = $Veiculo
+        "Redmine"                       = $Redmine.TrimStart('#')
+        "DataInicio"                    = $DataInicio
+        "DataFim"                       = $DataFim
+        "LiderHoraAlocacao"             = $LiderHoraAlocacao
+        "TituloTarefa"                  = $TituloTarefa
+        "RedmineStatus"                 = $RedmineStatus
+        "AreaRequisitante"              = $AreaRequisitante
+        "DataPrevisao"                  = $DataPrevisao
+        "TecnicoResponsavel"            = $TecnicoResponsavel
+        "Autor"                         = $Autor
+        "EnvioEquipamento"              = $EnvioEquipamento
+        "Atualizacao"                   = $Atualizacao
+        "TarefaReaberta"                = $TarefaReaberta
+        "DataEncerramento"              = $DataEncerramento
+        "HorasUteis"                    = $HorasUteis
+        "TarefasRelacionadas"           = $TarefasRelacionadas
+        "Projeto"                       = $Projeto
+        "HorasSegundaFase"              = $HorasSegundaFase
+        "Logo"                          = $Veiculo
+        "MesReferencia"                 = $MesReferencia
+        "AnoReferencia"                 = $AnoReferencia
+        "ViolacaoSLA48h"                = $ViolacaoSLA48h
+        "StatusPrazo48h"                = $StatusPrazo48h
+        "PrazoSLA24h"                   = $PrazoSLA24h
+        "UltimaInteracaoTecnico"        = $nowIso
+        "DataEntradaPendente"           = $DataEntradaPendente
+        "StatusPrazoPendente"           = $StatusPrazoPendente
+        "ViolacaoSLAPendente"           = $ViolacaoSLAPendente
+        "DataSaidaPendente"             = $DataSaidaPendente
+        "Trigger"                       = $Trigger
+        "Match"                         = $Match
+        "AtualizacaoDataAuxiliar"       = $nowIso
+        "Modificado"                    = $nowIso
+        "Criado"                        = $DataInicio
+        "Criado por"                    = $Autor
+        "Modificado por"                = $Autor
+    }
+
+    $payload = @{
+        "resource" = "redmine"
+        "action"   = "upsert"
+        "item"     = $itemPayload
+    }
+
+    $jsonBody = $payload | ConvertTo-Json -Depth 6
+    Write-Host "[API GOOGLE REDMINE] Enviando Upsert do chamado #$($itemPayload.Redmine)..." -ForegroundColor Cyan
+
+    try {
+        $response = Invoke-RestMethod -Uri $Endpoint -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($jsonBody))
+        Write-Host "✅ Redmine #$($itemPayload.Redmine) sincronizado (inserted=$($response.inserted), updated=$($response.updated))" -ForegroundColor Green
+        return $response
+    } catch {
+        Write-Error "❌ Falha ao sincronizar Redmine #$($itemPayload.Redmine): $_"
+        return $null
+    }
+}
+
+function Invoke-RedmineToGoogleSync {
+    <#
+    .SYNOPSIS
+        Lê chamados diretamente da API JSON do Redmine interno (http://10.1.0.39/redmine)
+        e alimenta a lista Redmine no Google via Apps Script REST (47 colunas PascalCase).
+    #>
+    param(
+        [string]$RedmineBaseUrl = "http://10.1.0.39/redmine",
+        [Parameter(Mandatory=$true)]
+        [string]$RedmineApiKey,
+        [int]$Limit = 25,
+        [string]$Endpoint = $script:GoogleApiEndpoint
+    )
+
+    $headers = @{ "X-Redmine-API-Key" = $RedmineApiKey }
+    $issuesUrl = "$RedmineBaseUrl/issues.json?status_id=*&sort=updated_on:desc&limit=$Limit"
+    $res = Invoke-RestMethod -Uri $issuesUrl -Headers $headers -Method Get
+
+    foreach ($issue in $res.issues) {
+        $cf = @{}
+        if ($issue.custom_fields) {
+            foreach ($f in $issue.custom_fields) { $cf[$f.name] = $f.value }
+        }
+        $pracaVal = if ($cf["Praca"]) { $cf["Praca"] } elseif ($cf["Praça"]) { $cf["Praça"] } else { "" }
+        $veicVal  = if ($cf["Veiculo"]) { $cf["Veiculo"] } elseif ($cf["Veículo"]) { $cf["Veículo"] } else { "Todos" }
+        $areaVal  = if ($cf["AreaRequisitante"]) { $cf["AreaRequisitante"] } elseif ($cf["Área Requisitante"]) { $cf["Área Requisitante"] } else { "" }
+        $respVal  = if ($issue.assigned_to -and $issue.assigned_to.name) { [string]$issue.assigned_to.name } else { "" }
+        $authVal  = if ($issue.author -and $issue.author.name) { [string]$issue.author.name } else { "" }
+        $prevVal  = if ($issue.due_date) { [string]$issue.due_date } else { "" }
+        $closVal  = if ($issue.closed_on) { [string]$issue.closed_on } else { "" }
+        $projVal  = if ($issue.project -and $issue.project.name) { [string]$issue.project.name } else { "" }
+        $statVal  = if ($issue.status -and $issue.status.name) { [string]$issue.status.name } else { "Novo" }
+
+        Sync-GoogleRedmineItem `
+            -Redmine ([string]$issue.id) `
+            -Praca $pracaVal `
+            -Veiculo $veicVal `
+            -TituloTarefa ([string]$issue.subject) `
+            -RedmineStatus $statVal `
+            -AreaRequisitante $areaVal `
+            -TecnicoResponsavel $respVal `
+            -Autor $authVal `
+            -Projeto $projVal `
+            -DataInicio ([string]$issue.created_on) `
+            -DataPrevisao $prevVal `
+            -DataEncerramento $closVal `
+            -Endpoint $Endpoint
+    }
+}
+
+# Exemplos de uso interativo (descomente para testar):
 <#
-# 1. Consultar ocorrências abertas
-$abertas = Get-GoogleOcorrencias -Status "Em andamento"
-$abertas | Format-Table id, Host, TipoProblema, Status
+# 1. Consultar chamados Redmine sincronizados no Google
+Get-GoogleRedmine -MesReferencia "Dezembro" | Format-Table Redmine, MesReferencia, Praca, Veiculo, RedmineStatus, TecnicoResponsavel
 
-# 2. Inserir ocorrência
-New-GoogleOcorrencia -Host "Taubaté / BRSP-TTE-TDT" -CS "02" -Veiculo "GLOBO" -TipoProblema "Não está gravando" -Acoes "Verificado firewall do canal."
+# 2. Alimentar/atualizar chamado Redmine manualmente via PowerShell
+Sync-GoogleRedmineItem -Redmine "9876" -Praca "Ji-Paraná" -Veiculo "SBT" -TituloTarefa "Ji -Paraná - SBT - Imagem travando/pixelizada" -RedmineStatus "Novo" -Projeto "Coleta e CQ"
 
-# 3. Concluir ocorrência
-Update-GoogleOcorrencia -Id "15450" -NovoStatus "Concluído" -NovasAcoes "Decoder reiniciado, sinal restabelecido."
+# 3. Sincronização automática direta do servidor Redmine (10.1.0.39) -> Google
+Invoke-RedmineToGoogleSync -RedmineApiKey "SUA_CHAVE_API_DO_REDMINE" -Limit 50
 #>

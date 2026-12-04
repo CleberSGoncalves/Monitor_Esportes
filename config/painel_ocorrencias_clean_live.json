@@ -1,5 +1,111 @@
 [
   {
+    "id": "15580",
+    "Status": "Em andamento",
+    "Criado": "2026-12-04T10:32:36Z",
+    "hostLookupId": "144",
+    "CS": [
+      "02"
+    ],
+    "Veiculo": "Rede TV Pelotas",
+    "Equipamento": [
+      "ATRIA"
+    ],
+    "TipoProblema": "Sem sinal",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": false,
+    "AcoesExecutadas": "Estamos sem sinal da emissora RedeTV! Pelotas na máquina CS2. Foi realizada uma nova tentativa de sintonia e o equipamento foi reiniciado, porém, sem sucesso.\n\nSeguimos monitorando para verificar se o sinal será restabelecido. Caso o problema persista, abriremos um chamado no Redmine.",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15579",
+    "Status": "Em andamento",
+    "Criado": "2026-12-04T10:00:48Z",
+    "hostLookupId": "182",
+    "CS": [
+      "01",
+      "02",
+      "03"
+    ],
+    "Veiculo": "N-SPORTS",
+    "Equipamento": [
+      "Decoder NET/Claro"
+    ],
+    "TipoProblema": "Imagem congelada",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "O canal N-Sports está apresentando uma mensagem de falha na emissora, afetando todas as nossas fontes de gravação. Estamos acompanhando a situação.",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15578",
+    "Status": "Concluido",
+    "Criado": "2026-12-04T09:34:36Z",
+    "hostLookupId": "55",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Maquina",
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Estamos sem comunicação com nossas máquinas CS1 e CS2. Já enviamos uma mensagem ao parceiro local para que verifique a situação. No momento, estamos aguardando um retorno.\n",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15577",
+    "Status": "Em andamento",
+    "Criado": "2026-12-03T22:24:55Z",
+    "hostLookupId": "165",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Enviado mensagem ao parceiro verificar, no aguardo ",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
+    "id": "15576",
+    "Status": "Em andamento",
+    "Criado": "2026-12-03T22:23:29Z",
+    "hostLookupId": "73",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "Todos",
+    "Equipamento": [
+      "Switch / Roteador"
+    ],
+    "TipoProblema": "Sem comunicação",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Em contato com parceiro o mesmo informa que esta com problema no provedor de internet que ja esta na tratativa do problema, sem previsão ",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
     "id": "15575",
     "Status": "Concluido",
     "Criado": "2026-12-03T19:35:50Z",

@@ -4356,6 +4356,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         return `<img src="${src}" alt="${String(veiculo).replace(/"/g, '')}" title="${String(veiculo).replace(/"/g, '')}" onerror="this.onerror=null;this.src='assets/logos/Outro.png';" style="height:26px;max-width:44px;object-fit:contain;display:block;margin:0 auto;">`;
       }
       if (val === null || val === undefined || val === '') return '-';
+      if (typeof val === 'boolean') {
+        if (colName && String(colName).toLowerCase().includes('violacao')) {
+          return val
+            ? '<span class="badge" style="background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;font-weight:600;padding:3px 10px;border-radius:12px;">Sim</span>'
+            : '<span class="badge" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;font-weight:600;padding:3px 10px;border-radius:12px;">Não</span>';
+        }
+        return val ? 'Sim' : 'Não';
+      }
       if (typeof val === 'object') {
         if (val.Url) return `<a href="${val.Url}" target="_blank" class="sp-table-link">${val.Description || val.Url} ↗</a>`;
         return JSON.stringify(val);
@@ -6145,7 +6153,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           ? [drives[currentDriveKey], ...Object.values(drives)]
           : Object.values(drives);
         for (const drv of searchOrder) {
-          const found = (drv.items || []).find(it => (it.id === docId || it.name === docName) && it.webUrl && it.webUrl !== '#');
+          const found = (drv.items || []).find(it => (it.id === docId || it.name === docName) && it.webUrl && it.webUrl !== '#' && !String(it.webUrl).includes('sharepoint.com'));
           if (found) {
             cleanPath = found.webUrl;
             break;
@@ -6705,8 +6713,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       let csv = cols.map(c => `"${(c.displayName || c.name).replace(/"/g, '""')}"`).join(',') + String.fromCharCode(10);
       listData.items.forEach(it => {
         const row = cols.map(c => {
-          const val = it[c.name] !== undefined ? it[c.name] : (it[c.displayName] !== undefined ? it[c.displayName] : '');
-          return `"${String(val || '').replace(/"/g, '""')}"`;
+          const val = c.name === '_LogoEmissora' ? (it.Veiculo || '') : (it[c.name] !== undefined ? it[c.name] : (it[c.displayName] !== undefined ? it[c.displayName] : ''));
+          return `"${String(val === undefined || val === null ? '' : val).replace(/"/g, '""')}"`;
         });
         csv += row.join(',') + String.fromCharCode(10);
       });
@@ -6758,7 +6766,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const headerLine = cols.map(c => cleanCell(c.displayName || c.name)).join(TAB);
       const dataLines = items.map(it =>
         cols.map(c => {
-          const val = it[c.name] !== undefined ? it[c.name] : (it[c.displayName] !== undefined ? it[c.displayName] : '');
+          const val = c.name === '_LogoEmissora' ? (it.Veiculo || '') : (it[c.name] !== undefined ? it[c.name] : (it[c.displayName] !== undefined ? it[c.displayName] : ''));
           return cleanCell(val);
         }).join(TAB)
       );

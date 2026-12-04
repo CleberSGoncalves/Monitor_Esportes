@@ -233,10 +233,103 @@ function configurarFormatacaoCondicional() {
   sheet.setConditionalFormatRules(rules);
 }
 
+const REDMINE_HEADERS_47 = [
+  "Indicadores de Prazos e Etapa", "Praca", "Veiculo", "Redmine", "DataInicio", "DataFim",
+  "LiderHoraAlocacao", "TituloTarefa", "RedmineStatus", "AreaRequisitante", "DataPrevisao",
+  "TecnicoResponsavel", "Autor", "EnvioEquipamento", "Atualizacao", "TarefaReaberta",
+  "DataEncerramento", "HorasUteis", "TarefasRelacionadas", "Projeto", "HorasSegundaFase",
+  "Logo", "TempoLider", "TempoTotalTratativa", "DiasCorridos", "FinaisSemana", "DiasUteis",
+  "HorasPrimeiraFase", "Prazo24h", "Trigger", "MesReferencia", "AnoReferencia",
+  "ViolacaoSLA48h", "StatusPrazo48h", "PrazoSLA24h", "UltimaInteracaoTecnico",
+  "DataEntradaPendente", "StatusPrazoPendente", "ViolacaoSLAPendente", "DataSaidaPendente",
+  "TempoPendente", "Match", "AtualizacaoDataAuxiliar", "Modificado", "Criado",
+  "Criado por", "Modificado por"
+];
+
+function getOrCreateRedmineSheet(ss) {
+  let sheetRed = ss.getSheetByName("Redmine");
+  if (!sheetRed) {
+    sheetRed = ss.insertSheet("Redmine");
+    sheetRed.appendRow(REDMINE_HEADERS_47);
+    sheetRed.getRange(1, 1, 1, REDMINE_HEADERS_47.length)
+      .setBackground("#0F172A").setFontColor("#FFFFFF").setFontWeight("bold");
+    sheetRed.setFrozenRows(1);
+  }
+  return sheetRed;
+}
+
+function buildRedmineRowArray(item) {
+  return REDMINE_HEADERS_47.map(col => {
+    if (col === "Indicadores de Prazos e Etapa") return item["Indicadores de Prazos e Etapa"] || item.IndicadoresDePrazosEEtapa || item.Title || "Timeline de Tarefas";
+    if (col === "Criado por") return item["Criado por"] || item.CriadoPor || item.Autor || "";
+    if (col === "Modificado por") return item["Modificado por"] || item.ModificadoPor || item.Autor || "";
+    if (col === "Logo") return item.Logo || item.Veiculo || "";
+    const v = item[col];
+    return (v === undefined || v === null) ? "" : v;
+  });
+}
+
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // 0. Manipulação da Lista Redmine (API REST PascalCase para PowerShell / Cássio)
+    if (data.resource === "redmine") {
+      const sheetRed = getOrCreateRedmineSheet(ss);
+      const action = String(data.action || "upsert").toLowerCase();
+      const itemsList = Array.isArray(data.items) ? data.items : [data.item || data];
+
+      if (action === "replace_all") {
+        const lastR = sheetRed.getLastRow();
+        if (lastR > 1) {
+          sheetRed.getRange(2, 1, lastR - 1, REDMINE_HEADERS_47.length).clearContent();
+        }
+        if (itemsList.length > 0) {
+          const rows = itemsList.map(buildRedmineRowArray);
+          sheetRed.getRange(2, 1, rows.length, REDMINE_HEADERS_47.length).setValues(rows);
+        }
+        return ContentService.createTextOutput(JSON.stringify({
+          status: "success",
+          resource: "redmine",
+          action: "replace_all",
+          total: itemsList.length
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      const redmineColIdx = 4; // Coluna 4 = Redmine
+      const lastR = sheetRed.getLastRow();
+      const rowByRedmineId = {};
+      if (lastR > 1) {
+        const existingKeys = sheetRed.getRange(2, redmineColIdx, lastR - 1, 1).getValues();
+        for (let r = 0; r < existingKeys.length; r++) {
+          const key = String(existingKeys[r][0] || "").replace(/^#/, "").trim();
+          if (key) rowByRedmineId[key] = r + 2;
+        }
+      }
+
+      let inserted = 0;
+      let updated = 0;
+      itemsList.forEach(item => {
+        const key = String(item.Redmine || "").replace(/^#/, "").trim();
+        const rowArr = buildRedmineRowArray(item);
+        if (key && rowByRedmineId[key]) {
+          sheetRed.getRange(rowByRedmineId[key], 1, 1, REDMINE_HEADERS_47.length).setValues([rowArr]);
+          updated++;
+        } else {
+          sheetRed.appendRow(rowArr);
+          inserted++;
+        }
+      });
+
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        resource: "redmine",
+        action: action,
+        inserted: inserted,
+        updated: updated
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
 
     // 1. Ação Especial: Disparo da Agenda de Streaming para o Google Chat
     if (data.action === "send_chat_agenda") {
@@ -640,6 +733,35 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.action === "send_chat_agenda") {
     const resChat = enviarAgendaGoogleChat(e.parameter.webhook_url);
     return ContentService.createTextOutput(JSON.stringify(resChat)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 1.5. Consulta da Lista Redmine (47 Colunas PascalCase - API REST PowerShell / Cássio)
+  if (e && e.parameter && e.parameter.resource === "redmine") {
+    const sheetRed = getOrCreateRedmineSheet(ss);
+    const lastRedRow = sheetRed.getLastRow();
+    if (lastRedRow < 2) {
+      return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
+    }
+    const valsRed = sheetRed.getRange(2, 1, lastRedRow - 1, REDMINE_HEADERS_47.length).getValues();
+    let redItems = valsRed.map(r => {
+      const obj = {};
+      REDMINE_HEADERS_47.forEach((h, idx) => { obj[h] = r[idx]; });
+      return obj;
+    });
+    if (e.parameter.redmine) {
+      const targetId = String(e.parameter.redmine).replace(/^#/, "").trim();
+      redItems = redItems.filter(it => String(it.Redmine || "").replace(/^#/, "").trim() === targetId);
+    }
+    if (e.parameter.status) {
+      redItems = redItems.filter(it => String(it.RedmineStatus || "").toLowerCase().includes(e.parameter.status.toLowerCase()));
+    }
+    if (e.parameter.praca) {
+      redItems = redItems.filter(it => String(it.Praca || "").toLowerCase().includes(e.parameter.praca.toLowerCase()));
+    }
+    if (e.parameter.mes) {
+      redItems = redItems.filter(it => String(it.MesReferencia || "").toLowerCase() === e.parameter.mes.toLowerCase());
+    }
+    return ContentService.createTextOutput(JSON.stringify(redItems)).setMimeType(ContentService.MimeType.JSON);
   }
 
   // 2. Consulta de Ocorrências (API REST para PowerShell / Cássio)

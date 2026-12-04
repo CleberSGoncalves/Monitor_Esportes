@@ -27,7 +27,15 @@ def test_master_data_parity_integrity():
     redmine = lists.get("Redmine", {})
     redmine_items = redmine.get("items", [])
     assert len(redmine_items) >= 400, f"Redmine com poucos registros: {len(redmine_items)}"
-    assert len(redmine.get("columns", [])) >= 10
+    redmine_col_names = [c.get("displayName") for c in redmine.get("columns", [])]
+    assert len(redmine_col_names) == 47, f"Esperado 47 colunas do catálogo Redmine, obtido {len(redmine_col_names)}"
+    for req_col in [
+        "Indicadores de Prazos e Etapa", "Praca", "Veiculo", "Redmine", "DataInicio", "DataFim",
+        "LiderHoraAlocacao", "TituloTarefa", "RedmineStatus", "AreaRequisitante", "DataPrevisao",
+        "TecnicoResponsavel", "Logo", "MesReferencia", "AnoReferencia", "ViolacaoSLA48h",
+        "StatusPrazo48h", "PrazoSLA24h", "Modificado", "Criado", "Criado por", "Modificado por"
+    ]:
+        assert req_col in redmine_col_names, f"Coluna PascalCase '{req_col}' ausente em Redmine"
     first_id = int(str(redmine_items[0].get("Redmine", "0")).lstrip("#"))
     last_id = int(str(redmine_items[-1].get("Redmine", "0")).lstrip("#"))
     assert first_id > last_id, f"Redmine deve estar ordenado descendente ({first_id} > {last_id})"
@@ -65,8 +73,9 @@ def test_portal_redmine_sheets_and_all_restored_tabs_e2e():
 
         assert page.locator("#pane-list-viewer.active").count() == 1
         headers = page.locator("#list-viewer-thead th").all_inner_texts()
-        assert len(headers) >= 13, f"Esperado >= 13 cabeçalhos (checkbox + # + Logo + cols), obtido {headers}"
+        assert len(headers) == 49, f"Esperado 49 cabeçalhos (checkbox + # + 47 cols Redmine), obtido {len(headers)}: {headers}"
         assert any("Logo" in h for h in headers), f"Coluna Logo ausente nos cabeçalhos: {headers}"
+        assert any("Praca" in h for h in headers) and any("RedmineStatus" in h for h in headers) and any("TecnicoResponsavel" in h for h in headers)
 
         # Apenas Qualidade deve estar ativo no menu superior (nao DEV junto)
         active_menu_btns = page.locator(".sp-menu-btn.active").all_inner_texts()

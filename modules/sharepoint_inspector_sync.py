@@ -117,17 +117,52 @@ SYSTEM_FIELDS_NOISE = {
 CURATED_LIST_COLUMNS = {
     "Redmine": [
         {"name": "Redmine", "displayName": "Redmine", "type": "text"},
-        {"name": "MesReferencia", "displayName": "MesReferencia", "type": "choice"},
-        {"name": "Ano", "displayName": "AnoReferencia", "type": "text"},
-        {"name": "Praca", "displayName": "Praça", "type": "text"},
-        {"name": "Veiculo", "displayName": "Veículo", "type": "text"},
+        {"name": "MesReferencia", "displayName": "MesReferencia", "type": "text"},
+        {"name": "AnoReferencia", "displayName": "AnoReferencia", "type": "text"},
+        {"name": "Praca", "displayName": "Praca", "type": "text"},
+        {"name": "Veiculo", "displayName": "Veiculo", "type": "text"},
         {"name": "_LogoEmissora", "displayName": "Logo", "type": "logo"},
         {"name": "TituloTarefa", "displayName": "TituloTarefa", "type": "text"},
         {"name": "Projeto", "displayName": "Projeto", "type": "text"},
-        {"name": "RedmineStatus", "displayName": "Status", "type": "choice"},
-        {"name": "TecnicoResponsavel", "displayName": "Responsável", "type": "text"},
-        {"name": "AreaRequisitante", "displayName": "Área Requisitante", "type": "text"},
-        {"name": "Atualizacao", "displayName": "Atualização", "type": "text"},
+        {"name": "RedmineStatus", "displayName": "RedmineStatus", "type": "text"},
+        {"name": "TecnicoResponsavel", "displayName": "TecnicoResponsavel", "type": "text"},
+        {"name": "AreaRequisitante", "displayName": "AreaRequisitante", "type": "text"},
+        {"name": "Atualizacao", "displayName": "Atualizacao", "type": "text"},
+        {"name": "IndicadoresDePrazosEEtapa", "displayName": "Indicadores de Prazos e Etapa", "type": "text"},
+        {"name": "DataInicio", "displayName": "DataInicio", "type": "dateTime"},
+        {"name": "DataFim", "displayName": "DataFim", "type": "dateTime"},
+        {"name": "LiderHoraAlocacao", "displayName": "LiderHoraAlocacao", "type": "dateTime"},
+        {"name": "DataPrevisao", "displayName": "DataPrevisao", "type": "dateTime"},
+        {"name": "Autor", "displayName": "Autor", "type": "text"},
+        {"name": "EnvioEquipamento", "displayName": "EnvioEquipamento", "type": "text"},
+        {"name": "TarefaReaberta", "displayName": "TarefaReaberta", "type": "text"},
+        {"name": "DataEncerramento", "displayName": "DataEncerramento", "type": "dateTime"},
+        {"name": "HorasUteis", "displayName": "HorasUteis", "type": "number"},
+        {"name": "TarefasRelacionadas", "displayName": "TarefasRelacionadas", "type": "text"},
+        {"name": "HorasSegundaFase", "displayName": "HorasSegundaFase", "type": "text"},
+        {"name": "TempoLider", "displayName": "TempoLider", "type": "text"},
+        {"name": "TempoTotalTratativa", "displayName": "TempoTotalTratativa", "type": "text"},
+        {"name": "DiasCorridos", "displayName": "DiasCorridos", "type": "text"},
+        {"name": "FinaisSemana", "displayName": "FinaisSemana", "type": "text"},
+        {"name": "DiasUteis", "displayName": "DiasUteis", "type": "text"},
+        {"name": "HorasPrimeiraFase", "displayName": "HorasPrimeiraFase", "type": "text"},
+        {"name": "Prazo24h", "displayName": "Prazo24h", "type": "text"},
+        {"name": "Trigger", "displayName": "Trigger", "type": "text"},
+        {"name": "ViolacaoSLA48h", "displayName": "ViolacaoSLA48h", "type": "boolean"},
+        {"name": "StatusPrazo48h", "displayName": "StatusPrazo48h", "type": "text"},
+        {"name": "PrazoSLA24h", "displayName": "PrazoSLA24h", "type": "text"},
+        {"name": "UltimaInteracaoTecnico", "displayName": "UltimaInteracaoTecnico", "type": "dateTime"},
+        {"name": "DataEntradaPendente", "displayName": "DataEntradaPendente", "type": "dateTime"},
+        {"name": "StatusPrazoPendente", "displayName": "StatusPrazoPendente", "type": "text"},
+        {"name": "ViolacaoSLAPendente", "displayName": "ViolacaoSLAPendente", "type": "boolean"},
+        {"name": "DataSaidaPendente", "displayName": "DataSaidaPendente", "type": "dateTime"},
+        {"name": "TempoPendente", "displayName": "TempoPendente", "type": "text"},
+        {"name": "Match", "displayName": "Match", "type": "text"},
+        {"name": "AtualizacaoDataAuxiliar", "displayName": "AtualizacaoDataAuxiliar", "type": "dateTime"},
+        {"name": "Modificado", "displayName": "Modificado", "type": "dateTime"},
+        {"name": "Criado", "displayName": "Criado", "type": "dateTime"},
+        {"name": "CriadoPor", "displayName": "Criado por", "type": "text"},
+        {"name": "ModificadoPor", "displayName": "Modificado por", "type": "text"},
     ],
     "Validação de Backup": [
         {"name": "StatusEmoji", "displayName": "Status", "type": "text"},
@@ -503,15 +538,43 @@ class SharePointInspectorSync:
             "timestamp_utc": datetime.now(timezone.utc).isoformat()
         }
 
+    def _enrich_item_lookups_and_aliases(self, item: dict) -> dict:
+        """Normaliza campos PascalCase do catálogo SharePoint e resolve LookupIds de usuários."""
+        uid = item.get("TecnicoResponsavelLookupId")
+        if not item.get("TecnicoResponsavel") and uid is not None:
+            resolved = self.user_lookup_map.get(str(uid))
+            if resolved:
+                item["TecnicoResponsavel"] = resolved
+
+        author_id = item.get("AuthorLookupId")
+        if not item.get("CriadoPor") and author_id is not None:
+            resolved_author = self.user_lookup_map.get(str(author_id)) or item.get("Autor")
+            if resolved_author:
+                item["CriadoPor"] = resolved_author
+
+        editor_id = item.get("EditorLookupId")
+        if not item.get("ModificadoPor") and editor_id is not None:
+            resolved_editor = self.user_lookup_map.get(str(editor_id)) or item.get("Autor")
+            if resolved_editor:
+                item["ModificadoPor"] = resolved_editor
+
+        aliases = (
+            ("IndicadoresDePrazosEEtapa", "Title"),
+            ("DataPrevisao", "DataResolucao"),
+            ("TarefasRelacionadas", "ChamadosRelacionados"),
+            ("AnoReferencia", "Ano"),
+            ("Modificado", "Modified"),
+            ("Criado", "Created"),
+        )
+        for target_key, source_key in aliases:
+            if item.get(target_key) in (None, "") and item.get(source_key) not in (None, ""):
+                item[target_key] = item[source_key]
+        return item
+
     def clean_item_fields(self, fields: dict) -> dict:
         """Limpa campos de ruído do SharePoint mantendo dados de negócio e resolvendo lookups."""
         cleaned = {k: v for k, v in fields.items() if k not in SYSTEM_FIELDS_NOISE}
-        uid = cleaned.get("TecnicoResponsavelLookupId")
-        if not cleaned.get("TecnicoResponsavel") and uid is not None:
-            resolved = self.user_lookup_map.get(str(uid))
-            if resolved:
-                cleaned["TecnicoResponsavel"] = resolved
-        return cleaned
+        return self._enrich_item_lookups_and_aliases(cleaned)
 
     def _resolve_list_columns(self, list_name: str, items: List[dict], existing_cols: Optional[list] = None) -> List[dict]:
         """Garante colunas válidas e nunca deixa listData.columns como None."""
@@ -641,11 +704,7 @@ class SharePointInspectorSync:
                     else:
                         if dn == "Redmine":
                             for it in cur.get("items", []):
-                                uid = it.get("TecnicoResponsavelLookupId")
-                                if not it.get("TecnicoResponsavel") and uid is not None:
-                                    resolved = self.user_lookup_map.get(str(uid))
-                                    if resolved:
-                                        it["TecnicoResponsavel"] = resolved
+                                self._enrich_item_lookups_and_aliases(it)
                             cur["items"].sort(
                                 key=lambda x: (
                                     int(str(x.get("Redmine") or 0).split(".")[0]) if str(x.get("Redmine") or "").split(".")[0].isdigit() else 0,
@@ -1060,20 +1119,6 @@ class SharePointInspectorSync:
             url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/root/children?$top=300"
             resp = self._request_graph(url)
             if resp.status_code == 200:
-                children = resp.json().get("value", []) or []
-                mapped_items = []
-                for it in children:
-                    is_folder = "folder" in it
-                    name = it.get("name", "")
-                    mapped_items.append({
-                        "id": it.get("id", ""),
-                        "name": name,
-                        "type": "folder" if is_folder else "file",
-                        "extension": (name.split(".")[-1].lower() if (not is_folder and "." in name) else ""),
-                        "size": it.get("size", 0),
-                        "lastModifiedDateTime": it.get("lastModifiedDateTime", ""),
-                        "webUrl": it.get("webUrl", ""),
-                    })
                 master_data = {}
                 if os.path.exists(self.master_data_file):
                     try:
@@ -1082,10 +1127,56 @@ class SharePointInspectorSync:
                     except Exception:
                         master_data = {}
                 master_data = self._ensure_master_integrity(master_data)
+                existing_drive = master_data["drives"].get(drive_name, {}) or {}
+                existing_by_name = {it.get("name"): it for it in (existing_drive.get("items") or []) if it.get("name")}
+
+                report_prefix_map = {
+                    "Relatorios_de_Jogos": "reports/futebol/",
+                    "Relatorio Jogos Youtube": "reports/youtube/",
+                    "Relatorios_de_Jogos_NBA": "reports/nba/",
+                }
+                report_prefix = report_prefix_map.get(drive_name)
+
+                children = resp.json().get("value", []) or []
+                mapped_items = []
+                seen_names = set()
+                for it in children:
+                    is_folder = "folder" in it
+                    name = it.get("name", "")
+                    if not name:
+                        continue
+                    seen_names.add(name)
+                    prev = existing_by_name.get(name, {})
+                    raw_url = it.get("webUrl", "")
+                    if report_prefix and not is_folder:
+                        local_url = report_prefix + name
+                    elif prev.get("webUrl") and "sharepoint.com" not in str(prev.get("webUrl")):
+                        local_url = prev.get("webUrl")
+                    elif "sharepoint.com" in str(raw_url):
+                        local_url = "#"
+                    else:
+                        local_url = raw_url
+
+                    entry = dict(prev) if isinstance(prev, dict) else {}
+                    entry.update({
+                        "id": it.get("id", "") or prev.get("id", ""),
+                        "name": name,
+                        "type": "folder" if is_folder else "file",
+                        "extension": (name.split(".")[-1].lower() if (not is_folder and "." in name) else ""),
+                        "size": it.get("size", 0) or prev.get("size", 0),
+                        "lastModifiedDateTime": it.get("lastModifiedDateTime", "") or prev.get("lastModifiedDateTime", ""),
+                        "webUrl": local_url,
+                    })
+                    mapped_items.append(entry)
+
+                for prev_name, prev_it in existing_by_name.items():
+                    if prev_name not in seen_names:
+                        mapped_items.append(prev_it)
+
                 master_data["drives"][drive_name] = {
                     "name": drive_name,
                     "drive_id": drive_id,
-                    "webUrl": drive_meta.get("webUrl") or master_data["drives"].get(drive_name, {}).get("webUrl", ""),
+                    "webUrl": "#" if "sharepoint.com" in str(drive_meta.get("webUrl", "")) else (drive_meta.get("webUrl") or existing_drive.get("webUrl", "#")),
                     "items_count": len(mapped_items),
                     "items": mapped_items,
                 }
