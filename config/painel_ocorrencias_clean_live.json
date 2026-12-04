@@ -1,7 +1,28 @@
 [
   {
+    "id": "15581",
+    "Status": "Concluido",
+    "Criado": "2026-12-04T12:37:21Z",
+    "hostLookupId": "182",
+    "CS": [
+      "01",
+      "02"
+    ],
+    "Veiculo": "N-Sports",
+    "Equipamento": [
+      "Decoder NET/Claro"
+    ],
+    "TipoProblema": "Sem sinal",
+    "EmRecuperacao": "Não",
+    "GravacaoStreaming": "Não",
+    "InformarOperacao": true,
+    "AcoesExecutadas": "Estamos sem sinal do canal N-sports desde 03/12 por volta das 11hrs. Constatado aviso da claro.",
+    "AreaResponsavel": "N1",
+    "Redmine": "N1"
+  },
+  {
     "id": "15580",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-12-04T10:32:36Z",
     "hostLookupId": "144",
     "CS": [
@@ -69,24 +90,23 @@
     "Criado": "2026-12-03T22:24:55Z",
     "hostLookupId": "165",
     "CS": [
-      "01",
-      "02"
+      "01"
     ],
     "Veiculo": "Todos",
     "Equipamento": [
-      "Switch / Roteador"
+      "Maquina"
     ],
     "TipoProblema": "Sem comunicação",
-    "EmRecuperacao": "Não",
+    "EmRecuperacao": "Sim",
     "GravacaoStreaming": "Não",
     "InformarOperacao": true,
-    "AcoesExecutadas": "Enviado mensagem ao parceiro verificar, no aguardo ",
+    "AcoesExecutadas": "Maquina DT01 indisponivel, notificado o parceiro",
     "AreaResponsavel": "N1",
     "Redmine": "N1"
   },
   {
     "id": "15576",
-    "Status": "Em andamento",
+    "Status": "Concluido",
     "Criado": "2026-12-03T22:23:29Z",
     "hostLookupId": "73",
     "CS": [

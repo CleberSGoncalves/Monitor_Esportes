@@ -47,6 +47,15 @@ def test_master_data_parity_integrity():
     bl02 = next((c for c in guat["children"] if c.get("name") == "Bloco 02"), None)
     assert bl02 and len(bl02.get("children", [])) > 0, "Bloco 02 sem arquivos .rdp"
 
+    # Todas as 295 planilhas de docs/sheets devem possuir link Google Sheets/Drive mapeado
+    links_json = json.loads((ROOT_DIR / "config" / "google_drive_links.json").read_text(encoding="utf-8"))
+    sheets_files = [p.name for p in (ROOT_DIR / "docs" / "sheets").iterdir() if p.is_file()]
+    unmapped = [
+        fn for fn in sheets_files
+        if not any(k in links_json for k in (fn, fn.replace(" ", "_"), fn.replace("_", " ")))
+    ]
+    assert not unmapped, f"Arquivos sem vínculo em google_drive_links.json: {unmapped}"
+
 
 def test_portal_redmine_sheets_and_all_restored_tabs_e2e():
     """Valida no navegador real (Playwright) Qualidade -> Redmine, Google Sheets e todas as abas restauradas."""
@@ -179,6 +188,50 @@ def test_portal_redmine_sheets_and_all_restored_tabs_e2e():
         page.evaluate("() => openDrive('Acesso Remoto', 'Acesso Remoto & América Central')")
         page.wait_for_timeout(150)
         assert "Guatemala" in page.locator("#drive-viewer-tbody").inner_text()
+
+        # 5. Abertura direta 1-clique no Google Sheets (@ibope.com) sem modal manual para Escala 2026
+        page.evaluate("() => showPane('escala', 'Escala de Trabalho 2026')")
+        page.wait_for_timeout(200)
+        assert page.locator("#pane-escala.active").count() == 1
+        escala_opened = page.evaluate("""() => {
+            window.__escalaUrls = [];
+            const origOpen = window.open;
+            window.open = (u) => { window.__escalaUrls.push(u); return null; };
+            try {
+                handleOpenGoogleSheetsDirect(encodeURIComponent('Escala_de_trabalho_2026.xlsx'), 'Escala_de_trabalho_2026.xlsx', 'Escala_de_trabalho_2026.xlsx');
+                return {
+                    urls: window.__escalaUrls,
+                    linkerModalOpen: !!document.getElementById('modal-gsheet-linker')
+                };
+            } finally {
+                window.open = origOpen;
+            }
+        }""")
+        assert not escala_opened["linkerModalOpen"], "Escala 2026 não deve abrir modal manual quando vinculada ao Drive"
+        assert any("docs.google.com/spreadsheets/d/1VOIcgEBtHdtMvd2nS-RzVjNE1BBCgiZGqlSohCk4eIY/edit" in u for u in escala_opened["urls"]), escala_opened
+
+        # 6. Botão "📈 Sheets" em Drive viewer (ex: Mapa Campeonatos 2026 SAM) também deve abrir direto no Google Sheets sem modal
+        page.evaluate("() => showPane('mapacampeonatos', 'Mapa Campeonatos 2026 SAM')")
+        page.wait_for_timeout(200)
+        sla_opened = page.evaluate("""() => {
+            window.__slaUrls = [];
+            const origOpen = window.open;
+            window.open = (u) => { window.__slaUrls.push(u); return null; };
+            try {
+                const btn = document.querySelector("#drive-viewer-tbody button[onclick*='handleOpenGoogleSheetsDirect']");
+                if (btn) btn.click();
+                return {
+                    foundBtn: !!btn,
+                    urls: window.__slaUrls,
+                    linkerModalOpen: !!document.getElementById('modal-gsheet-linker')
+                };
+            } finally {
+                window.open = origOpen;
+            }
+        }""")
+        assert sla_opened["foundBtn"], "Drive Mapa Campeonatos 2026 SAM deve listar planilha com botão Sheets"
+        assert not sla_opened["linkerModalOpen"], "Planilha Mapa Campeonatos 2026 SAM não deve abrir modal manual"
+        assert any("docs.google.com/spreadsheets/d/" in u for u in sla_opened["urls"]), sla_opened
 
         assert len(errors) == 0, f"Erros de console/runtime encontrados: {errors}"
         browser.close()

@@ -4094,6 +4094,32 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     let allAntenistas = __ANTENISTAS_JSON__;
     let allHosts = __HOSTS_JSON__;
     let SP_MASTER_DATA = __SP_MASTER_DATA__;
+    const GOOGLE_DRIVE_LINKS = __GOOGLE_DRIVE_LINKS__;
+
+    function resolveGoogleDriveLink(docName) {
+      if (!docName) return '';
+      const raw = String(docName).trim();
+      const variants = [
+        raw,
+        raw.replace(/_/g, ' '),
+        raw.replace(/ /g, '_'),
+        raw.replace(/\.(xlsx|xls|xlsm|ods|csv|pdf)$/i, ''),
+        raw.replace(/\.(xlsx|xls|xlsm|ods|csv|pdf)$/i, '').replace(/_/g, ' ')
+      ];
+      if (typeof GOOGLE_DRIVE_LINKS === 'object' && GOOGLE_DRIVE_LINKS) {
+        for (const v of variants) {
+          const entry = GOOGLE_DRIVE_LINKS[v];
+          const u = typeof entry === 'string' ? entry : (entry && entry.url);
+          if (u && u.startsWith('http')) return u;
+        }
+      }
+      for (const v of variants) {
+        const localSaved = localStorage.getItem('sp_gsheet_link_' + v);
+        if (localSaved && localSaved.startsWith('http')) return localSaved;
+      }
+      return '';
+    }
+    window.resolveGoogleDriveLink = resolveGoogleDriveLink;
 
     // Restauração de dados e edições salvas no localStorage (Persistência Offline/Online)
     try {
@@ -5589,7 +5615,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               </div>
 
               ${(() => {
-                const savedSheetUrl = localStorage.getItem('sp_gsheet_link_' + name) || '';
+                const savedSheetUrl = resolveGoogleDriveLink(name);
                 const effectiveSheetUrl = (foundItem && (foundItem.drive_edit_url || (foundItem.webUrl && foundItem.webUrl.includes('docs.google.com')))) || savedSheetUrl;
                 const isSpreadsheet = ['XLSX', 'XLS', 'CSV'].includes(ext);
                 return `
@@ -5741,9 +5767,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 </button>
                 ` : ''}
                 <!-- ABRIR NO GOOGLE SHEETS -->
-                <a href="https://docs.google.com/spreadsheets/u/0/" target="_blank" rel="noopener noreferrer" class="btn-action" style="background:rgba(255,255,255,0.18);color:#fff;font-weight:700;font-size:11.5px;padding:6px 12px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.4);text-decoration:none;cursor:pointer;">
+                <button type="button" onclick="handleOpenGoogleSheetsDirect('${encodedDoc}', '${cleanFileName.replace(/'/g, '')}', '${directDocUrl}')" class="btn-action" style="background:rgba(255,255,255,0.18);color:#fff;font-weight:700;font-size:11.5px;padding:6px 12px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.4);cursor:pointer;">
                   <span>📈</span> Abrir no Google Sheets
-                </a>
+                </button>
                 <!-- BAIXAR ORIGINAL -->
                 <a href="${directDocUrl}" download="${cleanFileName}" class="btn-action" style="background:rgba(255,255,255,0.12);color:#fff;font-size:11.5px;padding:6px 10px;border-radius:5px;border:1px solid rgba(255,255,255,0.3);text-decoration:none;">
                   📥 Baixar .xlsx
@@ -6055,7 +6081,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const prev = document.getElementById('modal-gsheet-linker');
       if (prev) prev.remove();
 
-      const savedUrl = localStorage.getItem('sp_gsheet_link_' + docName) || '';
+      const savedUrl = resolveGoogleDriveLink(docName) || '';
 
       const modalHtml = `
         <div class="sp-modal-overlay" id="modal-gsheet-linker" style="display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;justify-content:center;align-items:flex-start;padding:48px 16px 16px;overflow-y:auto;">
@@ -6131,10 +6157,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     function handleOpenGoogleSheetsDirect(docNameEsc, cleanFileName, directDocUrl) {
       const docName = decodeURIComponent(docNameEsc || '');
-      const savedUrl = localStorage.getItem('sp_gsheet_link_' + docName) || '';
+      const savedUrl = resolveGoogleDriveLink(docName) || resolveGoogleDriveLink(cleanFileName) || '';
       if (savedUrl && savedUrl.startsWith('http')) {
-        window.open(savedUrl, '_blank');
-        showToast('📈 Abrindo ' + docName + ' no Google Sheets...', 'success');
+        window.open(savedUrl, '_blank', 'noopener');
+        showToast('📈 Abrindo ' + docName + ' no Google Sheets (@ibope.com)...', 'success');
       } else {
         openGoogleSheetLinkerModal(docNameEsc, cleanFileName, directDocUrl);
       }
@@ -10259,6 +10285,14 @@ def generate_portal():
             master_data = json.load(f)
     master_data_json_str = json.dumps(master_data, ensure_ascii=False)
 
+    # 5b. Mapa global Google Drive / Google Sheets (editável por toda a equipe @ibope.com)
+    gdrive_links_path = resolve_config_path(base_dir, "google_drive_links.json")
+    gdrive_links = {}
+    if os.path.exists(gdrive_links_path):
+        with open(gdrive_links_path, "r", encoding="utf-8") as f_gl:
+            gdrive_links = json.load(f_gl)
+    gdrive_links_json_str = json.dumps(gdrive_links, ensure_ascii=False)
+
 
     # Exporta CSV oficial
     os.makedirs(os.path.join(base_dir, "config"), exist_ok=True)
@@ -10280,6 +10314,7 @@ def generate_portal():
     html_content = html_content.replace("__ESCALA_JSON__", escala_json_str)
     html_content = html_content.replace("__PERMS_JSON__", perms_json_str)
     html_content = html_content.replace("__SP_MASTER_DATA__", master_data_json_str)
+    html_content = html_content.replace("__GOOGLE_DRIVE_LINKS__", gdrive_links_json_str)
     html_content = html_content.replace("__EVENTS_COUNT__", str(len(events)))
     html_content = html_content.replace("__HOSPEDEIROS_COUNT__", str(len(hospedeiros)))
     html_content = html_content.replace("__OCORRENCIAS_COUNT__", str(len(ocorrencias)))
