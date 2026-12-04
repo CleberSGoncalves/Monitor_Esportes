@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-04T07:41:37Z",
+  "updated_at": "2026-12-04T07:41:52Z",
   "items_count": 282,
   "items": [
     {
@@ -1451,7 +1451,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11451,
-      "lastModifiedDateTime": "2026-12-04T07:37:15Z",
+      "lastModifiedDateTime": "2026-12-04T07:41:47Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CLE_at_CHI_20261203.pdf",
       "childCount": null,
