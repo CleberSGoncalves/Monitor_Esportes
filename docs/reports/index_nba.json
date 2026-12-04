@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-04T03:15:49Z",
+  "updated_at": "2026-12-04T03:19:07Z",
   "items_count": 279,
   "items": [
     {
@@ -1355,7 +1355,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11447,
-      "lastModifiedDateTime": "2026-12-04T03:15:43Z",
+      "lastModifiedDateTime": "2026-12-04T03:19:04Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_MIA_20261203.pdf",
       "childCount": null,
@@ -1369,7 +1369,7 @@
         "Confiança": "Game Book Homologado",
         "Confianca": "Game Book Homologado",
         "Auditado": true,
-        "Placar": "Washington Wizards 121 x 123 Miami Heat",
+        "Placar": "Washington Wizards 121 x 125 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "Washington Wizards @ Miami Heat",
         "campeonato": "NBA",
@@ -1387,7 +1387,7 @@
         "Confiança": "Game Book Homologado",
         "Confianca": "Game Book Homologado",
         "Auditado": true,
-        "Placar": "Washington Wizards 121 x 123 Miami Heat",
+        "Placar": "Washington Wizards 121 x 125 Miami Heat",
         "Criado_Por": "svc.captacao",
         "partida": "Washington Wizards @ Miami Heat",
         "campeonato": "NBA",
