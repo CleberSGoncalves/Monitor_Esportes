@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-04T01:59:28Z",
+  "updated_at": "2026-12-04T01:59:46Z",
   "items_count": 279,
   "items": [
     {
@@ -1787,7 +1787,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11442,
-      "lastModifiedDateTime": "2026-12-04T01:53:52Z",
+      "lastModifiedDateTime": "2026-12-04T01:59:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_CHA_at_BOS_20261202.pdf",
       "childCount": null,
