@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-05T04:30:59Z",
+  "updated_at": "2026-12-05T04:34:16Z",
   "items_count": 274,
   "items": [
     {
@@ -1355,7 +1355,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11596,
-      "lastModifiedDateTime": "2026-12-05T04:30:53Z",
+      "lastModifiedDateTime": "2026-12-05T04:34:12Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_PHI_at_ATL_20261204.pdf",
       "childCount": null,
