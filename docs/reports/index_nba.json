@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-05T05:24:01Z",
+  "updated_at": "2026-12-05T05:24:16Z",
   "items_count": 274,
   "items": [
     {
@@ -1306,8 +1306,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3533,
-      "lastModifiedDateTime": "2026-12-04T18:15:39Z",
+      "size": 11607,
+      "lastModifiedDateTime": "2026-12-05T05:24:12Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAS_at_DAL_20261204.pdf",
       "childCount": null,
@@ -1318,16 +1318,16 @@
         "Partida": "San Antonio Spurs @ Dallas Mavericks",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "San Antonio Spurs 129 x 122 Dallas Mavericks",
         "Criado_Por": "svc.captacao",
         "partida": "San Antonio Spurs @ Dallas Mavericks",
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "04/12/2026 23:30",
@@ -1336,16 +1336,16 @@
         "Partida": "San Antonio Spurs @ Dallas Mavericks",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:30 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "San Antonio Spurs 129 x 122 Dallas Mavericks",
         "Criado_Por": "svc.captacao",
         "partida": "San Antonio Spurs @ Dallas Mavericks",
         "campeonato": "NBA",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
