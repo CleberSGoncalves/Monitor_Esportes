@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-06T12:58:06Z",
+  "updated_at": "2026-12-06T13:01:27Z",
   "items_count": 44,
   "items": [
     {
@@ -1498,9 +1498,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3403912,
-      "lastModifiedDateTime": "2026-11-27T11:33:17Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 3223538,
+      "lastModifiedDateTime": "2026-12-06T13:01:21Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_corinthians_x_chapecoense_20260906.pdf",
       "childCount": null,
       "fields": {
@@ -1510,8 +1510,8 @@
         "Partida": "Corinthians x Chapecoense",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1519,7 +1519,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "06/09/2026 19:30",
@@ -1528,8 +1528,8 @@
         "Partida": "Corinthians x Chapecoense",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1537,7 +1537,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
