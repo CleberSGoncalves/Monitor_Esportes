@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-06T12:23:37Z",
+  "updated_at": "2026-12-06T12:28:11Z",
   "items_count": 44,
   "items": [
     {
@@ -682,9 +682,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3486271,
-      "lastModifiedDateTime": "2026-11-27T12:45:53Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 3327274,
+      "lastModifiedDateTime": "2026-12-06T12:28:05Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vasco_da_gama_x_flamengo_20261029.pdf",
       "childCount": null,
       "fields": {
@@ -694,16 +694,16 @@
         "Partida": "Vasco da Gama x Flamengo",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Vasco da Gama x Flamengo",
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "29/10/2026 20:00",
@@ -712,16 +712,16 @@
         "Partida": "Vasco da Gama x Flamengo",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Vasco da Gama x Flamengo",
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
