@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-06T12:41:10Z",
+  "updated_at": "2026-12-06T12:41:33Z",
   "items_count": 44,
   "items": [
     {
@@ -923,7 +923,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3593461,
-      "lastModifiedDateTime": "2026-12-06T12:41:02Z",
+      "lastModifiedDateTime": "2026-12-06T12:41:20Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vasco_da_gama_x_corinthians_20261024.pdf",
       "childCount": null,
@@ -934,8 +934,8 @@
         "Partida": "Vasco da Gama x Corinthians",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -943,7 +943,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "24/10/2026 18:30",
@@ -952,8 +952,8 @@
         "Partida": "Vasco da Gama x Corinthians",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -961,7 +961,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
