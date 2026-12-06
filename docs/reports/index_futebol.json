@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-06T13:04:57Z",
+  "updated_at": "2026-12-06T13:09:10Z",
   "items_count": 44,
   "items": [
     {
@@ -1690,9 +1690,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2019717,
-      "lastModifiedDateTime": "2026-11-27T11:24:18Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 1051509,
+      "lastModifiedDateTime": "2026-12-06T13:09:05Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vitória_x_vasco_da_gama_20260903.pdf",
       "childCount": null,
       "fields": {
@@ -1702,8 +1702,8 @@
         "Partida": "Vitória x Vasco da Gama",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1711,7 +1711,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "02/09/2026 21:30",
@@ -1720,8 +1720,8 @@
         "Partida": "Vitória x Vasco da Gama",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1729,7 +1729,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
