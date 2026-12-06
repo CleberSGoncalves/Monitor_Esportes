@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-06T12:50:38Z",
+  "updated_at": "2026-12-06T12:53:49Z",
   "items_count": 44,
   "items": [
     {
@@ -1258,9 +1258,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 890874,
-      "lastModifiedDateTime": "2026-11-25T11:05:25Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 3004156,
+      "lastModifiedDateTime": "2026-12-06T12:53:42Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_internacional_x_corinthians_20261007.pdf",
       "childCount": null,
       "fields": {
@@ -1270,8 +1270,8 @@
         "Partida": "Internacional x Corinthians",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1279,7 +1279,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "07/10/2026 19:30",
@@ -1288,8 +1288,8 @@
         "Partida": "Internacional x Corinthians",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1297,7 +1297,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
