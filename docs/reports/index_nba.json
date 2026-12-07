@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-07T04:27:23Z",
+  "updated_at": "2026-12-07T04:27:38Z",
   "items_count": 280,
   "items": [
     {
@@ -1162,8 +1162,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3516,
-      "lastModifiedDateTime": "2026-12-06T18:44:22Z",
+      "size": 11438,
+      "lastModifiedDateTime": "2026-12-07T04:27:34Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAC_at_DEN_20261206.pdf",
       "childCount": null,
@@ -1174,16 +1174,16 @@
         "Partida": "Sacramento Kings @ Denver Nuggets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Sacramento Kings 102 x 115 Denver Nuggets",
         "Criado_Por": "svc.captacao",
         "partida": "Sacramento Kings @ Denver Nuggets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "06/12/2026 23:00",
@@ -1192,16 +1192,16 @@
         "Partida": "Sacramento Kings @ Denver Nuggets",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (23:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Sacramento Kings 102 x 115 Denver Nuggets",
         "Criado_Por": "svc.captacao",
         "partida": "Sacramento Kings @ Denver Nuggets",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
