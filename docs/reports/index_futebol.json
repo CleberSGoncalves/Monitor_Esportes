@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T14:06:31Z",
+  "updated_at": "2026-12-07T14:09:18Z",
   "items_count": 45,
   "items": [
     {
@@ -1642,14 +1642,14 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2408,
-      "lastModifiedDateTime": "2026-09-15T21:08:25Z",
-      "lastModifiedBy": "svc.captacao",
+      "size": 2857958,
+      "lastModifiedDateTime": "2026-12-07T14:09:12Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_grêmio_x_internacional_20260903.pdf",
       "childCount": null,
       "fields": {
-        "Data_Hora": "03/09/2026 20:02",
-        "Data_Jogo": "03/09/2026 20:02",
+        "Data_Hora": "03/09/2026 20:00",
+        "Data_Jogo": "03/09/2026 20:00",
         "Campeonato": "Copa do Brasil",
         "Partida": "Grêmio x Internacional",
         "Plataforma": "Amazon Prime",
@@ -1666,8 +1666,8 @@
         "confianca": "100.0%"
       },
       "meta": {
-        "Data_Hora": "03/09/2026 20:02",
-        "Data_Jogo": "03/09/2026 20:02",
+        "Data_Hora": "03/09/2026 20:00",
+        "Data_Jogo": "03/09/2026 20:00",
         "Campeonato": "Copa do Brasil",
         "Partida": "Grêmio x Internacional",
         "Plataforma": "Amazon Prime",
