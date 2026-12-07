@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T12:14:27Z",
+  "updated_at": "2026-12-07T12:14:42Z",
   "items_count": 45,
   "items": [
     {
@@ -203,7 +203,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3529625,
-      "lastModifiedDateTime": "2026-12-07T12:14:19Z",
+      "lastModifiedDateTime": "2026-12-07T12:14:38Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_chapecoense_x_palmeiras_20261124.pdf",
       "childCount": null,
@@ -214,8 +214,8 @@
         "Partida": "Chapecoense x Palmeiras",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -223,7 +223,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "24/11/2026 18:00",
@@ -232,8 +232,8 @@
         "Partida": "Chapecoense x Palmeiras",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -241,7 +241,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
