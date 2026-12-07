@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T13:53:11Z",
+  "updated_at": "2026-12-07T13:53:25Z",
   "items_count": 45,
   "items": [
     {
@@ -1451,7 +1451,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3482602,
-      "lastModifiedDateTime": "2026-12-07T13:53:02Z",
+      "lastModifiedDateTime": "2026-12-07T13:53:21Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_botafogo_x_red_bull_bragantino_20260912.pdf",
       "childCount": null,
@@ -1462,8 +1462,8 @@
         "Partida": "Botafogo x Red Bull Bragantino",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1471,7 +1471,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "12/09/2026 20:30",
@@ -1480,8 +1480,8 @@
         "Partida": "Botafogo x Red Bull Bragantino",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1489,7 +1489,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
