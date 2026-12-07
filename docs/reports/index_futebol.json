@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T13:14:18Z",
+  "updated_at": "2026-12-07T13:14:34Z",
   "items_count": 45,
   "items": [
     {
@@ -779,7 +779,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 2482010,
-      "lastModifiedDateTime": "2026-12-07T13:14:06Z",
+      "lastModifiedDateTime": "2026-12-07T13:14:28Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_fluminense_x_internacional_20261028.pdf",
       "childCount": null,
@@ -790,8 +790,8 @@
         "Partida": "Fluminense x Internacional",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -799,7 +799,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "28/10/2026 19:30",
@@ -808,8 +808,8 @@
         "Partida": "Fluminense x Internacional",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -817,7 +817,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
