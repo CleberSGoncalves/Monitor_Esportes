@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T14:33:28Z",
+  "updated_at": "2026-12-07T14:38:32Z",
   "items_count": 46,
   "items": [
     {
@@ -1930,9 +1930,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 1318049,
-      "lastModifiedDateTime": "2026-11-25T11:03:59Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 1654940,
+      "lastModifiedDateTime": "2026-12-07T14:38:27Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_palmeiras_x_santos_20260827.pdf",
       "childCount": null,
       "fields": {
@@ -1942,16 +1942,16 @@
         "Partida": "Palmeiras x Santos",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Palmeiras x Santos",
         "campeonato": "Copa do Brasil",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "26/08/2026 21:30",
@@ -1960,16 +1960,16 @@
         "Partida": "Palmeiras x Santos",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Palmeiras x Santos",
         "campeonato": "Copa do Brasil",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
