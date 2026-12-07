@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T12:34:19Z",
+  "updated_at": "2026-12-07T12:34:41Z",
   "items_count": 45,
   "items": [
     {
@@ -395,7 +395,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3109501,
-      "lastModifiedDateTime": "2026-12-07T12:34:07Z",
+      "lastModifiedDateTime": "2026-12-07T12:34:29Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_mirassol_x_atléticomg_20261114.pdf",
       "childCount": null,
@@ -406,8 +406,8 @@
         "Partida": "Mirassol x Atlético-MG",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -415,7 +415,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "14/11/2026 18:30",
@@ -424,8 +424,8 @@
         "Partida": "Mirassol x Atlético-MG",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -433,7 +433,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
