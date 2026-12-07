@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T13:40:43Z",
+  "updated_at": "2026-12-07T13:43:12Z",
   "items_count": 45,
   "items": [
     {
@@ -1210,9 +1210,9 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2846536,
-      "lastModifiedDateTime": "2026-11-27T12:04:31Z",
-      "lastModifiedBy": "SharePoint App",
+      "size": 2886588,
+      "lastModifiedDateTime": "2026-12-07T13:43:05Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vasco_da_gama_x_remo_20261010.pdf",
       "childCount": null,
       "fields": {
@@ -1222,16 +1222,16 @@
         "Partida": "Vasco da Gama x Remo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Vasco da Gama x Remo",
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "10/10/2026 18:00",
@@ -1240,16 +1240,16 @@
         "Partida": "Vasco da Gama x Remo",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
-        "Criado_Por": "SharePoint App",
+        "Criado_Por": "svc.captacao",
         "partida": "Vasco da Gama x Remo",
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
