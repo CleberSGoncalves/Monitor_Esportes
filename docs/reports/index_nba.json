@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-07T02:29:09Z",
+  "updated_at": "2026-12-07T02:29:29Z",
   "items_count": 280,
   "items": [
     {
@@ -1210,8 +1210,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 3530,
-      "lastModifiedDateTime": "2026-12-06T18:44:19Z",
+      "size": 11456,
+      "lastModifiedDateTime": "2026-12-07T02:29:22Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_LAL_at_OKC_20261206.pdf",
       "childCount": null,
@@ -1222,16 +1222,16 @@
         "Partida": "Los Angeles Lakers @ Oklahoma City Thunder",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Los Angeles Lakers 117 x 113 Oklahoma City Thunder",
         "Criado_Por": "svc.captacao",
         "partida": "Los Angeles Lakers @ Oklahoma City Thunder",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       },
       "meta": {
         "Data_Hora": "06/12/2026 21:00",
@@ -1240,16 +1240,16 @@
         "Partida": "Los Angeles Lakers @ Oklahoma City Thunder",
         "Plataforma": "NBA",
         "Canal": "NBA",
-        "Confiança": "Agendado",
-        "Confianca": "Agendado",
-        "Auditado": false,
-        "Placar": "Agendado (21:00 BRT)",
+        "Confiança": "Game Book Homologado",
+        "Confianca": "Game Book Homologado",
+        "Auditado": true,
+        "Placar": "Los Angeles Lakers 117 x 113 Oklahoma City Thunder",
         "Criado_Por": "svc.captacao",
         "partida": "Los Angeles Lakers @ Oklahoma City Thunder",
         "campeonato": "NBA",
         "plataforma": "NBA",
         "canal": "NBA",
-        "confianca": "Agendado"
+        "confianca": "Game Book Homologado"
       }
     },
     {
