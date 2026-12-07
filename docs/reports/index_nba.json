@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-07T07:37:56Z",
+  "updated_at": "2026-12-07T07:38:10Z",
   "items_count": 287,
   "items": [
     {
@@ -1499,7 +1499,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11438,
-      "lastModifiedDateTime": "2026-12-07T07:31:31Z",
+      "lastModifiedDateTime": "2026-12-07T07:38:06Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_SAC_at_DEN_20261206.pdf",
       "childCount": null,
