@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-07T19:31:21Z",
+  "updated_at": "2026-12-07T19:31:36Z",
   "items_count": 287,
   "items": [
     {
@@ -1643,7 +1643,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11470,
-      "lastModifiedDateTime": "2026-12-07T19:24:05Z",
+      "lastModifiedDateTime": "2026-12-07T19:31:32Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_WAS_at_NYK_20261206.pdf",
       "childCount": null,
