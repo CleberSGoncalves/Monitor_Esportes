@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T12:40:21Z",
+  "updated_at": "2026-12-07T12:40:37Z",
   "items_count": 45,
   "items": [
     {
@@ -443,7 +443,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 2945140,
-      "lastModifiedDateTime": "2026-12-07T12:40:13Z",
+      "lastModifiedDateTime": "2026-12-07T12:40:32Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_vasco_da_gama_x_palmeiras_20261108.pdf",
       "childCount": null,
@@ -454,8 +454,8 @@
         "Partida": "Vasco da Gama x Palmeiras",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -463,7 +463,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "08/11/2026 17:00",
@@ -472,8 +472,8 @@
         "Partida": "Vasco da Gama x Palmeiras",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -481,7 +481,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
