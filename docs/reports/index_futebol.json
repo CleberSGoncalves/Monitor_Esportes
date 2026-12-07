@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T12:58:05Z",
+  "updated_at": "2026-12-07T13:00:25Z",
   "items_count": 45,
   "items": [
     {
@@ -635,7 +635,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 2912405,
-      "lastModifiedDateTime": "2026-12-07T12:57:58Z",
+      "lastModifiedDateTime": "2026-12-07T13:00:21Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_grêmio_x_atléticomg_20261101.pdf",
       "childCount": null,
@@ -646,8 +646,8 @@
         "Partida": "Grêmio x Atlético-MG",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -655,7 +655,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "01/11/2026 18:30",
@@ -664,8 +664,8 @@
         "Partida": "Grêmio x Atlético-MG",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -673,7 +673,7 @@
         "campeonato": "Copa do Brasil",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
