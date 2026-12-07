@@ -1,8 +1,8 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T14:15:52Z",
-  "items_count": 45,
+  "updated_at": "2026-12-07T14:33:06Z",
+  "items_count": 46,
   "items": [
     {
       "id": "PORTAL_45BEADD497BA",
@@ -1874,6 +1874,54 @@
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
         "confianca": "99.0%"
+      }
+    },
+    {
+      "id": "PORTAL_EE139CDAE2BF",
+      "name": "expert_internacional_x_grêmio_20260827.pdf",
+      "type": "file",
+      "extension": "pdf",
+      "mime_type": "application/pdf",
+      "size": 1049909,
+      "lastModifiedDateTime": "2026-12-07T14:32:52Z",
+      "lastModifiedBy": "Monitor_Esportes Auto-Audit",
+      "webUrl": "reports/futebol/expert_internacional_x_grêmio_20260827.pdf",
+      "childCount": null,
+      "fields": {
+        "Data_Hora": "27/08/2026 20:02",
+        "Data_Jogo": "27/08/2026 20:02",
+        "Campeonato": "Copa do Brasil",
+        "Partida": "Internacional x Grêmio",
+        "Plataforma": "Amazon Prime",
+        "Canal": "Amazon Prime",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
+        "Auditado": true,
+        "Placar": "",
+        "Criado_Por": "svc.captacao",
+        "partida": "Internacional x Grêmio",
+        "campeonato": "Copa do Brasil",
+        "plataforma": "Amazon Prime",
+        "canal": "Amazon Prime",
+        "confianca": "100.0%"
+      },
+      "meta": {
+        "Data_Hora": "27/08/2026 20:02",
+        "Data_Jogo": "27/08/2026 20:02",
+        "Campeonato": "Copa do Brasil",
+        "Partida": "Internacional x Grêmio",
+        "Plataforma": "Amazon Prime",
+        "Canal": "Amazon Prime",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
+        "Auditado": true,
+        "Placar": "",
+        "Criado_Por": "svc.captacao",
+        "partida": "Internacional x Grêmio",
+        "campeonato": "Copa do Brasil",
+        "plataforma": "Amazon Prime",
+        "canal": "Amazon Prime",
+        "confianca": "100.0%"
       }
     },
     {
