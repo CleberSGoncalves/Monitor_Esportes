@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T13:46:06Z",
+  "updated_at": "2026-12-07T13:46:21Z",
   "items_count": 45,
   "items": [
     {
@@ -1259,7 +1259,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 3114206,
-      "lastModifiedDateTime": "2026-12-07T13:45:58Z",
+      "lastModifiedDateTime": "2026-12-07T13:46:17Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_botafogo_x_vasco_da_gama_20261007.pdf",
       "childCount": null,
@@ -1270,8 +1270,8 @@
         "Partida": "Botafogo x Vasco da Gama",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1279,7 +1279,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       },
       "meta": {
         "Data_Hora": "07/10/2026 20:30",
@@ -1288,8 +1288,8 @@
         "Partida": "Botafogo x Vasco da Gama",
         "Plataforma": "Amazon Prime",
         "Canal": "Amazon Prime",
-        "Confiança": "100.0%",
-        "Confianca": "100.0%",
+        "Confiança": "99.0%",
+        "Confianca": "99.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -1297,7 +1297,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Amazon Prime",
         "canal": "Amazon Prime",
-        "confianca": "100.0%"
+        "confianca": "99.0%"
       }
     },
     {
