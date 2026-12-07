@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos_NBA",
   "category": "nba",
-  "updated_at": "2026-12-07T20:07:25Z",
+  "updated_at": "2026-12-07T20:10:46Z",
   "items_count": 287,
   "items": [
     {
@@ -1787,7 +1787,7 @@
       "extension": "pdf",
       "mime_type": "application/pdf",
       "size": 11441,
-      "lastModifiedDateTime": "2026-12-07T20:04:57Z",
+      "lastModifiedDateTime": "2026-12-07T20:10:39Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/nba/Relatorio_NBA_PHX_at_HOU_20261206.pdf",
       "childCount": null,
