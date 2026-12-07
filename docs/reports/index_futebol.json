@@ -1,7 +1,7 @@
 {
   "drive_name": "Relatorios_de_Jogos",
   "category": "futebol",
-  "updated_at": "2026-12-07T12:23:47Z",
+  "updated_at": "2026-12-07T12:27:47Z",
   "items_count": 45,
   "items": [
     {
@@ -346,8 +346,8 @@
       "type": "file",
       "extension": "pdf",
       "mime_type": "application/pdf",
-      "size": 2892053,
-      "lastModifiedDateTime": "2026-12-06T12:04:04Z",
+      "size": 2533326,
+      "lastModifiedDateTime": "2026-12-07T12:27:40Z",
       "lastModifiedBy": "Monitor_Esportes Auto-Audit",
       "webUrl": "reports/futebol/expert_coritiba_x_santos_20261118.pdf",
       "childCount": null,
@@ -358,8 +358,8 @@
         "Partida": "Coritiba x Santos",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -367,7 +367,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       },
       "meta": {
         "Data_Hora": "18/11/2026 19:34",
@@ -376,8 +376,8 @@
         "Partida": "Coritiba x Santos",
         "Plataforma": "Caze TV",
         "Canal": "Caze TV",
-        "Confiança": "99.0%",
-        "Confianca": "99.0%",
+        "Confiança": "100.0%",
+        "Confianca": "100.0%",
         "Auditado": true,
         "Placar": "",
         "Criado_Por": "svc.captacao",
@@ -385,7 +385,7 @@
         "campeonato": "Brasileiro Serie A",
         "plataforma": "Caze TV",
         "canal": "Caze TV",
-        "confianca": "99.0%"
+        "confianca": "100.0%"
       }
     },
     {
